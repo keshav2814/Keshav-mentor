@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142033"><meta name="description" content="Keshav Personal Mentor - planner, habits, study and life journal">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<title>KESHAV – Personal Mentor</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#172235;--muted:#68758a;--gold:#c99b43;--navy:#142033;--line:#e5e9ef;--green:#18865b;--red:#bd4747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#142033,#253c5a);color:white;padding:22px 17px 18px;position:sticky;top:0;z-index:5}
+.top{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:11px;align-items:center}.logo{width:43px;height:43px;border-radius:13px;background:#e4bd69;color:#172235;display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:20px;margin:0;letter-spacing:.5px}.sub{font-size:12px;color:#c8d1df;margin-top:3px}.date{font-size:12px;color:#e4bd69;text-align:right}
+main{max-width:1000px;margin:18px auto;padding:0 13px 90px}.hero{background:var(--card);padding:17px;border-radius:18px;box-shadow:0 4px 18px #1a2b4010;margin-bottom:14px}.hero h2{margin:0 0 5px;font-size:22px}.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.stat{background:#f5f7fa;border-radius:12px;padding:11px}.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;padding:3px 0 13px;scrollbar-width:none}nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);border-radius:30px;padding:9px 13px;font-weight:650}nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}.card h3{margin:0 0 12px;font-size:16px}
+.row{display:flex;gap:8px;align-items:center}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #dce2ea;border-radius:10px;background:#fff;color:var(--ink);font:inherit;margin:4px 0 9px}textarea{min-height:90px;resize:vertical}
+label{font-size:12px;color:var(--muted);font-weight:650;display:block}
+button,.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--navy);color:white;font-weight:650;font:inherit;cursor:pointer}.btn.gold{background:var(--gold);color:#172235}.btn.light{background:#eef1f5;color:var(--ink)}.btn.red{background:#fff0f0;color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}
+form .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item{border:1px solid var(--line);border-radius:12px;padding:10px;margin:7px 0;display:flex;gap:9px;align-items:flex-start}.item.done .itemtext{text-decoration:line-through;color:#8993a3}.itemtext{flex:1;min-width:0}.itemtext b{display:block}.itemtext small{color:var(--muted)}.actions{display:flex;gap:5px}
+.check{width:19px;height:19px;margin:2px 0;accent-color:var(--green)}.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.progress{height:9px;background:#edf0f4;border-radius:20px;overflow:hidden}.progress i{height:100%;display:block;background:var(--green);width:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#142033;color:white;padding:11px 16px;border-radius:30px;display:none;z-index:10}
+@media(min-width:700px){main{padding-left:20px;padding-right:20px}.stats{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">K</div><div><h1>KESHAV</h1><div class="sub">MY LIFE MANAGER & PERSONAL MENTOR</div></div></div><div class="date" id="today"></div></div></header>
+<main>
+<section class="hero"><h2 id="greeting">Build your future.</h2><div class="muted">One day. One plan. One step closer to your goals.</div>
+<div class="stats"><div class="stat"><b id="taskCount">0/0</b><span>TASKS DONE TODAY</span></div><div class="stat"><b id="habitCount">0/0</b><span>HABITS COMPLETED</span></div><div class="stat"><b id="goalCount">0</b><span>ACTIVE GOALS</span></div></div></section>
+<nav id="tabs">
+<button class="active" data-tab="today">Today</button><button data-tab="tasks">To-do</button><button data-tab="planner">Day planner</button><button data-tab="habits">Habits</button><button data-tab="study">Study / GATE</button><button data-tab="journal">My situation</button><button data-tab="goals">Goals</button><button data-tab="reports">Backup & progress</button>
+</nav>
+<section id="today" class="panel active">
+<div class="card"><h3>Today's focus</h3><label>My main priority</label><input id="priority" placeholder="What matters most today?"><button class="btn gold" onclick="saveField('priority')">Save priority</button></div>
+<div class="card"><h3>Daily checklist</h3><div id="todayTasks"></div><div class="muted">Add your tasks in the To-do tab. Tick them off here or there.</div></div>
+<div class="card"><h3>Daily self-check</h3><div id="todayHabits"></div></div>
+<div class="card"><h3>Evening reflection</h3><textarea id="reflection" placeholder="What went well today? What can I improve tomorrow?"></textarea><button onclick="saveField('reflection')">Save reflection</button></div>
+</section>
+<section id="tasks" class="panel">
+<div class="card"><h3>Add a task</h3><form id="taskForm"><label>Task name</label><input id="taskTitle" required placeholder="e.g. Revise SOM – bending stress"><div class="grid"><div><label>Due date</label><input id="taskDate" type="date"></div><div><label>Priority</label><select id="taskPriority"><option>Normal</option><option>High</option><option>Low</option></select></div></div><button class="btn gold">+ Add task</button></form></div>
+<div class="card"><h3>My tasks</h3><div id="taskList"></div></div>
+</section>
+<section id="planner" class="panel">
+<div class="card"><h3>Build my day</h3><form id="planForm"><div class="grid"><div><label>Time</label><input id="planTime" type="time" required></div><div><label>Activity</label><input id="planTitle" required placeholder="Bath / prayer / study"></div></div><label>Notes (optional)</label><input id="planNote" placeholder="Details"><button class="btn gold">+ Add to planner</button></form></div>
+<div class="card"><h3>My daily schedule</h3><div id="planList"></div></div>
+<div class="card"><h3>Suggested routine (editable)</h3><p class="muted">Use these as ideas, then add or change them above to fit college days, holidays and your energy.</p><div id="suggestions"></div><button class="btn light" onclick="loadSuggestions()">Add suggested routine to planner</button></div>
+</section>
+<section id="habits" class="panel">
+<div class="card"><h3>Add a habit or self-care activity</h3><form id="habitForm"><label>Habit name</label><input id="habitName" required placeholder="e.g. Bath, prayer, walk, sleep on time"><button class="btn gold">+ Add habit</button></form></div>
+<div class="card"><h3>Today's habits</h3><div id="habitList"></div></div>
+<div class="card"><h3>Habit improvement notes</h3><textarea id="habitNotes" placeholder="What habit do I want to change? What positive replacement can I try?"></textarea><button onclick="saveField('habitNotes')">Save notes</button></div>
+</section>
+<section id="study" class="panel">
+<div class="card"><h3>Study tracker – GATE 2028 Civil / College</h3><form id="studyForm"><div class="grid"><div><label>Subject</label><input id="studySubject" required placeholder="SOM / Geotech / Maths"></div><div><label>Topic / lecture</label><input id="studyTopic" required placeholder="Lecture 01 – Stress"></div></div><div class="grid"><div><label>Study date</label><input id="studyDate" type="date"></div><div><label>Revision</label><select id="studyRevision"><option>Learning</option><option>Revision 1</option><option>Revision 2</option><option>Revision 3</option><option>PYQ practice</option></select></div></div><button class="btn gold">+ Save study entry</button></form></div>
+<div class="card"><h3>Study history</h3><div id="studyList"></div></div>
+</section>
+<section id="journal" class="panel">
+<div class="card"><h3>My situation – private journal on this device</h3><label>What is happening in my life?</label><textarea id="situation" placeholder="Write about studies, challenges, feelings, responsibilities or anything you want to work through."></textarea><label>My strengths</label><textarea id="strengths" placeholder="What am I already doing well?"></textarea><label>Things I want to improve</label><textarea id="improve" placeholder="Be honest and kind to yourself."></textarea><label>My distractions / habits I want to change</label><textarea id="distractions" placeholder="What gets in my way? What healthier replacement could help?"></textarea><label>What support or next step would help?</label><textarea id="support" placeholder="A practical step, person to talk to, or change in routine."></textarea><button class="btn gold" onclick="saveJournal()">Save my situation</button></div>
+</section>
+<section id="goals" class="panel">
+<div class="card"><h3>Add a goal</h3><form id="goalForm"><label>Goal</label><input id="goalTitle" required placeholder="e.g. Complete SOM syllabus"><div class="grid"><div><label>Target date</label><input id="goalDate" type="date"></div><div><label>Category</label><select id="goalCategory"><option>Study</option><option>Career</option><option>Personal</option><option>Spiritual</option><option>Health & routine</option></select></div></div><button class="btn gold">+ Add goal</button></form></div>
+<div class="card"><h3>My goals</h3><div id="goalList"></div></div>
+</section>
+<section id="reports" class="panel">
+<div class="card"><h3>Progress snapshot</h3><div id="report"></div></div>
+<div class="card"><h3>Save and backup</h3><p class="muted">Your entries save automatically on this device. Export a backup regularly so you can restore your data if you change or reset your phone.</p><div class="row wrap"><button class="btn gold" onclick="exportData()">Download backup</button><label class="btn light" style="display:inline-block">Restore backup<input type="file" accept="application/json" id="importFile" style="display:none" onchange="importData(event)"></label></div><p class="muted" id="saveStatus">Saved locally on this device.</p></div>
+<div class="card"><h3>Manage data</h3><button class="btn red" onclick="clearData()">Delete all app data</button><p class="muted">This cannot be undone unless you have exported a backup.</p></div>
+</section>
+<footer>Radhe Radhe 🙏 · KESHAV Personal Mentor · Your data stays in this browser unless you export it.</footer>
+</main><div class="toast" id="toast"></div>
+<script>
+const KEY='keshavMentor_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+let db=load();
+function fresh(){return {tasks:[],plans:[],habits:[{id:id(),name:'Wake up on time'},{id:id(),name:'Brush and proper bath'},{id:id(),name:'Morning bhajan / prayer'},{id:id(),name:'Study with focus'},{id:id(),name:'Walk or movement'},{id:id(),name:'Evening bhajan / quiet time'},{id:id(),name:'Plan tomorrow and sleep on time'}],habitDone:{},study:[],goals:[],fields:{},journal:{}}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));document.getElementById('saveStatus').textContent='Saved locally · '+new Date().toLocaleTimeString();updateStats()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+document.getElementById('greeting').textContent=(new Date().getHours()<12?'Good morning':new Date().getHours()<17?'Good afternoon':'Good evening')+', Keshav.';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');render()});
+function saveField(k){db.fields[k]=document.getElementById(k).value;save();toast('Saved')}
+function saveJournal(){['situation','strengths','improve','distractions','support'].forEach(k=>db.journal[k]=document.getElementById(k).value);save();toast('Journal saved')}
+function remove(arr,i){arr.splice(i,1);save();render()}
+function editText(label,value,callback){let v=prompt('Edit '+label,value);if(v!==null){callback(v);save();render()}}
+function taskHTML(t,i){return `<div class="item ${t.done?'done':''}"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="db.tasks[${i}].done=this.checked;save();render()"><div class="itemtext"><b>${esc(t.title)}</b><small>${esc(t.date||'No date')} · ${esc(t.priority||'Normal')}</small></div><div class="actions"><button class="btn light small" onclick="editText('task',db.tasks[${i}].title,v=>db.tasks[${i}].title=v)">Edit</button><button class="btn red small" onclick="if(confirm('Delete this task?'))remove(db.tasks,${i})">×</button></div></div>`}
+document.getElementById('taskForm').onsubmit=e=>{e.preventDefault();db.tasks.push({id:id(),title:taskTitle.value,date:taskDate.value,priority:taskPriority.value,done:false});e.target.reset();save();render();toast('Task added')};
+document.getElementById('planForm').onsubmit=e=>{e.preventDefault();db.plans.push({id:id(),time:planTime.value,title:planTitle.value,note:planNote.value});e.target.reset();save();render()};
+document.getElementById('habitForm').onsubmit=e=>{e.preventDefault();db.habits.push({id:id(),name:habitName.value});e.target.reset();save();render()};
+document.getElementById('studyForm').onsubmit=e=>{e.preventDefault();db.study.unshift({id:id(),subject:studySubject.value,topic:studyTopic.value,date:studyDate.value||today(),revision:studyRevision.value});e.target.reset();save();render()};
+document.getElementById('goalForm').onsubmit=e=>{e.preventDefault();db.goals.push({id:id(),title:goalTitle.value,date:goalDate.value,category:goalCategory.value,done:false});e.target.reset();save();render()};
+function loadSuggestions(){let arr=[['05:30','Wake up and freshen up'],['05:45','Brush and proper bath'],['06:10','Morning bhajan / prayer'],['06:30','Focused GATE study'],['08:30','Breakfast and get ready'],['10:00','College / classes (edit as needed)'],['17:00','Rest, snack and bhajan'],['18:00','Study, revision and PYQs'],['20:00','Dinner and family time'],['21:15','Plan tomorrow / reflection'],['22:00','Sleep']];arr.forEach(a=>db.plans.push({id:id(),time:a[0],title:a[1],note:'Suggested routine – edit to suit your day'}));save();render();toast('Suggested routine added')}
+function render(){
+let due=db.tasks.filter(t=>!t.date||t.date===today());document.getElementById('taskList').innerHTML=db.tasks.length?db.tasks.map(taskHTML).join(''):'<div class="empty">No tasks yet. Add one above.</div>';
+document.getElementById('todayTasks').innerHTML=due.length?due.map(t=>{let i=db.tasks.indexOf(t);return taskHTML(t,i)}).join(''):'<div class="empty">No tasks for today.</div>';
+db.plans.sort((a,b)=>a.time.localeCompare(b.time));document.getElementById('planList').innerHTML=db.plans.length?db.plans.map((p,i)=>`<div class="item"><div class="itemtext"><b>${esc(p.time)} · ${esc(p.title)}</b><small>${esc(p.note)}</small></div><div class="actions"><button class="btn light small" onclick="editText('activity',db.plans[${i}].title,v=>db.plans[${i}].title=v)">Edit</button><button class="btn red small" onclick="if(confirm('Delete activity?'))remove(db.plans,${i})">×</button></div></div>`).join(''):'<div class="empty">Your planner is empty.</div>';
+document.getElementById('suggestions').innerHTML='<div class="muted">Wake-up · bath · bhajan · focused study · college · rest · evening study · reflection · sleep</div>';
+document.getElementById('habitList').innerHTML=db.habits.map((h,i)=>`<div class="item"><input class="check" type="checkbox" ${db.habitDone[today()+'_'+h.id]?'checked':''} onchange="db.habitDone['${today()}_${h.id}']=this.checked;save();render()"><div class="itemtext"><b>${esc(h.name)}</b></div><div class="actions"><button class="btn light small" onclick="editText('habit',db.habits[${i}].name,v=>db.habits[${i}].name=v)">Edit</button><button class="btn red small" onclick="if(confirm('Delete habit?'))remove(db.habits,${i})">×</button></div></div>`).join('');
+document.getElementById('todayHabits').innerHTML=db.habits.slice(0,5).map(h=>`<div class="muted">• ${esc(h.name)} ${db.habitDone[today()+'_'+h.id]?'✓':''}</div>`).join('');
+document.getElementById('studyList').innerHTML=db.study.length?db.study.map((s,i)=>`<div class="item"><div class="itemtext"><b>${esc(s.subject)} – ${esc(s.topic)}</b><small>${esc(s.date)} · ${esc(s.revision)}</small></div><button class="btn red small" onclick="if(confirm('Delete entry?'))remove(db.study,${i})">×</button></div>`).join(''):'<div class="empty">No study entries yet.</div>';
+document.getElementById('goalList').innerHTML=db.goals.length?db.goals.map((g,i)=>`<div class="item ${g.done?'done':''}"><input class="check" type="checkbox" ${g.done?'checked':''} onchange="db.goals[${i}].done=this.checked;save();render()"><div class="itemtext"><b>${esc(g.title)}</b><small>${esc(g.category)} · ${esc(g.date||'No deadline')}</small></div><div class="actions"><button class="btn light small" onclick="editText('goal',db.goals[${i}].title,v=>db.goals[${i}].title=v)">Edit</button><button class="btn red small" onclick="if(confirm('Delete goal?'))remove(db.goals,${i})">×</button></div></div>`).join(''):'<div class="empty">Add your first goal.</div>';
+['priority','reflection','habitNotes'].forEach(k=>document.getElementById(k).value=db.fields[k]||'');
+Object.keys(db.journal).forEach(k=>{if(document.getElementById(k))document.getElementById(k).value=db.journal[k]||''});
+let j=due.filter(t=>t.done).length;document.getElementById('report').innerHTML=`<p><b>Tasks completed:</b> ${db.tasks.filter(t=>t.done).length} / ${db.tasks.length}</p><div class="progress"><i style="width:${db.tasks.length?db.tasks.filter(t=>t.done).length/db.tasks.length*100:0}%"></i></div><p><b>Study entries:</b> ${db.study.length}</p><p><b>Goals completed:</b> ${db.goals.filter(g=>g.done).length} / ${db.goals.length}</p><p><b>Habits available:</b> ${db.habits.length}</p>`;
+updateStats();
+}
+function updateStats(){let ts=db.tasks.filter(t=>!t.date||t.date===today()),done=ts.filter(t=>t.done).length;document.getElementById('taskCount').textContent=done+'/'+ts.length;let hd=db.habits.filter(h=>db.habitDone[today()+'_'+h.id]).length;document.getElementById('habitCount').textContent=hd+'/'+db.habits.length;document.getElementById('goalCount').textContent=db.goals.filter(g=>!g.done).length}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='keshav-mentor-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup downloaded')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.habits)throw 0;db=x;save();render();toast('Backup restored')}catch(_){alert('Invalid backup file')}};r.readAsText(f)}
+function clearData(){if(confirm('Delete all saved KESHAV app data from this browser? Export a backup first if needed.')){localStorage.removeItem(KEY);db=fresh();save();render();toast('App data cleared')}}
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
