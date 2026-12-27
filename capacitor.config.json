@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.keshav.mentor",
+  "appName": "Keshav Mentor",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
