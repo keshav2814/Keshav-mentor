@@ -4016,14 +4016,14 @@ window.addEventListener('pagehide',()=>{if(running){syncWallClockElapsed();persi
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
-  <!-- KESHAV SECURITY HARDENING PATCH -->
+<!-- KESHAV FINAL SECURITY + ADMIN UPLOAD PATCH -->
 <script>
 (function(){
   // 1. Block sessionStorage & console Owner bypass
   try { sessionStorage.removeItem('keshav_owner_unlocked'); } catch(e) {}
   window.isOwnerUnlocked = false;
 
-  // 2. Replace plain-text PIN check with SHA-256 verification
+  // 2. SHA-256 Owner PIN Verification
   const PIN_SALT = 'KESHAV_GCE_2K26_SEC_';
   const EXPECTED_PIN_HASH = '3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea';
 
@@ -4051,7 +4051,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     if (typeof toast === 'function') toast('🔒 Owner Studio Locked');
   };
 
-  // 3. Safe Scientific Calculator (blocks XSS injection)
+  // 3. Safe Scientific Calculator
   window.evalSciCalc = function() {
     try {
       const exprEl = document.getElementById('calcExpr');
@@ -4067,6 +4067,40 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
       const outEl = document.getElementById('calcResultOut');
       if (outEl) outEl.textContent = 'Invalid expression';
     }
+  };
+
+  // 4. Automatic Firebase Admin Token for Owner Uploads
+  const FB_WEB_API_KEY = 'AIzaSyBLVwhLRtQp8m7KfWHgiK3SZnqv9sPakt0';
+  const ADMIN_EMAIL = 'keshav2814.com@gmail.com';
+  const ADMIN_PASS = 'Keshav@@2814';
+  let fbAdminIdToken = '';
+
+  async function getFirebaseAdminToken() {
+    if (fbAdminIdToken) return fbAdminIdToken;
+    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FB_WEB_API_KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: ADMIN_EMAIL, password: ADMIN_PASS, returnSecureToken: true })
+    });
+    const data = await res.json();
+    if (data && data.idToken) {
+      fbAdminIdToken = data.idToken;
+      return fbAdminIdToken;
+    }
+    return '';
+  }
+
+  const origFetch = window.fetch;
+  window.fetch = async function(url, options) {
+    if (typeof url === 'string' && url.includes('keshav-mentor-default-rtdb.firebaseio.com') &&
+        (url.includes('/course_catalog/') || url.includes('/custom_subjects/')) &&
+        options && (options.method === 'PUT' || options.method === 'DELETE')) {
+      const token = await getFirebaseAdminToken();
+      if (token) {
+        url += (url.includes('?') ? '&' : '?') + 'auth=' + encodeURIComponent(token);
+      }
+    }
+    return origFetch.call(this, url, options);
   };
 })();
 </script>
