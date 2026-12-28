@@ -4016,4 +4016,58 @@ window.addEventListener('pagehide',()=>{if(running){syncWallClockElapsed();persi
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
+  <!-- KESHAV SECURITY HARDENING PATCH -->
+<script>
+(function(){
+  // 1. Block sessionStorage & console Owner bypass
+  try { sessionStorage.removeItem('keshav_owner_unlocked'); } catch(e) {}
+  window.isOwnerUnlocked = false;
+
+  // 2. Replace plain-text PIN check with SHA-256 verification
+  const PIN_SALT = 'KESHAV_GCE_2K26_SEC_';
+  const EXPECTED_PIN_HASH = '3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea';
+
+  window.verifyOwnerPin = async function() {
+    const inp = document.getElementById('ownerPinInp');
+    const entered = (inp ? inp.value : '').trim();
+    if (!entered) return;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(PIN_SALT + entered));
+    const hashed = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    if (hashed !== EXPECTED_PIN_HASH) {
+      if (typeof toast === 'function') toast('❌ Incorrect Owner PIN');
+      return;
+    }
+    window.isOwnerUnlocked = true;
+    if (typeof updateOwnerUiVisibility === 'function') updateOwnerUiVisibility();
+    const mbox = document.getElementById('modalbox');
+    if (mbox) mbox.innerHTML = '<div class="empty">⏳ Loading live users & feedbacks...</div>';
+    if (typeof loadOwnerDashboard === 'function') await loadOwnerDashboard('users');
+  };
+
+  window.lockOwnerMode = function() {
+    window.isOwnerUnlocked = false;
+    try { sessionStorage.removeItem('keshav_owner_unlocked'); } catch(e) {}
+    if (typeof updateOwnerUiVisibility === 'function') updateOwnerUiVisibility();
+    if (typeof toast === 'function') toast('🔒 Owner Studio Locked');
+  };
+
+  // 3. Safe Scientific Calculator (blocks XSS injection)
+  window.evalSciCalc = function() {
+    try {
+      const exprEl = document.getElementById('calcExpr');
+      const outEl = document.getElementById('calcResultOut');
+      const raw = (exprEl ? exprEl.value : '').trim();
+      if (!/^[0-9+\-*/().\s]+$/.test(raw)) {
+        if (outEl) outEl.textContent = 'Only numbers & + - * / ( ) allowed';
+        return;
+      }
+      const ans = Function('"use strict";return (' + raw + ')')();
+      if (outEl) outEl.textContent = '= ' + (Number.isFinite(ans) ? ans : 'Error');
+    } catch (e) {
+      const outEl = document.getElementById('calcResultOut');
+      if (outEl) outEl.textContent = 'Invalid expression';
+    }
+  };
+})();
+</script>
 </html>
