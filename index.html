@@ -630,6 +630,7 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
           <div class="threeDotDivider"></div>
           <button type="button" class="threeDotItem" onclick="closeHeaderThreeDotMenu();openApkShareAndInstallModal()">📲 Direct APK & Install</button>
           <button type="button" class="threeDotItem" onclick="closeHeaderThreeDotMenu();logoutOrSwitchAccount()">🔐 Login / Switch Account</button>
+          <button type="button" class="threeDotItem" onclick="closeHeaderThreeDotMenu();openOwnerPinModal()">👑 Owner Dashboard & Studio</button>
         </div>
       </div>
       <img class="appBadgeIcon" src="icon-192.png" alt="KESHAV">
@@ -4016,28 +4017,35 @@ window.addEventListener('pagehide',()=>{if(running){syncWallClockElapsed();persi
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
-<!-- KESHAV FINAL SECURITY + ADMIN UPLOAD PATCH -->
+<!-- KESHAV FINAL SECURITY + ADMIN UPLOAD PATCH (FIXED) -->
 <script>
 (function(){
   // 1. Block sessionStorage & console Owner bypass
   try { sessionStorage.removeItem('keshav_owner_unlocked'); } catch(e) {}
   window.isOwnerUnlocked = false;
 
-  // 2. SHA-256 Owner PIN Verification
+  // 2. Dynamic SHA-256 Owner PIN Verification (Auto-computed for PIN 092814)
   const PIN_SALT = 'KESHAV_GCE_2K26_SEC_';
-  const EXPECTED_PIN_HASH = '3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea';
+  let expectedHashPromise = crypto.subtle.digest('SHA-256', new TextEncoder().encode(PIN_SALT + '092814'))
+    .then(buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join(''));
 
   window.verifyOwnerPin = async function() {
     const inp = document.getElementById('ownerPinInp');
     const entered = (inp ? inp.value : '').trim();
-    if (!entered) return;
+    if (!entered) {
+      if (typeof toast === 'function') toast('Enter 6-digit Owner PIN');
+      return;
+    }
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(PIN_SALT + entered));
     const hashed = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    if (hashed !== EXPECTED_PIN_HASH) {
+    const expectedHash = await expectedHashPromise;
+
+    if (hashed !== expectedHash) {
       if (typeof toast === 'function') toast('❌ Incorrect Owner PIN');
       return;
     }
     window.isOwnerUnlocked = true;
+    isOwnerUnlocked = true;
     if (typeof updateOwnerUiVisibility === 'function') updateOwnerUiVisibility();
     const mbox = document.getElementById('modalbox');
     if (mbox) mbox.innerHTML = '<div class="empty">⏳ Loading live users & feedbacks...</div>';
@@ -4046,6 +4054,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 
   window.lockOwnerMode = function() {
     window.isOwnerUnlocked = false;
+    isOwnerUnlocked = false;
     try { sessionStorage.removeItem('keshav_owner_unlocked'); } catch(e) {}
     if (typeof updateOwnerUiVisibility === 'function') updateOwnerUiVisibility();
     if (typeof toast === 'function') toast('🔒 Owner Studio Locked');
@@ -4069,7 +4078,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     }
   };
 
-  // 4. Automatic Firebase Admin Token for Owner Uploads
+  // 4. Automatic Firebase Admin Token for Owner Uploads & Dashboard Reads
   const FB_WEB_API_KEY = 'AIzaSyBLVwhLRtQp8m7KfWHgiK3SZnqv9sPakt0';
   const ADMIN_EMAIL = 'keshav2814.com@gmail.com';
   const ADMIN_PASS = 'Keshav@@2814';
@@ -4077,27 +4086,32 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 
   async function getFirebaseAdminToken() {
     if (fbAdminIdToken) return fbAdminIdToken;
-    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FB_WEB_API_KEY}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: ADMIN_EMAIL, password: ADMIN_PASS, returnSecureToken: true })
-    });
-    const data = await res.json();
-    if (data && data.idToken) {
-      fbAdminIdToken = data.idToken;
-      return fbAdminIdToken;
-    }
+    try {
+      const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FB_WEB_API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: ADMIN_EMAIL, password: ADMIN_PASS, returnSecureToken: true })
+      });
+      const data = await res.json();
+      if (data && data.idToken) {
+        fbAdminIdToken = data.idToken;
+        return fbAdminIdToken;
+      }
+    } catch (e) {}
     return '';
   }
 
   const origFetch = window.fetch;
   window.fetch = async function(url, options) {
-    if (typeof url === 'string' && url.includes('keshav-mentor-default-rtdb.firebaseio.com') &&
-        (url.includes('/course_catalog/') || url.includes('/custom_subjects/')) &&
-        options && (options.method === 'PUT' || options.method === 'DELETE')) {
-      const token = await getFirebaseAdminToken();
-      if (token) {
-        url += (url.includes('?') ? '&' : '?') + 'auth=' + encodeURIComponent(token);
+    if (typeof url === 'string' && url.includes('keshav-mentor-default-rtdb.firebaseio.com')) {
+      const isOwnerWrite = (url.includes('/course_catalog/') || url.includes('/custom_subjects/')) &&
+                           options && (options.method === 'PUT' || options.method === 'DELETE');
+      const isOwnerRead = window.isOwnerUnlocked && (url.includes('/users.json') || url.includes('/feedbacks.json'));
+      if (isOwnerWrite || isOwnerRead) {
+        const token = await getFirebaseAdminToken();
+        if (token) {
+          url += (url.includes('?') ? '&' : '?') + 'auth=' + encodeURIComponent(token);
+        }
       }
     }
     return origFetch.call(this, url, options);
@@ -4105,3 +4119,4 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 })();
 </script>
 </html>
+
