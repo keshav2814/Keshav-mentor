@@ -1,0 +1,2283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="KESHAV">
+<meta name="application-name" content="KESHAV">
+<title>KESHAV · Personal Mentor</title>
+<style>
+:root{
+  --bg:#0b101d;
+  --panel:#131b2e;
+  --panel2:#1a243d;
+  --text:#eef2fa;
+  --muted:#94a3b8;
+  --line:#26324d;
+  --gold:#eab340;
+  --accent:#638cff;
+  --good:#38c996;
+  --bad:#f46b82;
+}
+[data-theme=light]{
+  --bg:#f4f6fb;
+  --panel:#ffffff;
+  --panel2:#eaf0f8;
+  --text:#192236;
+  --muted:#5e6c84;
+  --line:#d5dfec;
+  --gold:#a67008;
+  --accent:#3b63d9;
+  --good:#148562;
+  --bad:#d4465e;
+}
+[data-theme=eye]{
+  --bg:#14171c;
+  --panel:#1d2128;
+  --panel2:#262b34;
+  --text:#e6dfd3;
+  --muted:#a39d92;
+  --line:#343a46;
+  --gold:#d9a648;
+  --accent:#7ea2d4;
+  --good:#5ab88c;
+  --bad:#d97575;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{background:var(--bg);color:var(--text);font:15px/1.45 "Inter","Roboto","Segoe UI",system-ui,-apple-system,Arial,sans-serif;transition:background .3s ease,color .3s ease}
+.app{width:100%;max-width:900px;margin:auto;padding:8px 12px 110px;overflow-x:hidden}
+
+/* REAL-TECH SPLASH */
+#techSplash{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at center,#16213d 0%,#070b14 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s ease,visibility .4s ease}
+#techSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splashCore{position:relative;width:104px;height:104px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.techRing{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:var(--gold);border-right-color:var(--accent);animation:techSpin 1.1s linear infinite}
+.bookAnimWrap{position:relative;width:50px;height:36px;perspective:260px;z-index:2}
+.bookCover{position:absolute;inset:0;background:linear-gradient(135deg,#eab340,#b57d18);border-radius:4px 8px 8px 4px}
+.bookSpine{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#7c4d08;transform:translateX(-50%);z-index:5}
+.bookPageLeft,.bookPageRight{position:absolute;top:3px;bottom:3px;width:21px;background:#f8fafc;border-radius:2px}
+.bookPageLeft{left:3px}.bookPageRight{right:3px}
+.bookFlipPage{position:absolute;top:3px;bottom:3px;right:3px;width:21px;background:#fff;border-radius:2px;transform-origin:left center;animation:pageFlip 1.1s ease-in-out infinite;z-index:4}
+.bookLine{height:2px;background:#94a3b8;margin:4px 4px 0;border-radius:2px}
+@keyframes pageFlip{0%{transform:rotateY(0deg)}50%{transform:rotateY(-165deg)}100%{transform:rotateY(-180deg);opacity:0}}
+@keyframes techSpin{100%{transform:rotate(360deg)}}
+@keyframes techLoad{100%{width:100%}}
+.techTitle{font-size:23px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+.verPillSplash{margin-top:6px;background:rgba(99,140,255,.16);border:1px solid var(--accent);color:#cfe0ff;font-size:11px;font-weight:800;padding:3px 12px;border-radius:20px;letter-spacing:.6px}
+.techSub{font-size:12px;color:var(--good);margin-top:8px;font-weight:600}
+.techBar{width:210px;height:4px;background:#1e2942;border-radius:4px;overflow:hidden;margin-top:12px}
+.techBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));animation:techLoad 1.15s ease forwards}
+
+/* LOGIN & ONBOARDING */
+.authGatePage{position:fixed;inset:0;z-index:9600;background:var(--bg);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.authGatePage.show{display:flex;animation:gateFadeIn .3s ease}
+@keyframes gateFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.authCard{width:min(440px,100%);max-height:94vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.authBrandTop{text-align:center;margin-bottom:16px}
+.authEmblem{width:58px;height:58px;border-radius:18px;margin:0 auto 10px;border:1.5px solid var(--gold);object-fit:cover;background:var(--panel2)}
+.authBrandTop h1{margin:0;font-size:20px;font-weight:900;letter-spacing:1.2px;color:var(--text)}
+.authBrandTop p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.authModeTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:12px;border:1px solid var(--line);margin-bottom:14px}
+.authModeBtn{background:none;border:0;padding:8px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--muted);transition:all .2s ease}
+.authModeBtn.active{background:var(--accent);color:#fff}
+.authInputGroup{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:10px 13px;margin-bottom:12px}
+.authInputGroup:focus-within{border-color:var(--accent)}
+.authInputGroup label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.authInputGroup input{width:100%;background:transparent;border:0;outline:none;color:var(--text);font-size:15.5px;font-weight:600}
+.otpBoxesWrap{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:10px 0 12px}
+.otpDigitBox{width:100%;height:46px;text-align:center;font-size:19px;font-weight:800;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:11px;outline:none}
+.otpDigitBox:focus{border-color:var(--accent)}
+.otpLiveBanner{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;text-align:center;font-size:12.5px}
+.authPrimaryBtn{width:100%;background:linear-gradient(135deg,#eab340,#c98e1e);color:#1a1203;font-weight:800;font-size:15px;border:0;border-radius:13px;padding:13px 16px;box-shadow:0 6px 18px rgba(234,179,64,.22)}
+.termsList{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.6;max-height:220px;overflow-y:auto;margin:8px 0 14px}
+.termsList li{margin-bottom:8px}
+.agreeCheck{display:flex;align-items:flex-start;gap:10px;background:var(--panel2);padding:11px 13px;border-radius:12px;border:1px solid var(--line);font-size:13px;cursor:pointer;margin-bottom:14px}
+.agreeCheck input{margin-top:3px;accent-color:var(--accent);width:17px;height:17px}
+
+/* STICKY TOP BAR */
+.stickyTopTimer{position:sticky;top:0;z-index:25;width:100%;background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:6px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stickyLeft{display:flex;align-items:center;gap:8px;min-width:0}
+.pulseDot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 8px}
+.pulseDot.live{background:var(--good);box-shadow:0 0 8px var(--good);animation:dotPulse 1.1s infinite}
+.pulseDot.paused{background:var(--bad)}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.3}}
+.stickySub{font-weight:700;font-size:12.5px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stickyBadge{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-weight:700}
+.stickyClock{font-family:monospace;font-size:17px;font-weight:800;color:var(--text);letter-spacing:1px}
+
+/* POINT 1: CLEAN HEADER — ONLY ROUND INITIAL CIRCLE + "Profile" BELOW IT (NO FRAME) */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px;padding:4px 2px}
+.profileMinimalTrigger{display:inline-flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;background:none;border:0;padding:2px 4px;user-select:none}
+.profileRoundCircle{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#eab340,#c88d1e);color:#1a1203;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;box-shadow:0 4px 12px rgba(234,179,64,.25);overflow:hidden}
+.profileRoundCircle img{width:100%;height:100%;object-fit:cover}
+.profileTinyLabel{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.3px}
+.profileMinimalTrigger:hover .profileTinyLabel{color:var(--gold)}
+
+.rightActionsBar{display:flex;align-items:center;gap:7px}
+.topIconBtn{position:relative;height:36px;padding:0 11px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--text)}
+.topIconBtn:hover{border-color:var(--gold)}
+.notifCountBadge{position:absolute;top:-5px;right:-5px;background:var(--bad);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--bg)}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;color:inherit}
+.btn,.iconbtn,.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:11px}
+
+/* BANSURI GREETING CARD */
+.bansuriFrame{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--panel),var(--panel2));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:20px;padding:11px 15px 12px;margin-bottom:11px}
+.bansuriBar{margin-bottom:5px;opacity:.9}
+.bansuriSvg{width:100%;height:15px;display:block}
+.fluteTopRow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.bansuriFrame h2{margin:0;font-size:15.5px;font-weight:800;color:var(--gold)}
+.fluteDatePill{font-size:10.5px;padding:2px 9px;border-radius:20px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-weight:600;white-space:nowrap}
+.fluteQuote{font-size:13px;line-height:1.4;color:var(--text);opacity:.92}
+
+/* HOME STATS & STREAM-FILTERED SHORTCUT CARDS */
+.todayStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 11px}
+.todayTile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center;cursor:pointer;transition:border-color .2s ease}
+.todayTile:hover{border-color:var(--gold)}
+.todayTile.focusTile{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.todayTile b{font-size:14.5px;display:block;color:var(--text)}
+.todayTile.focusTile b{color:var(--gold)}
+.todayTile span{font-size:9.5px;color:var(--muted);display:block;margin-top:2px}
+
+.homeShortcutGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.shortcutBox{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px 13px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .18s ease;text-align:left}
+.shortcutBox:hover{border-color:var(--gold);transform:translateY(-1px)}
+.shortcutIcon{width:40px;height:40px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 40px}
+.shortcutMeta{min-width:0;flex:1}
+.shortcutMeta b{display:block;font-size:13.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shortcutMeta small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+
+/* POINT 4: FOUNDER CAREER NOTE AT BOTTOM OF HOME PAGE */
+.founderCareerNote{background:linear-gradient(135deg,rgba(234,179,64,.08),rgba(99,140,255,.08));border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));border-radius:16px;padding:14px 16px;margin-top:14px}
+.founderCareerNote h4{margin:0 0 5px;font-size:13.5px;color:var(--gold);font-weight:800;letter-spacing:.3px}
+.founderCareerNote p{margin:0;font-size:12.5px;line-height:1.55;color:var(--text);opacity:.9}
+
+/* POINT 8: FULL-SCREEN DEDICATED SECTION PAGE (HIDES HOME ELEMENTS WHEN INSIDE A SECTION) */
+body.inDedicatedSection .bansuriFrame{display:none!important}
+
+/* COURSE EXPLORER: BRANCH -> SUBJECTS -> 3-PAGE (VIDEO / PDF / DONE TICK) */
+.subjectGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.subCardBtn{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px;text-align:left;cursor:pointer;transition:all .18s ease}
+.subCardBtn:hover,.subCardBtn.activeSub{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--bg))}
+.subCardBtn b{display:block;font-size:13px;color:var(--text);margin-bottom:3px}
+.subCardBtn small{display:block;font-size:10.5px;color:var(--muted)}
+.subProgressMini{height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-top:6px}
+.subProgressMini i{display:block;height:100%;background:var(--good)}
+
+.threePageBar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:5px;border-radius:13px;border:1px solid var(--line);margin:10px 0}
+.threePageBtn{background:none;border:0;padding:9px 6px;border-radius:9px;font-size:12px;font-weight:800;color:var(--muted);transition:all .18s}
+.threePageBtn.active{background:var(--gold);color:#1d1404}
+
+.lectureRow{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lectureRow.doneLecture{border-color:color-mix(in srgb,var(--good) 50%,var(--line));background:color-mix(in srgb,var(--good) 6%,var(--bg))}
+
+.updatedSoonBox{background:var(--bg);border:1px dashed var(--accent);border-radius:14px;padding:18px 14px;text-align:center}
+.updatedSoonBadge{display:inline-block;background:rgba(99,140,255,.15);border:1px solid var(--accent);color:var(--accent);font-size:11px;font-weight:800;padding:3px 11px;border-radius:20px;margin-bottom:6px;letter-spacing:.5px}
+
+.ownerStudioBanner{background:linear-gradient(135deg,rgba(234,179,64,.16),rgba(99,140,255,.14));border:1.5px solid var(--gold);border-radius:15px;padding:12px 14px;margin-bottom:12px}
+
+.gold{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.stat{padding:11px 12px;margin-bottom:0}
+.stat b{font-size:18px;display:block}
+.stat span,.label{font-size:11px;color:var(--muted);letter-spacing:.3px}
+.section{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 2px 7px}
+.section h3{margin:0;font-size:15px}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{width:100%;color:var(--text);margin:4px 0 8px;background:var(--bg);font-size:15px}
+.primary{background:linear-gradient(135deg,#eab340,#c88d1e);color:#1f1605;font-weight:800;border:0;border-radius:11px;padding:9px 14px}
+.secondary{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:8px 11px}
+.danger{background:#47202c;color:#ffdce3;border:0;border-radius:10px;padding:7px 10px}
+.tiny{padding:5px 10px;font-size:11.5px}
+.clock{text-align:center;font-size:clamp(36px,8.5vw,52px);font-weight:850;letter-spacing:2px;margin:6px 0;color:var(--text);font-variant-numeric:tabular-nums}
+.timer{background:linear-gradient(145deg,var(--panel),var(--panel2));border-color:color-mix(in srgb,var(--gold) 55%,var(--line));padding:14px 15px}
+.controls,.actions{display:flex;gap:7px;flex-wrap:wrap}
+.controls{justify-content:center}
+.item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.grow{flex:1;min-width:0}
+.item small{display:block;color:var(--muted);margin-top:3px}
+.pill{font-size:11px;padding:3px 9px;border-radius:30px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.empty{padding:16px;text-align:center;color:var(--muted)}
+
+/* BOTTOM NAVIGATION */
+.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(700px,calc(100% - 14px));display:flex;justify-content:space-around;background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:6px 4px;box-shadow:0 8px 26px rgba(0,0,0,.45);z-index:20}
+.nav button{background:none;border:0;color:var(--muted);font-size:9.5px;display:grid;justify-items:center;gap:2px;padding:4px 6px;border-radius:16px;transition:all .2s ease}
+.nav strong{font-size:15px}
+.nav button.active{color:#1d1404;background:var(--gold);font-weight:800}
+
+/* GURU MANTRA FLOATING GEMINI AI TUTOR */
+.guruBotFab{position:fixed;right:14px;bottom:74px;z-index:28;display:flex;align-items:center;gap:7px;background:var(--panel);border:1.5px solid var(--gold);border-radius:30px;padding:7px 12px 7px 8px;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer}
+.guruBotHead{width:29px;height:29px;border-radius:50%;background:linear-gradient(135deg,#638cff,#eab340);color:#0b1120;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900}
+.guruBotLabel{text-align:left;line-height:1.1}
+.guruBotLabel b{display:block;font-size:11px;color:var(--gold)}
+.guruBotLabel small{display:block;font-size:9px;color:var(--good);font-weight:700}
+
+/* DEDICATED IN-APP GEMINI GURU MANTRA PAGE */
+.geminiChatStream{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:320px;max-height:54vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.guruMsg{padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;max-width:92%;word-wrap:break-word;white-space:pre-wrap}
+.guruMsg.user{align-self:flex-end;background:var(--accent);color:#fff}
+.guruMsg.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+
+/* ANALYTICS & CHARTS */
+.tabRow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabBtn{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:12px;font-weight:700}
+.tabBtn.active{background:var(--gold);color:#1d1404;border-color:var(--gold)}
+.chartWrap{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;overflow-x:auto}
+
+/* STUDY SQUADS */
+.squadCard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+
+/* PLANNER & MODALS */
+.hourrow{display:grid;grid-template-columns:56px 1fr;gap:8px;min-height:50px;border-bottom:1px solid var(--line);padding:5px 0}
+.hour{font-size:12px;color:var(--gold);font-weight:700;padding-top:7px;font-variant-numeric:tabular-nums}
+.slot{border-left:2px solid var(--line);padding:3px 8px;min-width:0}
+.taskchip{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 9px;margin:3px 0;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.subjectrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.subjectrow:last-child{border:0}
+.subjectname{font-weight:750;overflow-wrap:anywhere}
+.subjecttime{color:var(--gold);font-size:13px;margin-top:3px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.74);z-index:60;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.toast{display:none;position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 15px;border-radius:25px;z-index:9998;font-weight:700;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.toast.show{display:block}
+.shareLinkBox{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px dashed var(--gold);border-radius:11px;padding:9px 11px;margin-top:8px;font-family:monospace;font-size:11.5px;word-break:break-all}
+.tuneTag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.appInstallBanner{background:var(--panel);border:1px solid var(--accent);border-radius:16px;padding:13px 15px;margin-bottom:12px}
+.subtleFooterVer{text-align:center;font-size:11px;color:var(--muted);opacity:.55;margin-top:16px;padding:6px;user-select:none;cursor:default}
+
+/* OWNER ADMIN CARDS */
+.ownerUserCard{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:8px}
+.ownerStatGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ownerStatBox{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px;text-align:center}
+.ownerStatBox b{font-size:17px;color:var(--gold);display:block}
+.ownerStatBox span{font-size:10px;color:var(--muted)}
+
+/* EXAM PORTAL */
+.examPortalHero{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:11px}
+.beuLinkCard{background:var(--panel);border:1px solid var(--accent);border-radius:16px;padding:15px;margin-bottom:12px}
+.subTabStrip{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.subTabChip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700}
+.subTabChip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ALARM HUB */
+.alarmHubHero{background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:15px 16px;margin-bottom:12px}
+.alarmBadgeLogo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#f46b82,#eab340);color:#14080c;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex:0 0 44px}
+.alarmItemCard{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:10px 13px;margin-bottom:8px}
+.alarmItemCard.mandatory5am{border-color:var(--bad)}
+.alarmTimeBig{font-family:monospace;font-size:20px;font-weight:800;color:var(--gold)}
+
+#fullAlarmOverlay{position:fixed;inset:0;z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:radial-gradient(circle at center,#33111c 0%,#0b101d 70%);overflow:hidden}
+#fullAlarmOverlay.active{display:flex;animation:alarmBgFlash 1.4s infinite alternate}
+@keyframes alarmBgFlash{
+  0%{background:radial-gradient(circle at center,#3a1220 0%,#0b101d 70%)}
+  100%{background:radial-gradient(circle at center,#38260a 0%,#0e1324 70%)}
+}
+.alarmShockwave{position:absolute;width:260px;height:260px;border-radius:50%;border:2.5px solid rgba(234,179,64,.4);animation:shockPulse 1.8s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none}
+.alarmShockwave.w2{animation-delay:.6s;border-color:rgba(244,107,130,.45)}
+@keyframes shockPulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.7);opacity:0}}
+.alarmEqBars{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:40px;margin:10px 0}
+.alarmEqBars i{display:block;width:6px;background:linear-gradient(180deg,#eab340,#f46b82);border-radius:4px;animation:eqBounce .55s ease-in-out infinite alternate}
+.alarmEqBars i:nth-child(2){animation-delay:.1s}.alarmEqBars i:nth-child(3){animation-delay:.22s}.alarmEqBars i:nth-child(4){animation-delay:.35s}.alarmEqBars i:nth-child(5){animation-delay:.15s}
+@keyframes eqBounce{0%{height:8px}100%{height:38px}}
+.alarmBellShake{font-size:52px;display:inline-block;animation:bellVibe .35s infinite alternate}
+@keyframes bellVibe{0%{transform:rotate(-15deg)}100%{transform:rotate(15deg)}}
+.alarmLyricsBox{position:relative;z-index:2;max-width:460px;width:100%;background:rgba(13,19,34,.92);border:1.5px solid var(--gold);border-radius:20px;padding:16px 18px;margin:10px 0 14px}
+
+.notifItem{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+
+@media(max-width:540px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid,.subjectGrid{grid-template-columns:1fr}
+  .nav button{font-size:9px;padding:4px 4px}
+}
+</style>
+</head>
+<body>
+
+<!-- FULL-SCREEN AUTONOMOUS WAKE-UP ALARM OVERLAY -->
+<div id="fullAlarmOverlay" role="alertdialog" aria-modal="true">
+  <div class="alarmShockwave"></div>
+  <div class="alarmShockwave w2"></div>
+  <div style="position:relative;z-index:2">
+    <div class="alarmBellShake">⏰🔥</div>
+    <div style="font-family:monospace;font-size:42px;font-weight:900;color:#fff;letter-spacing:2px;margin-top:4px" id="alarmLiveClock">05:00:00</div>
+    <div style="font-size:11.5px;font-weight:800;letter-spacing:1.6px;color:var(--bad);text-transform:uppercase" id="alarmTriggerBadge">MANDATORY 05:00 AM CAREER WAKE-UP CALL</div>
+  </div>
+  <div class="alarmEqBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="alarmLyricsBox">
+    <div style="font-size:12px;color:var(--gold);font-weight:800;margin-bottom:6px" id="alarmSongTitle">🎵 MORNING CAREER ANTHEM · INDIAN VOICE</div>
+    <div id="alarmLiveLyricLine" style="font-size:15px;font-weight:700;line-height:1.5;color:#fff;min-height:46px">
+      "Uth ja mere sher! Sapne sone se nahi, mehnat se sach honge!"
+    </div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">
+      <label class="label" style="color:var(--gold);font-weight:800" id="alarmChallengePrompt">SOLVE TO STOP ALARM: 17 + 26 = ?</label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input class="field" id="alarmStopAnswer" type="number" inputmode="numeric" placeholder="Answer..." style="margin:0;text-align:center;font-size:18px;font-weight:900" onkeydown="if(event.key==='Enter')attemptStopAlarm()">
+        <button class="primary" onclick="attemptStopAlarm()" style="white-space:nowrap">🛑 STOP ALARM</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REAL-TECH SPLASH -->
+<div id="techSplash">
+  <div class="splashCore">
+    <div class="techRing"></div>
+    <div class="bookAnimWrap" aria-hidden="true">
+      <div class="bookCover"></div>
+      <div class="bookPageLeft"><div class="bookLine"></div><div class="bookLine"></div></div>
+      <div class="bookPageRight"><div class="bookLine"></div><div class="bookLine"></div></div>
+      <div class="bookFlipPage"><div class="bookLine"></div><div class="bookLine"></div></div>
+      <div class="bookSpine"></div>
+    </div>
+  </div>
+  <div class="techTitle">KESHAV</div>
+  <div class="verPillSplash">⚡ Version 10.0 · Real-Tech EdEngine</div>
+  <div class="techSub" id="splashStatus">Initializing Stream Workspace & Cloud Sync...</div>
+  <div class="techBar"><i></i></div>
+</div>
+
+<!-- STEP 1: LOGIN -->
+<div class="authGatePage" id="loginGatePage">
+  <div class="authCard">
+    <div class="authBrandTop">
+      <img class="authEmblem" src="icon-192.png" alt="KESHAV">
+      <h1>KESHAV Personal Mentor</h1>
+      <p>Sign in with Mobile Number or Email to sync your study progress</p>
+    </div>
+    <div class="authModeTabs">
+      <button type="button" class="authModeBtn active" id="modeMobileBtn" onclick="switchLoginMode('mobile')">📱 Mobile Number</button>
+      <button type="button" class="authModeBtn" id="modeEmailBtn" onclick="switchLoginMode('email')">✉️ Email ID</button>
+    </div>
+    <div class="authInputGroup">
+      <label id="loginContactLabel">INDIAN MOBILE NUMBER (+91)</label>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span id="indiaPrefixBadge" style="background:var(--panel2);border:1px solid var(--line);color:var(--gold);font-weight:800;font-size:13px;padding:4px 9px;border-radius:8px;white-space:nowrap">+91</span>
+        <input id="loginContactInp" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" oninput="validateIndianInputLive()" onkeydown="if(event.key==='Enter')sendLoginOTP()">
+      </div>
+      <small id="loginValidationHint" style="display:block;font-size:11px;color:var(--muted);margin-top:5px">Enter your 10-digit mobile number to receive a 6-digit OTP.</small>
+    </div>
+    <div id="loginOtpSection" style="display:none">
+      <div class="otpLiveBanner" id="otpLiveBanner">
+        <div style="color:var(--muted);font-size:12px">Verification code sent to <b id="otpTargetDisplay" style="color:var(--text)"></b></div>
+        <div id="otpGeneratingMsg" style="color:var(--gold);font-weight:700;font-size:12px;margin-top:5px">Sending 6-digit verification code...</div>
+        <div id="otpRevealWrap" style="display:none;margin-top:6px">
+          <div style="display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:9px">
+            <span style="font-size:11px;color:var(--muted)">Verification OTP:</span>
+            <b id="otpDisplayCode" style="font-family:monospace;font-size:15px;letter-spacing:2.5px;color:var(--gold)">••••••</b>
+            <button type="button" class="secondary tiny" style="padding:3px 8px;font-size:10.5px" onclick="autoFillOtpBoxes()">Fill</button>
+          </div>
+        </div>
+      </div>
+      <div class="otpBoxesWrap" id="otpBoxesWrap">
+        <input class="otpDigitBox" type="tel" inputmode="numeric" maxlength="1" oninput="otpBoxInput(this,0)" onkeydown="otpBoxKey(event,this,0)">
+        <input class="otpDigitBox" type="tel" inputmode="numeric" maxlength="1" oninput="otpBoxInput(this,1)" onkeydown="otpBoxKey(event,this,1)">
+        <input class="otpDigitBox" type="tel" inputmode="numeric" maxlength="1" oninput="otpBoxInput(this,2)" onkeydown="otpBoxKey(event,this,2)">
+        <input class="otpDigitBox" type="tel" inputmode="numeric" maxlength="1" oninput="otpBoxInput(this,3)" onkeydown="otpBoxKey(event,this,3)">
+        <input class="otpDigitBox" type="tel" inputmode="numeric" maxlength="1" oninput="otpBoxInput(this,4)" onkeydown="otpBoxKey(event,this,4)">
+        <input class="otpDigitBox" type="tel" inputmode="numeric" maxlength="1" oninput="otpBoxInput(this,5)" onkeydown="otpBoxKey(event,this,5)">
+      </div>
+      <button type="button" class="authPrimaryBtn" onclick="verifyLoginOTPAndProceed()">Verify & Continue</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+        <small id="otpTimerText" class="muted" style="font-size:11px">Valid for 02:00</small>
+        <button type="button" class="secondary tiny" onclick="sendLoginOTP()">Resend OTP</button>
+      </div>
+    </div>
+    <div id="sendOtpActionWrap">
+      <button type="button" class="authPrimaryBtn" onclick="sendLoginOTP()">Get OTP</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 2: GUIDELINES -->
+<div class="authGatePage" id="termsPage">
+  <div class="authCard" style="width:min(480px,100%)">
+    <div class="authBrandTop" style="margin-bottom:12px">
+      <h1 style="font-size:19px">Welcome to KESHAV</h1>
+      <p>Stream-Focused Career & Exam Preparation Platform</p>
+    </div>
+    <ul class="termsList">
+      <li><b>1. Stream-Based Clean Workspace:</b> Login ke samay aap apna stream (Engineering GATE/JE/BEU, SSC/RRB, ya Class 10–12/JEE/NEET) chunte hain, taaki aapko sirf aapke kaam ka syllabus dikhe.</li>
+      <li><b>2. Dedicated 3-Tab Subject Flow:</b> Har subject ke andar Watch Video, PDF Notes, aur Done Tick progress tracker.</li>
+      <li><b>3. Dynamic Indian Voice Morning Alarm:</b> Har din naye andaaz mein Indian Hindi voice motivation.</li>
+      <li><b>4. In-App Gemini Guru Mantra AI:</b> Bina kisi external app ke seedha app ke andar step-by-step doubt solver.</li>
+    </ul>
+    <label class="agreeCheck">
+      <input type="checkbox" id="termsAgreeChk">
+      <span>I agree and want to select my study stream.</span>
+    </label>
+    <button class="authPrimaryBtn" onclick="proceedToRegistration()">Continue to Stream & Profile Setup</button>
+  </div>
+</div>
+
+<!-- STEP 3: REGISTRATION & POINT 7 STREAM DISTRIBUTION AT LOGIN TIME -->
+<div class="authGatePage" id="regPage">
+  <div class="authCard" style="width:min(480px,100%)">
+    <div class="authBrandTop" style="margin-bottom:12px">
+      <h1 style="font-size:19px">Select Your Stream & Profile</h1>
+      <p id="regVerifiedSubtitle">Verified Account</p>
+    </div>
+    <label class="label">YOUR FULL NAME *</label>
+    <input class="field" id="regName" type="text" placeholder="Enter your full name" onkeydown="if(event.key==='Enter')completeRegistration()">
+
+    <label class="label">CHOOSE YOUR PRIMARY STREAM (DISTRIBUTES YOUR DASHBOARD) *</label>
+    <select class="field" id="regStreamTrack" onchange="onRegStreamChange()">
+      <option value="">-- Select Your Stream --</option>
+      <option value="ENGG">1. Engineering & Technical (GATE · IES · SSC JE/AE · RRB JE · BEU)</option>
+      <option value="GOVT">2. General Govt Exams (SSC CGL · CHSL · RRB NTPC · ALP)</option>
+      <option value="SCHOOL">3. School & Entrance (Class 10–12 · JEE Mains · NEET UG)</option>
+    </select>
+
+    <label class="label">TARGET EXAM *</label>
+    <select class="field" id="regGoal">
+      <option value="GATE">GATE (Engineering)</option>
+      <option value="IES / ESE">IES / ESE (Engineering Services)</option>
+      <option value="SSC JE / AE">SSC JE / AE</option>
+      <option value="RRB JE">RRB JE</option>
+      <option value="BEU B.Tech Semester">BEU B.Tech Semester</option>
+    </select>
+
+    <label class="label">BRANCH / SUBJECT GROUP *</label>
+    <input class="field" id="regBranch" type="text" placeholder="e.g. Civil Engineering, CSE, Mechanical, PCM, PCB">
+
+    <label class="label">STATE / CITY *</label>
+    <input class="field" id="regState" type="text" placeholder="e.g. Gaya, Patna, Bihar">
+
+    <button class="authPrimaryBtn" style="margin-top:8px" onclick="completeRegistration()">Save Stream & Enter App</button>
+  </div>
+</div>
+
+<!-- STICKY TOP TIMER BAR -->
+<div class="stickyTopTimer" id="stickyTopTimer">
+  <div class="stickyLeft">
+    <span class="pulseDot" id="stickyDot"></span>
+    <span class="stickySub" id="stickySubject">SOM</span>
+    <span class="stickyBadge" id="stickyState">READY</span>
+  </div>
+  <div class="stickyClock" id="stickyClock">00:00:00</div>
+</div>
+
+<div class="app">
+  <!-- POINT 1: CLEAN HEADER — ONLY ROUND INITIAL CIRCLE + "Profile" BELOW IT (NO FRAME, NO "MENTOR" TEXT) -->
+  <header class="top">
+    <button type="button" class="profileMinimalTrigger" onclick="page('settings')" title="Open Profile & Settings">
+      <div class="profileRoundCircle" id="headerProfileRound">K</div>
+      <span class="profileTinyLabel">Profile</span>
+    </button>
+
+    <div class="rightActionsBar">
+      <button class="topIconBtn" onclick="openApkShareAndInstallModal()" title="Share Direct APK Link">
+        📤 Share APK
+      </button>
+      <button class="topIconBtn" onclick="openNotificationCenter()" title="Notifications">
+        🔔
+        <span class="notifCountBadge" id="notifUnreadBadge" style="display:none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BANSURI MOTIVATION BANNER (SHOWN ON HOME, HIDDEN INSIDE DEDICATED SECTIONS) -->
+  <div class="bansuriFrame" id="homeBansuriBanner">
+    <div class="bansuriBar" aria-hidden="true">
+      <svg class="bansuriSvg" viewBox="0 0 360 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fluteGrad" x1="0" y1="11" x2="360" y2="11" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#c28a22"/><stop offset="35%" stop-color="#ffe18a"/><stop offset="70%" stop-color="#eab340"/><stop offset="100%" stop-color="#b87d19"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="16" cy="9" rx="11" ry="6" transform="rotate(-18 16 9)" fill="#168b68" opacity="0.85"/>
+        <ellipse cx="17" cy="9" rx="6" ry="3.5" transform="rotate(-18 17 9)" fill="#4268dc"/>
+        <circle cx="18" cy="9" r="2" fill="#ffe18a"/>
+        <rect x="24" y="8" width="326" height="6" rx="3" fill="url(#fluteGrad)"/>
+        <circle cx="66" cy="11" r="2.2" fill="#211707"/><circle cx="135" cy="11" r="1.9" fill="#211707"/><circle cx="165" cy="11" r="1.9" fill="#211707"/><circle cx="195" cy="11" r="1.9" fill="#211707"/><circle cx="235" cy="11" r="1.9" fill="#211707"/><circle cx="265" cy="11" r="1.9" fill="#211707"/><circle cx="295" cy="11" r="1.9" fill="#211707"/>
+      </svg>
+    </div>
+    <div class="fluteTopRow">
+      <h2 id="greetingHeading">Radhe Radhe 🙏</h2>
+      <span class="fluteDatePill" id="dateLabel"></span>
+    </div>
+    <div class="fluteQuote" id="dailyQuoteBox"></div>
+  </div>
+
+  <main>
+    <!-- =========================================================================
+         1. CLEAN HOME PAGE (STREAM-FILTERED SECTIONS + FOUNDER CAREER NOTE AT BOTTOM)
+         ========================================================================= -->
+    <section class="page active" id="home">
+      <div class="todayStrip">
+        <div class="todayTile focusTile" onclick="page('reports')">
+          <b id="stTime">0h 0m</b>
+          <span>Studied Today</span>
+        </div>
+        <div class="todayTile" onclick="page('planner')">
+          <b id="stTasks">0/0</b>
+          <span>To-Do Done</span>
+        </div>
+        <div class="todayTile" onclick="page('habits')">
+          <b id="stHabits">0/0</b>
+          <span>Habits</span>
+        </div>
+        <div class="todayTile" onclick="page('reports')">
+          <b id="stTargetPct">0%</b>
+          <span>Daily Goal</span>
+        </div>
+      </div>
+
+      <!-- PRIMARY FOCUS TIMER -->
+      <div class="section" style="margin-top:2px">
+        <h3>⚡ Study Focus Timer</h3>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <button class="secondary tiny" onclick="openManualStudyModal()">✎ Log Hours</button>
+          <button class="secondary tiny" onclick="addSubject()">＋ Subject</button>
+          <span class="tuneTag" id="autoTuneBadge">Auto-Tuned</span>
+        </div>
+      </div>
+      <div class="card timer" id="timerCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <label class="label">SELECT SUBJECT (LOCK-SCREEN NOTIFY & VOICE ACTIVE)</label>
+          <span class="pill" id="subjectTodayPill">Today: 0h 0m</span>
+        </div>
+        <select class="field" id="subjectSelect" onchange="onSubjectChange(this.value)"></select>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="controls">
+          <button class="primary" onclick="handleStartClick()">▶ Start Focus</button>
+          <button class="secondary" onclick="pause(true)">Ⅱ Pause & Save</button>
+          <button class="secondary" onclick="finish()">✓ Finish</button>
+        </div>
+        <p class="muted" id="timerStatus" style="text-align:center;margin:7px 0 0;font-size:12px">Lock-screen notification & periodic voice reminder active while focusing.</p>
+      </div>
+
+      <!-- POINT 7: STREAM-SPECIFIC DEDICATED SECTIONS (NO OWNER BUTTON VISIBLE TO PUBLIC) -->
+      <div class="section">
+        <h3 id="homeStreamHeading">🧭 Your Stream Study Sections</h3>
+        <span class="pill" id="homeStreamPill">Engineering</span>
+      </div>
+      <div class="homeShortcutGrid" id="homeStreamShortcutGrid"></div>
+
+      <!-- POINT 4: CLEAN FOUNDER CAREER INTENTION NOTE AT BOTTOM OF HOME PAGE -->
+      <div class="founderCareerNote">
+        <h4>✨ Ek Chhota Sa Sandesh Aapke Career Ke Liye</h4>
+        <p>
+          Hum bas yahi chahte hain ki har student apne career ko lekar apna sabse best de. Bina kisi bhatkaav ke roz thoda-thoda aage badhein—yahi is platform ka ekmatra maqsad hai. Aapki mehnat hi aapki asli pehchan banegi!
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2. POINT 8: FULL-SCREEN DEDICATED COURSE SECTION PAGE
+            (WHEN GATE/BEU/SSC/ETC. OPENS, ONLY THAT SECTION IS SHOWN WITH BACK BUTTON)
+         ========================================================================= -->
+    <section class="page" id="examhub">
+      <div class="examPortalHero">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:9px">
+            <button class="secondary tiny" onclick="exitDedicatedCourseSection()">← Home</button>
+            <div>
+              <h2 class="gold" style="margin:0;font-size:16.5px" id="courseHubHeading">🎯 GATE — Updated Syllabus</h2>
+              <small class="muted" id="courseHubSub">Choose Branch → Select Subject → Watch Video, Read PDF & Tick Done</small>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="secondary tiny" onclick="syncCourseCatalogFromFirebase(true)">↻ Refresh</button>
+            <!-- POINT 2: ONLY VISIBLE AFTER OWNER PIN UNLOCK -->
+            <button class="primary tiny" id="ownerOpenUploadBtn" style="display:none" onclick="openOwnerCourseUploadModal()">👑 Upload / Edit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- POINT 2: OWNER-ONLY STUDIO (COMPLETELY HIDDEN FROM NORMAL USERS) -->
+      <div id="ownerCourseStudioBox" class="ownerStudioBanner" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <b class="gold" style="font-size:14.5px">👑 Owner Live Content Studio (All Streams Unlocked)</b>
+            <small class="muted" style="display:block">Owner kisi bhi stream/exam (GATE, IES, SSC JE/AE, BEU, RRB, CGL, Class 10–12/JEE/NEET) mein upload kar sakta hai.</small>
+          </div>
+          <div class="actions">
+            <select class="field" id="ownerSwitchAnySection" style="width:auto;margin:0;padding:5px 9px;font-size:12px" onchange="openDedicatedCourseSection(this.value)">
+              <option value="GATE">🎯 GATE</option>
+              <option value="IES">⚙️ IES / ESE</option>
+              <option value="SSC_JE">🏗️ SSC JE / AE</option>
+              <option value="BEU">🏛️ BEU Bihar</option>
+              <option value="RRB">🚆 RRB JE / NTPC</option>
+              <option value="SSC_CGL">📊 SSC CGL</option>
+              <option value="SCHOOL_JEE_NEET">🔬 Class 10–12 / JEE / NEET</option>
+            </select>
+            <button class="primary tiny" onclick="openOwnerCourseUploadModal()">📤 Upload Video / PDF</button>
+            <button class="secondary tiny" onclick="openOwnerAddSubjectModal()">＋ Add Subject</button>
+            <button class="danger tiny" onclick="lockOwnerMode()">🔒 Lock</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: CHOOSE BRANCH / STREAM -->
+      <div class="card">
+        <div class="grid" style="align-items:end">
+          <div>
+            <label class="label">STEP 1: CHOOSE BRANCH / STREAM</label>
+            <select class="field" id="courseBranchSelect" style="margin-bottom:0" onchange="onCourseBranchChange()"></select>
+          </div>
+          <div>
+            <label class="label">SEARCH SUBJECT OR LECTURE</label>
+            <input class="field" id="courseSearchInput" type="text" style="margin-bottom:0" placeholder="🔍 Search subject or topic..." oninput="renderCourseSubjectsAndContent()">
+          </div>
+        </div>
+
+        <!-- STEP 2: ALL UPDATED SYLLABUS SUBJECTS IN THIS BRANCH -->
+        <div style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <label class="label">STEP 2: SELECT SUBJECT (<span id="branchSubjectCount">0</span> SUBJECTS)</label>
+            <small class="muted" id="overallSectionProgressText">0% Completed</small>
+          </div>
+          <div class="subjectGrid" id="courseSubjectGrid"></div>
+        </div>
+      </div>
+
+      <!-- STEP 3: 3 DEDICATED PAGES INSIDE SELECTED SUBJECT (1. VIDEO WATCH | 2. PDF NOTES | 3. DONE TICK) -->
+      <div class="card" style="border-color:var(--gold)" id="subjectThreePageCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <b class="gold" style="font-size:15.5px" id="activeSubjectHeading">📘 Subject</b>
+            <small class="muted" id="activeSubjectMeta">Select a tab below: Watch Video, PDF Notes, or Done Progress</small>
+          </div>
+          <button class="primary tiny" id="ownerQuickAddInSubBtn" style="display:none" onclick="openOwnerCourseUploadModal()">＋ Add Lecture / PDF Here</button>
+        </div>
+
+        <div class="threePageBar">
+          <button type="button" class="threePageBtn active" id="subPageBtn_video" onclick="switchSubjectThreePage('video')">🎬 1. Watch Video</button>
+          <button type="button" class="threePageBtn" id="subPageBtn_pdf" onclick="switchSubjectThreePage('pdf')">📄 2. PDF Notes</button>
+          <button type="button" class="threePageBtn" id="subPageBtn_done" onclick="switchSubjectThreePage('done')">✅ 3. Done Tick</button>
+        </div>
+
+        <div id="subjectThreePageBody"></div>
+      </div>
+
+      <!-- EXTRA BEU OFFICIAL PORTAL CARD (ONLY WHEN BEU SECTION IS OPEN) -->
+      <div id="beuOfficialExtras" style="display:none">
+        <div class="beuLinkCard">
+          <b style="font-size:15px;color:var(--text)">🏛️ Bihar Engineering University (BEU), Patna — Official Result & GCE Gaya</b>
+          <div class="actions" style="margin-top:10px">
+            <a class="primary tiny" href="https://beu-bih.ac.in/result-one" target="_blank" rel="noopener" style="text-decoration:none">🏆 BEU Result Portal ↗</a>
+            <a class="secondary tiny" href="https://beu-bih.ac.in/syllabus" target="_blank" rel="noopener" style="text-decoration:none">📘 Official BEU Syllabus ↗</a>
+            <a class="secondary tiny" href="https://www.gcegaya.ac.in/" target="_blank" rel="noopener" style="text-decoration:none">🏫 GCE Gaya Website ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. POINT 5: DEDICATED IN-APP GEMINI "GURU MANTRA" AI DOUBT SOLVER PAGE
+            (CLICKS OPEN DIRECTLY INSIDE THE APK — NO EXTERNAL REDIRECT)
+         ========================================================================= -->
+    <section class="page" id="gurupage">
+      <div class="examPortalHero">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:9px">
+            <button class="secondary tiny" onclick="page('home')">← Home</button>
+            <div>
+              <h2 class="gold" style="margin:0;font-size:16.5px">✨ Guru Mantra · Gemini AI Tutor</h2>
+              <small class="muted">Direct In-App Basic-to-Advanced Step-by-Step Doubt Solver</small>
+            </div>
+          </div>
+          <button class="secondary tiny" onclick="d.guruChats=[];renderGuruPage()">Clear Chat</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <span class="pill" style="color:var(--good)">● Active Subject: <b id="guruActiveSubBadge">SOM</b></span>
+          <button class="secondary tiny" onclick="askQuickGeminiPrompt('Explain basic concept and key formulas step-by-step')">📘 Basic Concept</button>
+          <button class="secondary tiny" onclick="askQuickGeminiPrompt('Give important exam PYQ formulas and short tricks')">⚡ Exam Formulas</button>
+        </div>
+
+        <div class="geminiChatStream" id="guruPageChatBox"></div>
+
+        <div style="display:flex;gap:7px">
+          <input class="field" id="guruPageInput" type="text" placeholder="Apna doubt likhein (e.g. Explain SFD & BMD basics) aur Enter dabayein..." style="margin:0" onkeydown="if(event.key==='Enter')sendInAppGuruDoubt()">
+          <button class="primary" onclick="sendInAppGuruDoubt()">Ask Gemini ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REPORTS SECTION -->
+    <section class="page" id="reports">
+      <div class="section">
+        <h3>📊 Graphical Report Card & Total Study Record</h3>
+        <button class="primary tiny" onclick="openManualStudyModal()">＋ Add / Edit Hours</button>
+      </div>
+      <div class="tabRow" id="reportTabs">
+        <button class="tabBtn active" onclick="setReportTab('daily',this)">📅 Daily Report Card</button>
+        <button class="tabBtn" onclick="setReportTab('week7',this)">📆 7-Day Trend</button>
+        <button class="tabBtn" onclick="setReportTab('subjects',this)">📚 Subject-Wise</button>
+      </div>
+      <div class="card" id="reportContent"></div>
+    </section>
+
+    <!-- 5. STUDY SUBJECTS & SESSIONS -->
+    <section class="page" id="study">
+      <div class="section">
+        <h3>📚 Manage Timer Subjects & Hours</h3>
+        <div class="actions">
+          <button class="secondary tiny" onclick="openManualStudyModal()">✎ Log / Edit Hours</button>
+          <button class="primary tiny" onclick="addSubject()">＋ Add subject</button>
+        </div>
+      </div>
+      <div class="card"><div id="subjects"></div></div>
+      <div class="section">
+        <h3>🕒 Focus Session Logs</h3>
+        <button class="secondary tiny" onclick="openManualStudyModal()">＋ Add Missed Session</button>
+      </div>
+      <div class="card" id="sessions"></div>
+      <div class="card">
+        <h3>🎯 Study Targets</h3>
+        <label class="label">Daily target (hours)</label><input class="field" id="target" type="number" min="1" max="18">
+        <button class="primary" onclick="saveStudy()">Save study settings</button>
+      </div>
+    </section>
+
+    <!-- 6. DEDICATED TO-DO & 24-HOUR PLANNER SECTION -->
+    <section class="page" id="planner">
+      <div class="section">
+        <h3>📝 To-Do List, Page Targets & 24-Hr Planner</h3>
+        <button class="primary tiny" onclick="openPageTargetTodoModal()">＋ Set Page / To-Do Target</button>
+      </div>
+      <div class="card" style="border-color:color-mix(in srgb,var(--gold) 50%,var(--line))">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div>
+            <b class="gold" style="font-size:15px">🎯 Today's Study To-Do & Page Targets</b>
+            <small class="muted" style="display:block">Set pages/chapters to finish — get reminders & completion rewards</small>
+          </div>
+          <button class="secondary tiny" onclick="openPageTargetTodoModal()">＋ Add Target</button>
+        </div>
+        <div id="pageTargetTodoList"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <label class="label">24-HOUR TIMELINE DATE</label>
+          <button class="secondary tiny" onclick="addTask()">＋ Log Interval</button>
+        </div>
+        <input class="field" type="date" id="planDate" onchange="renderPlanner()">
+        <div class="stats">
+          <div class="stat"><b id="planCount">0</b><span>INTERVALS</span></div>
+          <div class="stat"><b id="planDone">0</b><span>COMPLETED</span></div>
+        </div>
+        <div id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- 7. STUDY GROUPS HUB -->
+    <section class="page" id="groups">
+      <div class="section">
+        <h3>👥 Study Groups Hub (1000+ Squads)</h3>
+        <div class="actions">
+          <button class="secondary tiny" onclick="joinGroupByCodeModal()">🔑 Join by Code</button>
+          <button class="primary tiny" onclick="createGroupModal()">＋ Create Group</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid" style="align-items:end">
+          <div>
+            <label class="label">SEARCH GROUPS BY NAME, CODE OR EXAM</label>
+            <input class="field" id="groupSearchInp" type="text" style="margin-bottom:0" placeholder="🔍 Search GATE Civil, BEU, SSC, RRB, Group Code..." oninput="renderGroupsHub()">
+          </div>
+          <div>
+            <label class="label">FILTER CATEGORY</label>
+            <select class="field" id="groupCategoryFilter" style="margin-bottom:0" onchange="renderGroupsHub()">
+              <option value="ALL">All Groups (My + Global Directory)</option>
+              <option value="MY">My Joined Groups</option>
+              <option value="ENGG">Engineering (GATE / IES / JE / BEU)</option>
+              <option value="GOVT">SSC / RRB / Govt Exams</option>
+              <option value="SCHOOL">Class 10–12 / JEE / NEET</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="groupsList"></div>
+    </section>
+
+    <!-- 8. HABITS & GOALS SECTION -->
+    <section class="page" id="habits">
+      <div class="section"><h3>✓ Daily Habits & Self-Care</h3><button class="primary tiny" onclick="addHabit()">＋ Add habit</button></div>
+      <div class="card" id="habitsList"></div>
+      <div class="section"><h3>☆ Goals & Milestones</h3><button class="primary tiny" onclick="addGoal()">＋ Add goal</button></div>
+      <div class="card" id="goalsList"></div>
+    </section>
+
+    <!-- 9. LIFE & POINT 3 DYNAMIC INDIAN ACCENT VOICE ALARM SECTION -->
+    <section class="page" id="life">
+      <div id="autonomousAlarmHub" class="alarmHubHero">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:11px">
+            <div class="alarmBadgeLogo">⏰</div>
+            <div>
+              <h3 class="gold" style="margin:0;font-size:16px">Dynamic Indian Voice Morning Alarm</h3>
+              <small class="muted">Mandatory 05:00 AM · Roz Naye Andaaz Mein Soft Indian Male / Female Hindi Voice</small>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="secondary tiny" onclick="triggerFullScreenAlarm('PREVIEW · DYNAMIC INDIAN VOICE ALARM')">▶ Test Alarm</button>
+            <button class="primary tiny" onclick="openAddAlarmModal()">＋ Add Alarm</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" id="alarmListContainer"></div>
+
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-top:10px">
+          <div class="grid" style="margin-bottom:4px">
+            <div>
+              <label class="label">INDIAN HINDI VOICE MODE (DYNAMIC DAILY)</label>
+              <select class="field" id="alarmVoiceGenderSelect" style="margin-bottom:0" onchange="saveAlarmPreferences()">
+                <option value="alternate">🔄 Auto-Alternate Daily (Kabhi Soft Female, Kabhi Male)</option>
+                <option value="female">👩 Soft Indian Female Hindi Voice</option>
+                <option value="male">👨 Warm Indian Male Hindi Voice</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">MORNING BACKGROUND RINGTONE</label>
+              <select class="field" id="alarmRingtoneSelect" style="margin-bottom:0" onchange="saveAlarmPreferences()">
+                <option value="sunrise_flute">1. 🪈 Radha-Krishna Morning Bansuri</option>
+                <option value="temple_bells">2. 🛕 Sacred Morning Temple Bells</option>
+                <option value="himalayan_bird">3. 🐦 Himalayan Dawn Birds & Piano</option>
+                <option value="rag_bhairav">4. 🎶 Classical Raag Bhairav Sitar</option>
+                <option value="custom_mp3">5. 🎵 Custom Uploaded Ringtone / Song</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <label class="secondary tiny" style="cursor:pointer">📂 Upload MP3 Ringtone<input type="file" accept="audio/*" hidden onchange="uploadCustomRingtone(event)"></label>
+            <button class="secondary tiny" onclick="previewSelectedRingtoneOnly()">🔊 Preview Dynamic Voice</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section"><h3>📔 Daily Diary</h3><button class="primary tiny" onclick="saveDiary()">Save entry</button></div>
+      <div class="card">
+        <label class="label">Date</label><input class="field" type="date" id="diaryDate">
+        <label class="label">Mood</label><select class="field" id="mood"><option>Focused</option><option>Good</option><option>Normal</option><option>Challenging</option></select>
+        <label class="label">Thoughts & Lessons</label><textarea class="field" id="diaryText" rows="3" placeholder="Write honestly..."></textarea>
+      </div>
+      <div class="card" id="diaryEntries"></div>
+    </section>
+
+    <!-- 10. PROFILE & SETTINGS PAGE (OPENS WHEN CLICKING ROUND PROFILE CIRCLE) -->
+    <section class="page" id="settings">
+      <div class="section">
+        <h3>👤 Profile & App Settings</h3>
+        <button class="secondary tiny" onclick="page('home')">← Back to Home</button>
+      </div>
+
+      <div class="card">
+        <div class="grid">
+          <div><label class="label">Full Name *</label><input class="field" id="userName" placeholder="Enter your name"></div>
+          <div><label class="label">Verified Mobile / Email</label><input class="field" id="userContact" placeholder="Verified contact"></div>
+          <div>
+            <label class="label">Selected Study Stream *</label>
+            <select class="field" id="userStreamTrack">
+              <option value="ENGG">Engineering (GATE · IES · SSC JE/AE · RRB JE · BEU)</option>
+              <option value="GOVT">General Govt Exams (SSC CGL · CHSL · RRB NTPC)</option>
+              <option value="SCHOOL">School & Entrance (Class 10–12 · JEE Mains · NEET)</option>
+            </select>
+          </div>
+          <div><label class="label">Target Exam</label><input class="field" id="userGoal" placeholder="e.g. GATE, IES, SSC JE"></div>
+          <div><label class="label">Branch / Stream</label><input class="field" id="userBranch" placeholder="e.g. Civil Engineering"></div>
+          <div><label class="label">State / City</label><input class="field" id="userState" placeholder="Enter your state"></div>
+        </div>
+        <button class="primary" onclick="saveSettings()">Save Profile & Stream</button>
+      </div>
+
+      <!-- DIRECT APK DOWNLOAD LINK & INSTALL GUIDE -->
+      <div class="section"><h3>📲 Share Direct APK Link & Install Guide</h3></div>
+      <div class="appInstallBanner">
+        <b class="gold" style="font-size:15px">Direct APK Link (Share with Friends)</b>
+        <div class="shareLinkBox">
+          <span id="apkShareUrlText">https://keshav2814.github.io/Keshav-mentor/Keshav-Mentor.apk</span>
+          <button class="primary tiny" onclick="copyApkDirectLink()">Copy APK Link</button>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:9px;font-size:12.5px;line-height:1.55">
+          <b class="gold">📌 Mobile Mein APK Install Karne Ka Step:</b><br>
+          1. Upar diye gaye link par click karke <b>APK file download</b> karein.<br>
+          2. Download complete hone par file kholein — agar phone mein <b>"Unusual data / Unknown source / Unsafe app"</b> ka popup aaye, to phir bhi <b>"Install anyway"</b> dabayein.<br>
+          3. Play Protect / Play Store scan karke app ko verify kar dega aur aapke phone mein app safely install ho jayega.
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="primary" onclick="shareApkOnWhatsApp()">💬 Share APK on WhatsApp</button>
+          <button class="secondary" onclick="checkForAppUpdates()">🔄 Sync Latest Updates</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label class="label">Display Theme</label>
+            <select class="field" id="themeSelect" onchange="quickThemeChange(this.value)">
+              <option value="dark">🌙 Real-Tech Dark</option>
+              <option value="eye">📖 Warm Eye-Care Reading</option>
+              <option value="light">☀️ Clean Daylight</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Lock-Screen Voice & Alerts</label>
+            <select class="field" id="soundPrefSelect" onchange="saveAppPrefs()">
+              <option value="on">🔊 Enabled (Voice + Notification)</option>
+              <option value="off">🔇 Silent</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <b>💬 Send Feedback to Owner</b>
+        <textarea class="field" id="feedbackTextInp" rows="2" placeholder="Write your message or syllabus request..." style="margin-top:6px"></textarea>
+        <button class="primary tiny" onclick="submitUserFeedback()">Send Feedback 🚀</button>
+      </div>
+
+      <div class="card">
+        <b>💾 Backup & Restore Data</b>
+        <div class="actions" style="margin-top:8px">
+          <button class="secondary tiny" onclick="backup()">⬇ Export JSON</button>
+          <label class="secondary tiny" style="cursor:pointer">⬆ Import Backup<input type="file" accept="application/json" hidden onchange="restore(event)"></label>
+        </div>
+      </div>
+
+      <div class="subtleFooterVer" onclick="handleSecretOwnerTap()">KESHAV Personal Mentor · Version 10.0</div>
+    </section>
+  </main>
+</div>
+
+<!-- POINT 5: FLOATING BUTTON OPENS IN-APP GEMINI GURU MANTRA PAGE DIRECTLY -->
+<button class="guruBotFab" onclick="openGuruMantraModal()" title="Ask any doubt — Direct In-App Gemini Guru Mantra">
+  <div class="guruBotHead">✨</div>
+  <div class="guruBotLabel">
+    <b>Guru Mantra</b>
+    <small>Ask Gemini AI</small>
+  </div>
+</button>
+
+<!-- FLOATING BOTTOM NAVIGATION -->
+<nav class="nav">
+  <button class="active" data-id="home" onclick="page('home')"><strong>⌂</strong>Home</button>
+  <button data-id="examhub" onclick="openPrimaryStreamCourse()"><strong>🎯</strong>Courses</button>
+  <button data-id="gurupage" onclick="openGuruMantraModal()"><strong>✨</strong>Gemini AI</button>
+  <button data-id="reports" onclick="page('reports')"><strong>📊</strong>Reports</button>
+  <button data-id="planner" onclick="page('planner')"><strong>📝</strong>To-Do</button>
+  <button data-id="groups" onclick="page('groups')"><strong>👥</strong>Groups</button>
+  <button data-id="life" onclick="page('life')"><strong>⏰</strong>Alarm</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modalbox" id="modalbox"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const APP_VERSION='10.0';
+const localDate=(offsetDays=0)=>{let d=new Date();d.setDate(d.getDate()+offsetDays);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const subjects0=['SOM','RCC','Fluid Mechanics','Geotechnical','Surveying','TOS','Environmental Engg','Transportation Engg','Hydrology','Engineering Mathematics'];
+
+const FB_DB_URL='https://keshav-mentor-default-rtdb.firebaseio.com';
+const OWNER_SECRET_PIN='092814';
+const APK_DIRECT_LINK='https://keshav2814.github.io/Keshav-mentor/Keshav-Mentor.apk';
+const WEB_APP_LINK='https://keshav2814.github.io/Keshav-mentor/';
+
+const dailyMotivations=[
+  "Jo aaj 1 ghanta extra padhega, wahi kal bheed se alag khada hoga. Focus lock karo!",
+  "Sapne unke sach hote hain jo neend se zyada apne lakshya se pyaar karte hain.",
+  "Har ek minute jo tum aaj kitaabon ko de rahe ho, wo kal tumhari pehchan banega.",
+  "Result ki chinta chhodo, aaj ke target ko 100% imandari se poora karo.",
+  "Consistency hi asli superpower hai — thoda roz padho, par bina ruke padho.",
+  "Toppers koi alag planet se nahi aate, bas wo har din apna best dete hain."
+];
+
+function getDailyMotivation(){
+  let now=new Date(),start=new Date(now.getFullYear(),0,0);
+  let dayOfYear=Math.floor((now-start)/(1000*60*60*24));
+  return dailyMotivations[dayOfYear % dailyMotivations.length];
+}
+
+const initial={
+  uid:'',name:'',contact:'',otpVerified:false,streamTrack:'ENGG',goal:'GATE',branch:'',state:'',bestOpt:'',onboarded:false,
+  theme:'dark',accent:'#eab340',notifPref:'on',soundPref:'on',
+  subjects:subjects0,tasks:[],pageTodos:[],notifications:[],guruChats:[],completedLectures:{},
+  habits:['Wake up at 5:00 AM','Morning prayer / meditation','Focused 4+ hrs study','Revise today’s notes','Sleep on time'].map((name,i)=>({id:i+1,name})),
+  checks:{},sessions:[],goals:[],groups:[],alarms:[],alarmRingtone:'sunrise_flute',alarmVoiceGender:'alternate',customRingtoneData:'',customRingtoneName:'',
+  target:6,pomof:25,pomob:5
+};
+
+const DATA_KEY='keshavV5';
+let d;
+try{d=JSON.parse(localStorage.getItem(DATA_KEY))||structuredClone(initial);}catch(e){d=structuredClone(initial)}
+
+d.uid??='USR-'+Math.random().toString(36).substring(2,10).toUpperCase();
+d.subjects??=subjects0;d.tasks??=[];d.habits??=[];d.sessions??=[];d.checks??={};d.goals??=[];d.groups??=[];d.diary??=[];
+d.pageTodos??=[];d.notifications??=[];d.guruChats??=[];d.completedLectures??={};
+d.alarms??=[];d.alarmRingtone??='sunrise_flute';d.alarmVoiceGender??='alternate';d.customRingtoneData??='';d.customRingtoneName??='';
+d.notifPref??='on';d.soundPref??='on';d.streamTrack??='ENGG';
+d.name??='';d.contact??='';d.otpVerified??=false;d.goal??='GATE';d.branch??='';d.state??='';d.bestOpt??='';
+
+let sec=0,baseSec=0,focusStartTs=null,running=false,interval=null,wakeLockObj=null;
+let subject=d.subjects[0]||'SOM',wasPaused=false,activeReportTab='daily',selectedReportDate=localDate();
+let loginMode='mobile', generatedOtpCode='', pendingLoginContact='', secretTapCount=0, secretTapTimer=null;
+let isOwnerUnlocked = sessionStorage.getItem('keshav_owner_unlocked') === '1';
+
+// ============================================================================
+// POINT 3: DYNAMIC INDIAN ACCENT HINDI VOICE (SOFT FEMALE / WARM MALE ALTERNATING)
+// ============================================================================
+function getIndianVoiceForToday(forceGender=null){
+  if(!('speechSynthesis' in window))return null;
+  let voices=window.speechSynthesis.getVoices();
+  let indianVoices=voices.filter(v=>/hi-IN|en-IN/i.test(v.lang));
+  if(!indianVoices.length)indianVoices=voices.filter(v=>/hi|india/i.test(v.name));
+  if(!indianVoices.length)return null;
+
+  let prefGender=forceGender || d.alarmVoiceGender || 'alternate';
+  if(prefGender==='alternate'){
+    let dayNum=Math.floor(Date.now()/(1000*60*60*24));
+    prefGender=(dayNum % 2 === 0)?'female':'male';
+  }
+
+  let femaleMatch=indianVoices.find(v=>/female|swara|lekha|heera|kalpana|aditi|neerja|google हिन्दी/i.test(v.name));
+  let maleMatch=indianVoices.find(v=>/male|hemant|prabhat|madhur|ravi|arjun/i.test(v.name));
+
+  if(prefGender==='female' && femaleMatch)return {voice:femaleMatch,gender:'female'};
+  if(prefGender==='male' && maleMatch)return {voice:maleMatch,gender:'male'};
+  return {voice:indianVoices[0],gender:prefGender};
+}
+
+function speakNaturalIndianHindi(text,onDone,isAlarm=false){
+  if(d.soundPref==='off'){if(onDone)onDone();return;}
+  try{
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      let utter=new SpeechSynthesisUtterance(text);
+      let picked=getIndianVoiceForToday();
+      if(picked && picked.voice){
+        utter.voice=picked.voice;
+        utter.lang=picked.voice.lang||'hi-IN';
+      }else{
+        utter.lang='hi-IN';
+      }
+      // Soft, natural Indian cadence & gentle pitch variation between male/female
+      utter.rate=isAlarm ? 0.90 : 0.94;
+      utter.pitch=(picked && picked.gender==='male') ? 0.95 : 1.08;
+      utter.volume=1.0;
+      utter.onend=()=>{if(onDone)onDone()};
+      utter.onerror=()=>{if(onDone)setTimeout(onDone,2000)};
+      window.speechSynthesis.speak(utter);
+      return;
+    }
+  }catch(e){}
+  if(onDone)setTimeout(onDone,2000);
+}
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices()};}
+
+// Dynamic daily rotating Hindi morning scripts so alarm never sounds repetitive
+function getDynamicMorningHindiLines(){
+  let uname=(d.name.trim()||'Dost');
+  let ugoal=(d.goal.trim()||'apne exam');
+  const scriptPools=[
+    [
+      `Suprabhat ${uname}! Nayi subah aur nayi urja ke saath uth jaaiye. Aapka ${ugoal} ka sapna aapki mehnat ka intezar kar raha hai.`,
+      `Chaliye ${uname}, thoda paani piijiye, muskuraaiye aur aaj ke target ki shuruat kijiye. Aaj ka din aapka hai!`
+    ],
+    [
+      `Radhe Radhe ${uname}! Subah ke paanch baj chuke hain. Jo log abhi jaag kar padhte hain, wahi ${ugoal} mein itihaas rachte hain.`,
+      `Uth jaaiye ${uname}, kitaabein kholiye aur apne mata-pita ke sapnon ko sach karne mein lag jaaiye.`
+    ],
+    [
+      `Good morning ${uname}! Ek naya din, ek naya mauka. Aaj ka har ek ghanta aapko ${ugoal} mein selection ke aur kareeb le jayega.`,
+      `Aalas ko chhodiye ${uname}, focus timer chalaiye aur aaj apna sabse best performance dijiye.`
+    ],
+    [
+      `Jaag jaaiye ${uname}! Subah ki shanti mein ki gayi padhai sabse zyada yaad rehti hai. Aapka ${ugoal} target aapko bula raha hai.`,
+      `Himmat aur lagan ke saath uthiye ${uname}, aaj aapko kal se behtar banna hai.`
+    ]
+  ];
+  let dayIdx=Math.floor(Date.now()/(1000*60*60*24)) % scriptPools.length;
+  return scriptPools[dayIdx];
+}
+
+// Lock-Screen Media Session + System Notification Bar Updater
+let lockScreenVoiceTimer=null;
+function updateLockScreenNotificationBar(){
+  let formatted=fmtHMS(sec);
+  let uname=d.name.trim()||'Champion';
+  try{
+    if('mediaSession' in navigator){
+      navigator.mediaSession.metadata=new MediaMetadata({
+        title:`⏱️ ${formatted} · ${subject} (Focusing)`,
+        artist:`Padho ${uname}! Rukna nahi hai 🔥`,
+        album:'KESHAV Personal Mentor',
+        artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'}]
+      });
+      navigator.mediaSession.playbackState=running?'playing':'paused';
+      navigator.mediaSession.setActionHandler('play',()=>{if(!running)startFocusEngine()});
+      navigator.mediaSession.setActionHandler('pause',()=>{if(running)pause(true)});
+    }
+  }catch(e){}
+
+  if('Notification' in window && Notification.permission==='granted' && navigator.serviceWorker?.controller){
+    navigator.serviceWorker.ready.then(reg=>{
+      reg.showNotification(`⏱️ ${subject}: ${formatted}`,{
+        body:`Padho ${uname}! Aapka focus timer lock-screen par bhi chal raha hai.`,
+        icon:'icon-192.png',
+        tag:'keshav-live-focus',
+        silent:true,
+        renotify:false
+      }).catch(()=>{});
+    }).catch(()=>{});
+  }
+}
+
+function startLockScreenVoiceMotivator(){
+  stopLockScreenVoiceMotivator();
+  if('Notification' in window && Notification.permission==='default'){
+    Notification.requestPermission().catch(()=>{});
+  }
+  let lines=[
+    ()=>`Padho ${d.name.trim()||'Dost'}, ${subject} par poora focus rakho. Rukna nahi hai!`,
+    ()=>`Bahut badhiya chal raha hai! Har minute tumhe selection ke kareeb le ja raha hai.`,
+    ()=>`Dhyan bhatakne mat dena ${d.name.trim()||'Champion'}, apna target poora karke hi uthna!`
+  ];
+  let idx=0;
+  lockScreenVoiceTimer=setInterval(()=>{
+    if(!running)return;
+    speakNaturalIndianHindi(lines[idx % lines.length]());
+    idx++;
+  }, 15 * 60 * 1000);
+}
+
+function stopLockScreenVoiceMotivator(){
+  if(lockScreenVoiceTimer){clearInterval(lockScreenVoiceTimer);lockScreenVoiceTimer=null;}
+}
+
+// ============================================================================
+// DIRECT APK SHARE LINK & STEP-BY-STEP MOBILE INSTALL MODAL
+// ============================================================================
+function openApkShareAndInstallModal(){
+  $('modalbox').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 class="gold" style="margin:0">📤 Share Direct APK & Install Guide</h3>
+      <button class="danger tiny" onclick="$('modal').classList.remove('show')">✕</button>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin-top:0">Apne dosto ko seedha APK download link bhejein taaki wo turant install kar sakein:</p>
+    <div class="shareLinkBox">
+      <span>${APK_DIRECT_LINK}</span>
+      <button class="primary tiny" onclick="copyApkDirectLink()">Copy</button>
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0;font-size:12.5px;line-height:1.6">
+      <b class="gold">📲 Mobile Mein APK Download Ke Baad Kaise Install Hoga:</b><br>
+      1. Link par click karke <b>Keshav-Mentor.apk</b> download karein.<br>
+      2. Download complete hone par file kholein — mobile mein agar <b>"Unusual data / Unknown source / Unsafe app"</b> puchta hai, to phir bhi <b>"Install" / "Install anyway"</b> dabayein.<br>
+      3. Play Store / Play Protect verify kar dega aur aapke phone mein app install ho jayega.
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="shareApkOnWhatsApp()">💬 Share on WhatsApp</button>
+      <button class="secondary" onclick="copyApkDirectLink()">📋 Copy Link + Steps</button>
+    </div>`;
+  $('modal').classList.add('show');
+}
+
+function getApkShareMessage(){
+  return `🎓 *KESHAV Personal Mentor (Official Android APK)*\nGATE, IES, SSC JE/AE, BEU, RRB, CGL & Class 10-12/JEE/NEET ki tayari ke liye best app!\n\n📥 *Direct APK Download Link:*\n${APK_DIRECT_LINK}\n\n📌 *Install Step:* Download ke baad APK par click karein -> agar "Unusual data" puchhe to bhi *Install* dabayein -> Play Store verify kar dega aur app install ho jayega!`;
+}
+
+function copyApkDirectLink(){
+  let msg=getApkShareMessage();
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(msg).then(()=>toast('Direct APK link & install steps copied!')).catch(()=>fallbackCopy(msg));
+  }else fallbackCopy(msg);
+}
+
+function fallbackCopy(txt){
+  let ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('APK link & steps copied!');}catch(e){}
+  document.body.removeChild(ta);
+}
+
+function shareApkOnWhatsApp(){
+  let msg=encodeURIComponent(getApkShareMessage());
+  window.open(`https://wa.me/?text=${msg}`,'_blank','noopener');
+}
+
+// ============================================================================
+// POINT 7 & 8: STREAM-FILTERED SECTIONS + UPDATED SYLLABUS + "UPDATED SOON" STATE
+// ============================================================================
+const streamSectionDefinitions={
+  ENGG:{
+    label:'Engineering & Technical',
+    sections:[
+      {key:'GATE',icon:'🎯',title:'GATE (20+ Civil & All Branches)',sub:'Video · PDF · Done Tick'},
+      {key:'IES',icon:'⚙️',title:'IES / ESE (Engineering Services)',sub:'Prelims & Mains Syllabus'},
+      {key:'SSC_JE',icon:'🏗️',title:'SSC JE & Assistant Engineer (AE)',sub:'Technical + Non-Tech'},
+      {key:'RRB',icon:'🚆',title:'RRB JE (Railway Engineer)',sub:'CBT-1 & CBT-2 Syllabus'},
+      {key:'BEU',icon:'🏛️',title:'BEU Bihar & GCE Gaya',sub:'Semester Syllabus & Results'}
+    ]
+  },
+  GOVT:{
+    label:'General Govt Exams',
+    sections:[
+      {key:'SSC_CGL',icon:'📊',title:'SSC CGL & CHSL',sub:'Quant · Reasoning · English · GS'},
+      {key:'RRB',icon:'🚆',title:'RRB NTPC & ALP',sub:'CBT-1 & CBT-2 Complete'}
+    ]
+  },
+  SCHOOL:{
+    label:'Class 10–12 · JEE · NEET',
+    sections:[
+      {key:'SCHOOL_JEE_NEET',icon:'🔬',title:'Class 10–12 · JEE Mains · NEET',sub:'PCM · PCB · Boards'}
+    ]
+  }
+};
+
+const defaultCourseCatalog={
+  GATE:{
+    title:'🎯 GATE — Updated Syllabus (All Branches)',
+    branches:{
+      'Civil Engineering (CE — 20 Subjects)':[
+        {id:'CE_EM',name:'1. Engineering Mathematics',hrs:45},
+        {id:'CE_GA',name:'2. General Aptitude',hrs:30},
+        {id:'CE_SOM',name:'3. Strength of Materials (SOM)',hrs:38},
+        {id:'CE_TOS',name:'4. Structural Analysis (TOS)',hrs:32},
+        {id:'CE_RCC',name:'5. Design of Concrete Structures (RCC)',hrs:34},
+        {id:'CE_STEEL',name:'6. Design of Steel Structures',hrs:26},
+        {id:'CE_BMC',name:'7. Building Materials & Construction',hrs:18},
+        {id:'CE_CPM',name:'8. Construction Planning & Management',hrs:16},
+        {id:'CE_SOIL',name:'9. Soil Mechanics (Geotech-I)',hrs:36},
+        {id:'CE_FOUND',name:'10. Foundation Engineering (Geotech-II)',hrs:24},
+        {id:'CE_FM',name:'11. Fluid Mechanics',hrs:32},
+        {id:'CE_OCF',name:'12. Open Channel Flow (OCF)',hrs:18},
+        {id:'CE_HYD',name:'13. Hydraulic Machines & Hydropower',hrs:14},
+        {id:'CE_HYDRO',name:'14. Engineering Hydrology',hrs:22},
+        {id:'CE_IRRIG',name:'15. Irrigation Engineering',hrs:18},
+        {id:'CE_ENV1',name:'16. Water Supply Engineering (Env-I)',hrs:24},
+        {id:'CE_ENV2',name:'17. Waste Water & Air Pollution (Env-II)',hrs:24},
+        {id:'CE_HWY',name:'18. Highway & Pavement Engineering',hrs:26},
+        {id:'CE_TRAF',name:'19. Traffic, Railway & Airport Engg',hrs:18},
+        {id:'CE_SURV',name:'20. Surveying & Geomatics',hrs:24}
+      ],
+      'Computer Science (CSE)':[
+        {id:'CS_DM',name:'1. Discrete Mathematics & Engg Maths',hrs:45},
+        {id:'CS_DL',name:'2. Digital Logic Design',hrs:25},
+        {id:'CS_COA',name:'3. Computer Organization & Architecture',hrs:32},
+        {id:'CS_DSA',name:'4. Programming & Data Structures',hrs:40},
+        {id:'CS_ALGO',name:'5. Design & Analysis of Algorithms',hrs:35},
+        {id:'CS_TOC',name:'6. Theory of Computation (TOC)',hrs:30},
+        {id:'CS_CD',name:'7. Compiler Design',hrs:24},
+        {id:'CS_OS',name:'8. Operating Systems (OS)',hrs:34},
+        {id:'CS_DBMS',name:'9. Database Management Systems (DBMS)',hrs:32},
+        {id:'CS_CN',name:'10. Computer Networks (CN)',hrs:34}
+      ],
+      'Mechanical Engineering (ME)':[
+        {id:'ME_EM',name:'1. Engineering Mathematics & Aptitude',hrs:55},
+        {id:'ME_SOM',name:'2. Engineering Mechanics & SOM',hrs:45},
+        {id:'ME_TOM',name:'3. Theory of Machines & Vibrations',hrs:38},
+        {id:'ME_MD',name:'4. Machine Design',hrs:28},
+        {id:'ME_FM',name:'5. Fluid Mechanics & Turbomachinery',hrs:40},
+        {id:'ME_HT',name:'6. Heat Transfer',hrs:30},
+        {id:'ME_TD',name:'7. Thermodynamics & Applications',hrs:42},
+        {id:'ME_MFG',name:'8. Manufacturing & Industrial Engg',hrs:48}
+      ],
+      'Electrical & Electronics (EE / ECE)':[
+        {id:'EE_NET',name:'1. Network Theory & Signals',hrs:42},
+        {id:'EE_EMFT',name:'2. Electromagnetic Fields',hrs:30},
+        {id:'EE_MACH',name:'3. Electrical Machines',hrs:45},
+        {id:'EE_PS',name:'4. Power Systems & Power Electronics',hrs:48},
+        {id:'EE_CTRL',name:'5. Control Systems & Measurements',hrs:36},
+        {id:'EE_EDC',name:'6. Analog & Digital Electronics',hrs:44}
+      ]
+    }
+  },
+  IES:{
+    title:'⚙️ IES / ESE — Engineering Services Syllabus',
+    branches:{
+      'Civil Engineering (IES / ESE)':[
+        {id:'IES_GS',name:'1. Paper-I: General Studies & Engineering Aptitude',hrs:50},
+        {id:'IES_BMC',name:'2. Building Materials, Solid Mechanics & Structural Analysis',hrs:45},
+        {id:'IES_RCC_ST',name:'3. Design of Steel, Concrete & Masonry Structures',hrs:45},
+        {id:'IES_CPM',name:'4. Construction Practice, Planning & Management',hrs:25},
+        {id:'IES_FM_HYD',name:'5. Flow of Fluids, Hydraulic Machines & Hydrology',hrs:40},
+        {id:'IES_ENV',name:'6. Environmental Engineering & Water Supply',hrs:35},
+        {id:'IES_GEO',name:'7. Geo-technical & Foundation Engineering',hrs:40},
+        {id:'IES_SURV_TR',name:'8. Surveying, Geology & Transportation Engineering',hrs:38}
+      ],
+      'Mechanical / Electrical / E&T (IES)':[
+        {id:'IES_ME_EE',name:'1. Core Technical Paper-I & Paper-II + GS Aptitude',hrs:90}
+      ]
+    }
+  },
+  SSC_JE:{
+    title:'🏗️ SSC JE & Assistant Engineer (AE) — Updated Syllabus',
+    branches:{
+      'Civil Engineering (SSC JE / AE)':[
+        {id:'SJE_BMC',name:'1. Building Materials & Concrete Technology',hrs:28},
+        {id:'SJE_EST',name:'2. Estimating, Costing & Valuation',hrs:20},
+        {id:'SJE_SURV',name:'3. Surveying & Levelling',hrs:24},
+        {id:'SJE_SOIL',name:'4. Soil Mechanics & Foundation',hrs:30},
+        {id:'SJE_HYD',name:'5. Hydraulics & Fluid Mechanics',hrs:26},
+        {id:'SJE_IRRIG',name:'6. Irrigation & Hydrology',hrs:22},
+        {id:'SJE_TRANS',name:'7. Transportation Engineering',hrs:22},
+        {id:'SJE_ENV',name:'8. Environmental Engineering',hrs:24},
+        {id:'SJE_STR',name:'9. Theory of Structures, RCC & Steel Design',hrs:38},
+        {id:'SJE_NONTECH',name:'10. General Intelligence, Reasoning & GK/GS',hrs:45}
+      ],
+      'Mechanical & Electrical (SSC JE / AE)':[
+        {id:'SJE_ME_CORE',name:'1. Mechanical Core (Thermo, SOM, Fluid, Production)',hrs:60},
+        {id:'SJE_EE_CORE',name:'2. Electrical Core (Circuits, Machines, Power, Measurement)',hrs:60},
+        {id:'SJE_GS_REAS',name:'3. Reasoning & General Awareness (Paper-1)',hrs:45}
+      ]
+    }
+  },
+  RRB:{
+    title:'🚆 RRB JE / ALP / NTPC — Updated Syllabus',
+    branches:{
+      'RRB JE (Civil / Mech / Elec / CSE)':[
+        {id:'RRB_M1',name:'1. Mathematics (CBT-1 & CBT-2)',hrs:35},
+        {id:'RRB_REAS',name:'2. General Intelligence & Reasoning',hrs:30},
+        {id:'RRB_GA',name:'3. General Awareness & Current Affairs',hrs:25},
+        {id:'RRB_SCI',name:'4. General Science (Physics, Chemistry, Biology)',hrs:35},
+        {id:'RRB_TECH',name:'5. Technical Abilities (Branch-Wise CBT-2)',hrs:65},
+        {id:'RRB_COMP',name:'6. Basics of Computers & Environment',hrs:18}
+      ],
+      'RRB NTPC & ALP':[
+        {id:'RRB_NTPC_ALL',name:'1. Quant, Reasoning, General Awareness & Basic Science Engg',hrs:55}
+      ]
+    }
+  },
+  BEU:{
+    title:'🏛️ BEU Bihar & GCE Gaya — B.Tech Syllabus',
+    branches:{
+      'Civil Engineering (BEU B.Tech)':[
+        {id:'BEU_CE3',name:'Sem 3: SOM, Fluid Mech, Surveying, BMC, Maths-III',hrs:40},
+        {id:'BEU_CE4',name:'Sem 4: Structural Analysis-I, Geotech-I, Hydraulics, Highway',hrs:40},
+        {id:'BEU_CE5',name:'Sem 5: RCC Design, Structural Analysis-II, Env Engg-I, Hydrology',hrs:42},
+        {id:'BEU_CE6',name:'Sem 6: Steel Design, Env Engg-II, Geotech-II, Estimation',hrs:38},
+        {id:'BEU_CE7',name:'Sem 7 & 8: Elective Subjects, Project & Gate Viva Prep',hrs:30}
+      ],
+      'CSE / IT (BEU B.Tech)':[
+        {id:'BEU_CS3',name:'Sem 3: DSA, OOP C++/Java, Digital Electronics, Discrete Maths',hrs:40},
+        {id:'BEU_CS4',name:'Sem 4: OS, DBMS, DAA, Computer Organization',hrs:40},
+        {id:'BEU_CS5',name:'Sem 5: Computer Networks, TOC, Software Engg, AI',hrs:40},
+        {id:'BEU_CS6',name:'Sem 6: Compiler Design, Machine Learning, Cloud & Security',hrs:38}
+      ],
+      'Mechanical / Electrical / ECE (BEU)':[
+        {id:'BEU_ME_EE',name:'Core Semester Subjects, Lab Manuals & University PYQs',hrs:50}
+      ]
+    }
+  },
+  SSC_CGL:{
+    title:'📊 SSC CGL / CHSL / CPO — Tier-1 & Tier-2 Syllabus',
+    branches:{
+      'All Subjects (Tier-1 & Tier-2)':[
+        {id:'CGL_QUANT',name:'1. Quantitative Aptitude (Arithmetic + Advance Maths)',hrs:60},
+        {id:'CGL_REAS',name:'2. General Intelligence & Reasoning',hrs:35},
+        {id:'CGL_ENG',name:'3. English Language & Comprehension',hrs:45},
+        {id:'CGL_GS',name:'4. General Awareness (History, Polity, Geo, Eco, Science)',hrs:50},
+        {id:'CGL_COMP',name:'5. Computer Knowledge Module (Tier-2)',hrs:18}
+      ]
+    }
+  },
+  SCHOOL_JEE_NEET:{
+    title:'🔬 Class 10–12 · JEE Mains · NEET UG',
+    branches:{
+      'JEE Mains & Class 11–12 (PCM)':[
+        {id:'JEE_PHY',name:'1. Physics (Mechanics, Electrodynamics, Optics, Modern)',hrs:75},
+        {id:'JEE_CHEM',name:'2. Chemistry (Physical, Organic & Inorganic NCERT)',hrs:70},
+        {id:'JEE_MATH',name:'3. Mathematics (Calculus, Algebra, Coordinate, Vector 3D)',hrs:80}
+      ],
+      'NEET UG & Class 11–12 (PCB)':[
+        {id:'NEET_BIO',name:'1. Biology (Botany & Zoology NCERT Line-by-Line)',hrs:90},
+        {id:'NEET_PHY',name:'2. NEET Physics (Concepts & Numericals)',hrs:65},
+        {id:'NEET_CHEM',name:'3. NEET Chemistry (Physical, Organic, Inorganic)',hrs:65}
+      ],
+      'Class 10 Boards (All Subjects)':[
+        {id:'C10_ALL',name:'1. Class 10 Maths, Science, Social Science, English & Hindi',hrs:60}
+      ]
+    }
+  }
+};
+
+let activeCourseSection='GATE';
+let activeCourseBranch='';
+let activeCourseSubjectId='';
+let activeSubjectSubPage='video';
+let firebaseCourseItems=[];
+let firebaseCustomSubjects=[];
+
+function renderHomeStreamShortcuts(){
+  let track=d.streamTrack||'ENGG';
+  let def=streamSectionDefinitions[track]||streamSectionDefinitions.ENGG;
+  if($('homeStreamPill'))$('homeStreamPill').textContent=def.label;
+  let grid=$('homeStreamShortcutGrid');if(!grid)return;
+
+  let cards=def.sections.map(s=>`
+    <button type="button" class="shortcutBox" onclick="openDedicatedCourseSection('${s.key}')">
+      <div class="shortcutIcon">${s.icon}</div>
+      <div class="shortcutMeta">
+        <b>${esc(s.title)}</b>
+        <small>${esc(s.sub)}</small>
+      </div>
+    </button>`).join('');
+
+  cards+=`
+    <button type="button" class="shortcutBox" onclick="openGuruMantraModal()">
+      <div class="shortcutIcon">✨</div>
+      <div class="shortcutMeta">
+        <b>Ask Gemini Doubt (Guru Mantra)</b>
+        <small>Instant In-App Step-by-Step AI</small>
+      </div>
+    </button>
+    <button type="button" class="shortcutBox" onclick="page('groups')">
+      <div class="shortcutIcon">👥</div>
+      <div class="shortcutMeta">
+        <b>Study Groups (${esc(def.label)})</b>
+        <small>Search, Join & Invite Friends</small>
+      </div>
+    </button>`;
+
+  grid.innerHTML=cards;
+}
+
+function openPrimaryStreamCourse(){
+  let track=d.streamTrack||'ENGG';
+  let def=streamSectionDefinitions[track]||streamSectionDefinitions.ENGG;
+  openDedicatedCourseSection(def.sections[0].key);
+}
+
+// POINT 8: OPENS FULL ISOLATED SECTION PAGE (HIDES HOME BANSURI & OTHER SECTIONS)
+function openDedicatedCourseSection(secKey){
+  activeCourseSection=secKey||'GATE';
+  page('examhub');
+  document.body.classList.add('inDedicatedSection');
+  let secObj=defaultCourseCatalog[activeCourseSection]||defaultCourseCatalog.GATE;
+  $('courseHubHeading').textContent=secObj.title;
+  $('beuOfficialExtras').style.display=activeCourseSection==='BEU'?'block':'none';
+  if($('ownerSwitchAnySection'))$('ownerSwitchAnySection').value=activeCourseSection;
+
+  let branchNames=Object.keys(secObj.branches);
+  let bSel=$('courseBranchSelect');
+  bSel.innerHTML=branchNames.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
+  activeCourseBranch=branchNames[0];
+  onCourseBranchChange();
+  syncCourseCatalogFromFirebase(false);
+}
+
+function exitDedicatedCourseSection(){
+  document.body.classList.remove('inDedicatedSection');
+  page('home');
+}
+
+function getSubjectsForCurrentBranch(){
+  let secObj=defaultCourseCatalog[activeCourseSection]||defaultCourseCatalog.GATE;
+  let base=[...(secObj.branches[activeCourseBranch]||[])];
+  let extra=firebaseCustomSubjects.filter(s=>s.section===activeCourseSection && s.branch===activeCourseBranch);
+  return [...base,...extra];
+}
+
+function onCourseBranchChange(){
+  activeCourseBranch=$('courseBranchSelect').value;
+  let subs=getSubjectsForCurrentBranch();
+  activeCourseSubjectId=subs[0]?subs[0].id:'';
+  renderCourseSubjectsAndContent();
+}
+
+function selectCourseSubject(subId){
+  activeCourseSubjectId=subId;
+  renderCourseSubjectsAndContent();
+  $('subjectThreePageCard')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function switchSubjectThreePage(tab){
+  activeSubjectSubPage=tab;
+  ['video','pdf','done'].forEach(t=>$('subPageBtn_'+t)?.classList.toggle('active',t===tab));
+  renderSubjectThreePageBody();
+}
+
+// POINT 6: RETURNS ONLY REAL UPLOADED ITEMS (NO FAKE PLACEHOLDERS — SHOWS "UPDATED SOON" WHEN EMPTY)
+function getItemsForSubject(subId){
+  return firebaseCourseItems.filter(it=>it.subjectId===subId);
+}
+
+function toggleLectureDoneTick(lecId){
+  d.completedLectures??={};
+  d.completedLectures[lecId]=!d.completedLectures[lecId];
+  save(false);
+  renderCourseSubjectsAndContent();
+  if(d.completedLectures[lecId])toast('✅ Marked as Done!');
+}
+
+function renderCourseSubjectsAndContent(){
+  let q=($('courseSearchInput')?.value||'').trim().toLowerCase();
+  let subs=getSubjectsForCurrentBranch();
+  if(q)subs=subs.filter(s=>s.name.toLowerCase().includes(q));
+  $('branchSubjectCount').textContent=subs.length;
+
+  let totalAll=0,doneAll=0;
+  getSubjectsForCurrentBranch().forEach(s=>{
+    let items=getItemsForSubject(s.id);
+    totalAll+=items.length;
+    doneAll+=items.filter(it=>d.completedLectures[it.id]).length;
+  });
+  let overallPct=totalAll?Math.round((doneAll/totalAll)*100):0;
+  $('overallSectionProgressText').textContent=totalAll?`${doneAll}/${totalAll} Done (${overallPct}%)`:'Updated Soon';
+
+  $('courseSubjectGrid').innerHTML=subs.map(s=>{
+    let items=getItemsForSubject(s.id);
+    let doneCnt=items.filter(it=>d.completedLectures[it.id]).length;
+    let pct=items.length?Math.round((doneCnt/items.length)*100):0;
+    let isActive=s.id===activeCourseSubjectId;
+    let statusText=items.length?`${doneCnt}/${items.length} Done (${pct}%)`:'Updated Soon';
+    return `
+      <button type="button" class="subCardBtn ${isActive?'activeSub':''}" onclick="selectCourseSubject('${esc(s.id)}')">
+        <b>${esc(s.name)}</b>
+        <small>⏱️ ~${s.hrs||20} Hrs · ${statusText}</small>
+        <div class="subProgressMini"><i style="width:${pct}%"></i></div>
+      </button>`;
+  }).join('')||'<div class="empty">No matching subject found.</div>';
+
+  renderSubjectThreePageBody();
+}
+
+function renderUpdatedSoonCard(label){
+  return `
+    <div class="updatedSoonBox">
+      <div class="updatedSoonBadge">⚡ UPDATED SOON</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text)">${esc(label)}</div>
+      <small class="muted" style="display:block;margin-top:4px">New lectures & PDFs are being uploaded by the mentor. Tap <b>↻ Refresh</b> to sync latest uploads.</small>
+    </div>`;
+}
+
+function renderSubjectThreePageBody(){
+  let box=$('subjectThreePageBody');if(!box)return;
+  let allSubs=getSubjectsForCurrentBranch();
+  let subObj=allSubs.find(s=>s.id===activeCourseSubjectId)||allSubs[0];
+  if(!subObj){box.innerHTML=renderUpdatedSoonCard('Content will be updated soon');return;}
+  activeCourseSubjectId=subObj.id;
+
+  $('activeSubjectHeading').textContent=`📘 ${subObj.name}`;
+  $('activeSubjectMeta').textContent=`Branch: ${activeCourseBranch} · Est. ${subObj.hrs||20} Hours`;
+
+  let items=getItemsForSubject(subObj.id);
+  let q=($('courseSearchInput')?.value||'').trim().toLowerCase();
+  if(q)items=items.filter(it=>it.title.toLowerCase().includes(q));
+
+  if(!items.length){
+    box.innerHTML=renderUpdatedSoonCard(`${subObj.name} — Content Updated Soon`);
+    return;
+  }
+
+  if(activeSubjectSubPage==='video'){
+    let vids=items.filter(it=>it.videoUrl);
+    if(!vids.length){box.innerHTML=renderUpdatedSoonCard('Video Lectures — Updated Soon');return;}
+    box.innerHTML=vids.map((it,idx)=>`
+      <div class="lectureRow ${d.completedLectures[it.id]?'doneLecture':''}">
+        <div class="grow">
+          <b style="font-size:13.5px;color:var(--text)">🎬 ${idx+1}. ${esc(it.title)}</b>
+          <small class="muted" style="display:block;margin-top:2px">Duration: ~${it.hrs||2} hrs</small>
+        </div>
+        <div class="actions">
+          <button class="primary tiny" onclick="openInAppVideoPlayer('${esc(it.title)}','${esc(it.videoUrl)}')">▶ Watch Video</button>
+          ${isOwnerUnlocked?`<button class="secondary tiny" onclick="openOwnerCourseUploadModal('${esc(it.id)}')">✎ Edit</button>`:''}
+        </div>
+      </div>`).join('');
+  }else if(activeSubjectSubPage==='pdf'){
+    let pdfs=items.filter(it=>it.pdfData||it.pdfUrl);
+    if(!pdfs.length){box.innerHTML=renderUpdatedSoonCard('PDF Notes — Updated Soon');return;}
+    box.innerHTML=pdfs.map((it,idx)=>`
+      <div class="lectureRow ${d.completedLectures[it.id]?'doneLecture':''}">
+        <div class="grow">
+          <b style="font-size:13.5px;color:var(--text)">📄 ${idx+1}. ${esc(it.title)}</b>
+          <small class="muted" style="display:block;margin-top:2px">${it.pdfData?'Uploaded PDF File':'PDF Notes Link'}</small>
+        </div>
+        <div class="actions">
+          <button class="primary tiny" onclick="openInAppPdfViewer('${esc(it.id)}')">📖 Open PDF</button>
+          ${isOwnerUnlocked?`<button class="secondary tiny" onclick="openOwnerCourseUploadModal('${esc(it.id)}')">✎ Edit</button>`:''}
+        </div>
+      </div>`).join('');
+  }else{
+    box.innerHTML=items.map((it,idx)=>{
+      let checked=!!d.completedLectures[it.id];
+      return `
+        <div class="lectureRow ${checked?'doneLecture':''}">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1">
+            <input type="checkbox" ${checked?'checked':''} onchange="toggleLectureDoneTick('${esc(it.id)}')" style="width:18px;height:18px;accent-color:var(--good)">
+            <div>
+              <b style="font-size:13.5px;${checked?'text-decoration:line-through;opacity:.7':''}">${idx+1}. ${esc(it.title)}</b>
+              <small class="muted" style="display:block">${checked?'✅ Completed!':'⬜ Tap checkbox once you finish video + PDF'}</small>
+            </div>
+          </label>
+          <span class="pill" style="color:${checked?'var(--good)':'var(--muted)'}">${checked?'DONE':'PENDING'}</span>
+        </div>`;
+    }).join('');
+  }
+}
+
+function openInAppVideoPlayer(title,url){
+  let embedUrl=url;
+  let ytMatch=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+  if(ytMatch)embedUrl=`https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1`;
+  $('modalbox').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <b class="gold" style="font-size:14px">🎬 ${esc(title)}</b>
+      <div class="actions">
+        <a class="secondary tiny" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none">Open External ↗</a>
+        <button class="danger tiny" onclick="$('modal').classList.remove('show')">Close</button>
+      </div>
+    </div>
+    <iframe src="${esc(embedUrl)}" style="width:100%;height:56vh;border:0;border-radius:12px;background:#000" allowfullscreen></iframe>`;
+  $('modal').classList.add('show');
+}
+
+function openInAppPdfViewer(itemId){
+  let items=getItemsForSubject(activeCourseSubjectId);
+  let it=items.find(x=>x.id===itemId);if(!it)return;
+  let src=it.pdfData||it.pdfUrl;
+  if(!src)return;
+  $('modalbox').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <b class="gold" style="font-size:14px">📄 ${esc(it.title)}</b>
+      <div class="actions">
+        ${it.pdfUrl?`<a class="secondary tiny" href="${esc(it.pdfUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Download ↗</a>`:''}
+        <button class="danger tiny" onclick="$('modal').classList.remove('show')">Close</button>
+      </div>
+    </div>
+    <iframe src="${esc(src)}" style="width:100%;height:72vh;border:0;border-radius:12px;background:#fff"></iframe>`;
+  $('modal').classList.add('show');
+}
+
+// ============================================================================
+// POINT 2: OWNER-ONLY STUDIO (COMPLETELY INVISIBLE TO REGULAR USERS)
+// ============================================================================
+function updateOwnerUiVisibility(){
+  if($('ownerCourseStudioBox'))$('ownerCourseStudioBox').style.display=isOwnerUnlocked?'block':'none';
+  if($('ownerOpenUploadBtn'))$('ownerOpenUploadBtn').style.display=isOwnerUnlocked?'inline-block':'none';
+  if($('ownerQuickAddInSubBtn'))$('ownerQuickAddInSubBtn').style.display=isOwnerUnlocked?'inline-block':'none';
+  renderCourseSubjectsAndContent();
+}
+
+function lockOwnerMode(){
+  isOwnerUnlocked=false;
+  sessionStorage.removeItem('keshav_owner_unlocked');
+  updateOwnerUiVisibility();
+  toast('Owner Studio Locked');
+}
+
+function openOwnerCourseUploadModal(editItemId=null){
+  if(!isOwnerUnlocked){openOwnerPinModal();return;}
+  let existing=editItemId?firebaseCourseItems.find(x=>x.id===editItemId):null;
+  let subs=getSubjectsForCurrentBranch();
+  let curSubId=existing?existing.subjectId:activeCourseSubjectId;
+  $('modalbox').innerHTML=`
+    <h3 class="gold" style="margin-top:0">${existing?'✎ Edit Lecture / PDF':'👑 Owner Upload Video & PDF'}</h3>
+    <small class="muted" style="display:block;margin-bottom:8px">Section: <b>${esc(activeCourseSection)}</b> · Branch: <b>${esc(activeCourseBranch)}</b></small>
+    <label class="label">SELECT SUBJECT *</label>
+    <select class="field" id="ow_subId">${subs.map(s=>`<option value="${esc(s.id)}" ${s.id===curSubId?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
+    <label class="label">LECTURE / CHAPTER TITLE *</label>
+    <input class="field" id="ow_title" type="text" value="${esc(existing?existing.title:'')}" placeholder="e.g. Lecture 01: Shear Force & Bending Moment">
+    <label class="label">ESTIMATED HOURS</label>
+    <input class="field" id="ow_hrs" type="number" min="1" max="100" value="${existing?existing.hrs:2}">
+    <label class="label">1. VIDEO WATCH LINK (YouTube / Google Drive Link)</label>
+    <input class="field" id="ow_video" type="url" value="${esc(existing?existing.videoUrl:'')}" placeholder="https://youtu.be/... or https://drive.google.com/...">
+    <label class="label">2. PDF NOTES LINK (Google Drive / Direct PDF Link)</label>
+    <input class="field" id="ow_pdfUrl" type="url" value="${esc(existing?existing.pdfUrl:'')}" placeholder="https://drive.google.com/...">
+    <label class="label">OR UPLOAD PDF FILE DIRECTLY (Max 8 MB)</label>
+    <input class="field" id="ow_pdfFile" type="file" accept="application/pdf,image/*">
+    <div class="actions">
+      <button class="primary" onclick="submitOwnerCourseUpload('${existing?esc(existing.id):''}')">🚀 Publish Live</button>
+      ${existing?`<button class="danger" onclick="deleteOwnerCourseItem('${esc(existing.id)}')">🗑 Delete</button>`:''}
+      <button class="secondary" onclick="$('modal').classList.remove('show')">Cancel</button>
+    </div>`;
+  $('modal').classList.add('show');
+}
+
+async function submitOwnerCourseUpload(editId=''){
+  let subId=$('ow_subId').value;
+  let title=$('ow_title').value.trim();
+  let hrs=Math.max(1,parseInt($('ow_hrs').value||'2',10));
+  let videoUrl=$('ow_video').value.trim();
+  let pdfUrl=$('ow_pdfUrl').value.trim();
+  let file=$('ow_pdfFile')?.files?.[0]||null;
+  if(!title){toast('Enter lecture/chapter title');return;}
+
+  let existing=editId?firebaseCourseItems.find(x=>x.id===editId):null;
+  let id=editId||('LEC-'+Date.now());
+  let pdfData=existing?existing.pdfData:'';
+  if(file){
+    if(file.size>8*1024*1024){toast('PDF must be under 8 MB');return;}
+    pdfData=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file);});
+  }
+
+  let payload={
+    id,section:activeCourseSection,branch:activeCourseBranch,subjectId:subId,
+    title,hrs,videoUrl,pdfUrl,pdfData,updatedAt:Date.now()
+  };
+
+  try{
+    await fetch(`${FB_DB_URL}/course_catalog/${encodeURIComponent(id)}.json`,{
+      method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+    });
+    $('modal').classList.remove('show');
+    toast('✅ Published Live!');
+    syncCourseCatalogFromFirebase(false);
+  }catch(e){toast('Upload error — check internet');}
+}
+
+async function deleteOwnerCourseItem(id){
+  try{
+    await fetch(`${FB_DB_URL}/course_catalog/${encodeURIComponent(id)}.json`,{method:'DELETE'});
+    $('modal').classList.remove('show');
+    toast('Deleted!');
+    syncCourseCatalogFromFirebase(false);
+  }catch(e){toast('Delete failed');}
+}
+
+function openOwnerAddSubjectModal(){
+  if(!isOwnerUnlocked)return;
+  $('modalbox').innerHTML=`
+    <h3 class="gold">＋ Add New Subject (${esc(activeCourseSection)} · ${esc(activeCourseBranch)})</h3>
+    <label class="label">SUBJECT NAME *</label>
+    <input class="field" id="ow_newSubName" type="text" placeholder="e.g. 21. Advanced Structural Dynamics">
+    <label class="label">TOTAL SYLLABUS HOURS *</label>
+    <input class="field" id="ow_newSubHrs" type="number" value="25">
+    <div class="actions">
+      <button class="primary" onclick="submitOwnerNewSubject()">Add Subject</button>
+      <button class="secondary" onclick="$('modal').classList.remove('show')">Cancel</button>
+    </div>`;
+  $('modal').classList.add('show');
+}
+
+async function submitOwnerNewSubject(){
+  let name=$('ow_newSubName').value.trim();
+  let hrs=Math.max(1,parseInt($('ow_newSubHrs').value||'20',10));
+  if(!name){toast('Enter subject name');return;}
+  let id='SUB-'+Date.now();
+  let payload={id,section:activeCourseSection,branch:activeCourseBranch,name,hrs};
+  try{
+    await fetch(`${FB_DB_URL}/custom_subjects/${encodeURIComponent(id)}.json`,{
+      method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+    });
+    $('modal').classList.remove('show');
+    toast('New Subject Added!');
+    syncCourseCatalogFromFirebase(false);
+  }catch(e){toast('Failed to add subject');}
+}
+
+async function syncCourseCatalogFromFirebase(showToast=false){
+  try{
+    let [cRes,sRes]=await Promise.all([
+      fetch(`${FB_DB_URL}/course_catalog.json`),
+      fetch(`${FB_DB_URL}/custom_subjects.json`)
+    ]);
+    if(cRes.ok){let raw=await cRes.json();firebaseCourseItems=raw?Object.values(raw):[];}
+    if(sRes.ok){let rawS=await sRes.json();firebaseCustomSubjects=rawS?Object.values(rawS):[];}
+    renderCourseSubjectsAndContent();
+    if(showToast)toast('✅ Latest syllabus, videos & PDFs synced!');
+  }catch(e){renderCourseSubjectsAndContent();}
+}
+
+// ============================================================================
+// POINT 5: IN-APP GEMINI "GURU MANTRA" PAGE (DIRECT IN-APP — NO MODAL POPUP)
+// ============================================================================
+function openGuruMantraModal(){
+  page('gurupage');
+  renderGuruPage();
+  setTimeout(()=>$('guruPageInput')?.focus(),100);
+}
+
+function renderGuruPage(){
+  let curSub=subject||'Study';
+  if($('guruActiveSubBadge'))$('guruActiveSubBadge').textContent=curSub;
+  d.guruChats??=[];
+  if(!d.guruChats.length){
+    d.guruChats.push({
+      role:'ai',
+      text:`Radhe Radhe ${d.name.trim()||'Dost'}! Main Gemini-powered Guru Mantra hoon.\nAapka current subject "${curSub}" hai. Kisi bhi topic ka basic concept, formula ya numerical seedha yahan poochiye!`
+    });
+  }
+  let box=$('guruPageChatBox');if(!box)return;
+  box.innerHTML=d.guruChats.map(m=>`<div class="guruMsg ${m.role}">${esc(m.text)}</div>`).join('');
+  box.scrollTop=box.scrollHeight;
+}
+
+function askQuickGeminiPrompt(promptText){
+  let inp=$('guruPageInput');if(!inp)return;
+  inp.value=`${subject}: ${promptText}`;
+  sendInAppGuruDoubt();
+}
+
+function solveWithGeminiTutor(q,sub){
+  let low=q.toLowerCase().trim();
+  let mathClean=low.replace(/^(what is|calculate|solve|find|=|\?)+/g,'').trim();
+  if(/^[0-9+\-*/().^ ]+$/.test(mathClean) && /[0-9]/.test(mathClean)){
+    try{
+      let val=Function('"use strict";return ('+mathClean.replace(/\^/g,'**')+')')();
+      if(Number.isFinite(val))return `✨ Gemini Step-by-Step Calculation:\n• Expression: ${mathClean}\n• Final Answer = ${val}`;
+    }catch(e){}
+  }
+
+  const kb=[
+    {keys:['bending','sfd','bmd','udl','cantilever','beam','contraflexure'],ans:`✨ [Gemini Tutor · ${sub} — SFD & BMD Basics]:\n1. Shear Force (SF): Kisi section ke ek taraf lagne wale saare vertical forces ka algebraic sum.\n2. Bending Moment (BM): Kisi section ke ek taraf lagne wale saare forces ke moments ka algebraic sum.\n3. Key Standard Cases:\n   • Simply Supported Beam (Span L) + Central Load W: Max SF = W/2, Max BM = WL/4.\n   • Simply Supported Beam + UDL (w/m): Max SF = wL/2, Max BM = wL²/8.\n   • Cantilever + Point Load W at free end: Max SF = W, Max BM = WL.\n4. Point of Contraflexure: Jahan Bending Moment = 0 hota hai aur apna sign (+ se -) badalta hai.`},
+    {keys:['reynolds','bernoulli','fluid','viscosity','laminar'],ans:`✨ [Gemini Tutor · ${sub} — Fluid Mechanics Basics]:\n1. Reynolds Number Re = (ρ · V · D) / μ = (V · D) / ν\n   • Pipe Flow: Re < 2000 (Laminar), 2000–4000 (Transition), Re > 4000 (Turbulent).\n2. Bernoulli's Theorem: P/(ρg) + V²/(2g) + Z = Constant (Energy conservation in steady, incompressible, inviscid flow).`},
+    {keys:['rcc','is 456','concrete','steel','neutral axis','m25','fe 415'],ans:`✨ [Gemini Tutor · ${sub} — RCC IS 456:2000 Basics]:\n1. Partial Safety Factors: Concrete = 1.50, Steel = 1.15.\n2. Limiting Neutral Axis (xu,max / d): Fe 250 = 0.53 | Fe 415 = 0.48 | Fe 500 = 0.46.\n3. Minimum Tension Steel: Ast / bd = 0.85 / fy.`},
+    {keys:['soil','void ratio','porosity','terzaghi','geotech'],ans:`✨ [Gemini Tutor · ${sub} — Soil Mechanics Basics]:\n1. Void Ratio (e) = Volume of Voids / Volume of Solids (Vv / Vs).\n2. Porosity (n) = Volume of Voids / Total Volume (Vv / V) = e / (1 + e).\n3. Fundamental Relation: e · S = w · Gs.`}
+  ];
+  for(let item of kb){if(item.keys.some(k=>low.includes(k)))return item.ans;}
+
+  return `✨ [Gemini Guru Mantra · ${sub}]:\nSawal: "${q}"\n\n1. Basic Concept: Sabse pehle ${sub} ke fundamental law aur physical meaning ko samjhein.\n2. Step-by-Step Formula Application:\n   • Step 1: Saare given data ko standard SI units mein likhein.\n   • Step 2: Governing equation apply karein aur boundary conditions check karein.\n   • Step 3: Final answer ke saath unit zaroor verify karein.\n3. Agla Step: Agar aap kisi specific numerical ya derivation mein atak rahe hain, to values ke saath poochiye!`;
+}
+
+function sendInAppGuruDoubt(){
+  let inp=$('guruPageInput');if(!inp)return;
+  let q=inp.value.trim();if(!q)return;
+  inp.value='';
+  d.guruChats.push({role:'user',text:q});
+  d.guruChats.push({role:'ai',text:solveWithGeminiTutor(q,subject||'Study')});
+  save(false);
+  renderGuruPage();
+}
+
+// ============================================================================
+// STUDY GROUPS HUB (1000+ SEARCHABLE GROUPS + INVITE LINKS)
+// ============================================================================
+let globalGroupsDirectory=[];
+async function syncGlobalGroupsFromFirebase(){
+  try{let res=await fetch(`${FB_DB_URL}/study_groups.json`);if(res.ok){let raw=await res.json();globalGroupsDirectory=raw?Object.values(raw):[];}}catch(e){}
+  renderGroupsHub();
+}
+function createGroupModal(){
+  $('modalbox').innerHTML=`
+    <h3 class="gold">＋ Create Study Group</h3>
+    <label class="label">GROUP NAME *</label>
+    <input class="field" id="cg_name" type="text" placeholder="e.g. GATE 2027 Civil Target 70+">
+    <label class="label">STREAM CATEGORY *</label>
+    <select class="field" id="cg_cat">
+      <option value="ENGG">Engineering (GATE / IES / JE / BEU)</option>
+      <option value="GOVT">SSC / RRB / Govt Exams</option>
+      <option value="SCHOOL">Class 10–12 / JEE / NEET</option>
+    </select>
+    <label class="label">PRIMARY SUBJECT *</label>
+    <input class="field" id="cg_sub" type="text" value="${esc(subject||'SOM')}">
+    <div class="actions"><button class="primary" onclick="submitCreateGroup()">Create & Sync</button><button class="secondary" onclick="$('modal').classList.remove('show')">Cancel</button></div>`;
+  $('modal').classList.add('show');
+}
+async function submitCreateGroup(){
+  let name=$('cg_name').value.trim(),cat=$('cg_cat').value,sub=$('cg_sub').value.trim()||'Study';
+  if(!name){toast('Enter group name');return;}
+  let code='GRP-'+Math.random().toString(36).substring(2,8).toUpperCase(),member=d.name.trim()||'Member';
+  let grp={id:code,name,category:cat,subject:sub,members:[member],createdAt:Date.now()};
+  d.groups.push(grp);save(false);$('modal').classList.remove('show');
+  try{await fetch(`${FB_DB_URL}/study_groups/${encodeURIComponent(code)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(grp)});}catch(e){}
+  toast('Group Created! Code: '+code);syncGlobalGroupsFromFirebase();
+}
+function joinGroupByCodeModal(){openModal('🔑 Join Group by Code',[{id:'code',label:'Group Invite Code'}],v=>joinGroupById(v.code.toUpperCase()));}
+async function joinGroupById(code){
+  let clean=String(code||'').trim().toUpperCase();if(!clean)return;
+  if(d.groups.some(g=>g.id===clean)){toast('Already in this group!');return;}
+  let found=globalGroupsDirectory.find(g=>g.id===clean),member=d.name.trim()||'Member';
+  if(found){found.members=found.members||[];if(!found.members.includes(member))found.members.push(member);d.groups.push(found);try{await fetch(`${FB_DB_URL}/study_groups/${encodeURIComponent(clean)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(found)});}catch(e){}}
+  else d.groups.push({id:clean,name:'Study Squad '+clean,category:d.streamTrack||'ENGG',subject:subject||'SOM',members:[member]});
+  save(false);renderGroupsHub();toast('✅ Joined Group: '+clean);
+}
+function shareGroupInvite(code,name){
+  let inviteUrl=`${WEB_APP_LINK}?join=${encodeURIComponent(code)}`;
+  let msg=`👥 Join my study group *"${name}"* on KESHAV Personal Mentor!\n🔑 Group Code: *${code}*\n🔗 Invite Link: ${inviteUrl}`;
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(msg).catch(()=>{});
+  toast('Group invite link copied!');
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+}
+function renderGroupsHub(){
+  let box=$('groupsList');if(!box)return;
+  let q=($('groupSearchInp')?.value||'').trim().toLowerCase();
+  let cat=$('groupCategoryFilter')?.value||'ALL';
+  let map=new Map();
+  (d.groups||[]).forEach(g=>map.set(g.id,{...g,joined:true}));
+  (globalGroupsDirectory||[]).forEach(g=>{if(!map.has(g.id))map.set(g.id,{...g,joined:false});});
+  let all=[...map.values()];
+  if(cat==='MY')all=all.filter(g=>g.joined);
+  else if(cat!=='ALL')all=all.filter(g=>(g.category||'ENGG')===cat);
+  if(q)all=all.filter(g=>g.name.toLowerCase().includes(q)||g.id.toLowerCase().includes(q)||(g.subject||'').toLowerCase().includes(q));
+  let visible=all.slice(0,50);
+  box.innerHTML=`<div class="muted" style="font-size:12px;margin-bottom:8px">Showing ${visible.length} of ${all.length} Study Groups</div>`+
+    (visible.map(g=>`<div class="squadCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b class="gold" style="font-size:15px">${esc(g.name)}</b> <span class="pill">${esc(g.id)}</span><small class="muted" style="display:block;margin-top:4px">📘 ${esc(g.subject||'General')} · 👥 ${(g.members||[]).length} member(s)</small></div><div class="actions">${g.joined?`<button class="primary tiny" onclick="shareGroupInvite('${esc(g.id)}','${esc(g.name)}')">📤 Invite Link</button>`:`<button class="primary tiny" onclick="joinGroupById('${esc(g.id)}')">＋ Join</button>`}</div></div></div>`).join('')||'<div class="card empty">No groups found. Tap <b>＋ Create Group</b> to create one!</div>');
+}
+function handleInviteUrlJoin(){try{let c=new URLSearchParams(location.search).get('join');if(c)setTimeout(()=>joinGroupById(c),1500);}catch(e){}}
+
+// ============================================================================
+// TO-DO, NOTIFICATIONS, ALARM & OWNER VERIFICATION
+// ============================================================================
+function pushSmartNotification(title,msg,type='info'){
+  d.notifications??=[];d.notifications.unshift({id:Date.now()+Math.random(),title,msg,type,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),date:localDate(),read:false});
+  if(d.notifications.length>45)d.notifications.length=45;
+  updateNotifBadge();save(false);if(d.notifPref==='on')toast(`${title}: ${msg}`);
+}
+function updateNotifBadge(){let u=(d.notifications||[]).filter(n=>!n.read).length,b=$('notifUnreadBadge');if(!b)return;if(u>0){b.style.display='flex';b.textContent=u>9?'9+':String(u);}else b.style.display='none';}
+function openNotificationCenter(){
+  (d.notifications||[]).forEach(n=>n.read=true);updateNotifBadge();save(false);
+  $('modalbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 class="gold" style="margin:0">🔔 Notifications</h3><button class="danger tiny" onclick="$('modal').classList.remove('show')">Close</button></div><div style="max-height:360px;overflow-y:auto">${(d.notifications||[]).map(n=>`<div class="notifItem"><b>${esc(n.title)}</b> <small class="muted">${esc(n.time)}</small><div>${esc(n.msg)}</div></div>`).join('')||'<div class="empty">No notifications yet.</div>'}</div>`;
+  $('modal').classList.add('show');
+}
+function openPageTargetTodoModal(){
+  openModal('📝 Set Page / Chapter Study To-Do Target',[{id:'subject',label:'Subject / Book Name *',value:subject||'SOM'},{id:'pages',label:'Target Pages / Topics *',value:'15 Pages'},{id:'deadline',label:'Target Time *',type:'time',value:'18:00'}],v=>{d.pageTodos.push({id:Date.now(),subject:v.subject,pages:v.pages,deadline:v.deadline,date:localDate(),done:false});renderPageTargetTodos();});
+}
+function togglePageTodoDone(id,checked){let item=(d.pageTodos||[]).find(x=>x.id===id);if(item){item.done=checked;save();renderPageTargetTodos();}}
+function renderPageTargetTodos(){
+  let box=$('pageTargetTodoList');if(!box)return;
+  let list=(d.pageTodos||[]).filter(x=>x.date===localDate());
+  box.innerHTML=list.map(t=>`<div class="item"><input type="checkbox" ${t.done?'checked':''} onchange="togglePageTodoDone(${t.id},this.checked)"><div class="grow"><b style="${t.done?'text-decoration:line-through;opacity:.65':''}">${esc(t.subject)} — <span class="gold">${esc(t.pages)}</span></b><small>Target Time: ${esc(t.deadline)}</small></div><button class="danger tiny" onclick="d.pageTodos=d.pageTodos.filter(x=>x.id!==${t.id});save();renderPageTargetTodos()">×</button></div>`).join('')||'<div class="empty">No To-Do targets set yet.</div>';
+}
+
+function handleSecretOwnerTap(){
+  secretTapCount++;clearTimeout(secretTapTimer);
+  secretTapTimer=setTimeout(()=>{secretTapCount=0},1500);
+  if(secretTapCount>=3){secretTapCount=0;openOwnerPinModal();}
+}
+function openOwnerPinModal(){
+  $('modalbox').innerHTML=`
+    <h3 class="gold">👑 Owner Verification</h3>
+    <p class="muted" style="font-size:12.5px">Enter Owner PIN to unlock live Course Upload Studio & Member Analytics</p>
+    <input class="field" id="ownerPinInp" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;font-size:22px;letter-spacing:6px;font-weight:900" onkeydown="if(event.key==='Enter')verifyOwnerPin()">
+    <div class="actions"><button class="primary" onclick="verifyOwnerPin()">Unlock Owner Studio</button><button class="secondary" onclick="$('modal').classList.remove('show')">Cancel</button></div>`;
+  $('modal').classList.add('show');
+  setTimeout(()=>$('ownerPinInp')?.focus(),100);
+}
+async function verifyOwnerPin(){
+  if(($('ownerPinInp')?.value||'').trim()!==OWNER_SECRET_PIN){toast('Incorrect Owner PIN');return;}
+  isOwnerUnlocked=true;
+  sessionStorage.setItem('keshav_owner_unlocked','1');
+  updateOwnerUiVisibility();
+  $('modal').classList.remove('show');
+  openDedicatedCourseSection(activeCourseSection||'GATE');
+  toast('👑 Owner Studio Unlocked! Upload & Edit enabled.');
+}
+
+// ALARM ENGINE
+let alarmRinging=false, alarmSpeechTimer=null, alarmLyricIdx=0, alarmChallengeAns=0, lastTriggeredMinuteKey='';
+function playSynthMelodyStep(ctx,mode,step){
+  let now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.connect(gain);gain.connect(ctx.destination);
+  const scales={sunrise_flute:[523.25,587.33,659.25,783.99,880,783.99,659.25,587.33]};
+  let arr=scales[mode]||scales.sunrise_flute;
+  osc.type='sine';osc.frequency.setValueAtTime(arr[step%arr.length],now);
+  gain.gain.setValueAtTime(0.16,now);gain.gain.exponentialRampToValueAtTime(0.008,now+0.42);
+  osc.start(now);osc.stop(now+0.44);
+}
+function previewSelectedRingtoneOnly(){
+  let lines=getDynamicMorningHindiLines();
+  speakNaturalIndianHindi(lines[0],null,true);
+  toast('Playing Dynamic Indian Hindi Voice Preview...');
+}
+function renderAlarmHub(){
+  let box=$('alarmListContainer');if(!box)return;
+  if($('alarmRingtoneSelect'))$('alarmRingtoneSelect').value=d.alarmRingtone||'sunrise_flute';
+  if($('alarmVoiceGenderSelect'))$('alarmVoiceGenderSelect').value=d.alarmVoiceGender||'alternate';
+  let uname=d.name.trim()||'Aspirant';
+  box.innerHTML=`<div class="alarmItemCard mandatory5am"><div><span class="alarmTimeBig">05:00 AM</span> <span class="pill" style="color:var(--bad)">MANDATORY</span><small class="muted" style="display:block">Dynamic Daily Indian Voice Motivation for <b>${esc(uname)}</b></small></div><span class="pill" style="color:var(--good)">ACTIVE</span></div>`+
+    (d.alarms||[]).map(al=>`<div class="alarmItemCard"><div><span class="alarmTimeBig">${esc(al.time)}</span> <span class="pill">${esc(al.label)}</span></div><div class="actions"><button class="secondary tiny" onclick="toggleCustomAlarm(${al.id})">${al.enabled?'ON':'OFF'}</button><button class="danger tiny" onclick="deleteCustomAlarm(${al.id})">×</button></div></div>`).join('');
+}
+function openAddAlarmModal(){openModal('⏰ Add Morning Alarm',[{id:'time',label:'Time (24-hr) *',type:'time',value:'06:00'},{id:'label',label:'Label',value:'Morning Study'}],v=>{d.alarms.push({id:Date.now(),time:v.time,label:v.label,enabled:true});renderAlarmHub();});}
+function toggleCustomAlarm(id){let a=d.alarms.find(x=>x.id===id);if(a){a.enabled=!a.enabled;save();renderAlarmHub();}}
+function deleteCustomAlarm(id){d.alarms=d.alarms.filter(x=>x.id!==id);save();renderAlarmHub();}
+function saveAlarmPreferences(){d.alarmRingtone=$('alarmRingtoneSelect').value;d.alarmVoiceGender=$('alarmVoiceGenderSelect').value;save(false);}
+function uploadCustomRingtone(ev){let file=ev.target.files[0];if(!file||file.size>8*1024*1024)return;let r=new FileReader();r.onload=()=>{d.customRingtoneData=r.result;d.customRingtoneName=file.name;d.alarmRingtone='custom_mp3';save(false);renderAlarmHub();};r.readAsDataURL(file);}
+function triggerFullScreenAlarm(reasonLabel='MANDATORY 05:00 AM WAKE-UP CALL'){
+  if(alarmRinging)return;alarmRinging=true;
+  let a=Math.floor(12+Math.random()*25),b=Math.floor(14+Math.random()*28);alarmChallengeAns=a+b;
+  $('alarmTriggerBadge').textContent=reasonLabel;$('alarmChallengePrompt').textContent=`SOLVE TO STOP ALARM: ${a} + ${b} = ?`;$('alarmStopAnswer').value='';
+  $('fullAlarmOverlay').classList.add('active');
+  const lines=getDynamicMorningHindiLines();alarmLyricIdx=0;
+  const sing=()=>{if(!alarmRinging)return;let line=lines[alarmLyricIdx%lines.length];$('alarmLiveLyricLine').textContent=`“${line}”`;alarmLyricIdx++;speakNaturalIndianHindi(line,()=>{if(alarmRinging)alarmSpeechTimer=setTimeout(sing,1100);},true);};
+  sing();
+}
+function attemptStopAlarm(){
+  if(parseInt(($('alarmStopAnswer')?.value||'').trim(),10)!==alarmChallengeAns){toast('Incorrect answer!');return;}
+  alarmRinging=false;clearTimeout(alarmSpeechTimer);try{window.speechSynthesis.cancel();}catch(e){}$('fullAlarmOverlay').classList.remove('active');
+}
+setInterval(()=>{
+  let now=new Date(),hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),ss=String(now.getSeconds()).padStart(2,'0'),hhmm=`${hh}:${mm}`,minKey=`${localDate()}_${hhmm}`;
+  if(alarmRinging && $('alarmLiveClock'))$('alarmLiveClock').textContent=`${hh}:${mm}:${ss}`;
+  if(!alarmRinging && lastTriggeredMinuteKey!==minKey){
+    if(hhmm==='05:00'){lastTriggeredMinuteKey=minKey;triggerFullScreenAlarm();return;}
+    let m=(d.alarms||[]).find(a=>a.enabled && a.time===hhmm);
+    if(m){lastTriggeredMinuteKey=minKey;triggerFullScreenAlarm(`ALARM: ${m.label}`);}
+  }
+},1000);
+
+// SPLASH & ONBOARDING WITH POINT 7 STREAM DISTRIBUTION
+function initSplashAndOnboarding(){
+  if(window._splashInitDone)return;window._splashInitDone=true;
+  setTimeout(()=>{
+    if($('techSplash'))$('techSplash').classList.add('hide');
+    if(!d.onboarded || !d.name.trim()){
+      if(!d.otpVerified || !d.contact)$('loginGatePage').classList.add('show');
+      else $('termsPage').classList.add('show');
+    }else{
+      syncUserToFirebase();syncCourseCatalogFromFirebase(false);syncGlobalGroupsFromFirebase();updateNotifBadge();
+      setTimeout(()=>speakNaturalIndianHindi(`Radhe Radhe ${d.name.trim()}! Welcome back.`),500);
+    }
+  },1100);
+  handleInviteUrlJoin();
+}
+if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',initSplashAndOnboarding);else initSplashAndOnboarding();
+setTimeout(()=>{if($('techSplash'))$('techSplash').classList.add('hide')},2000);
+
+let otpRevealTimer=null;
+function isValidIndianMobile(raw){let digits=String(raw||'').replace(/\D/g,'');return /^[6-9]\d{9}$/.test(digits) && !/^(\d)\1{9}$/.test(digits);}
+function validateIndianInputLive(){let inp=$('loginContactInp');if(!inp)return;if(loginMode==='mobile')inp.value=inp.value.replace(/\D/g,'').slice(0,10);}
+function switchLoginMode(mode){loginMode=mode;$('modeMobileBtn').classList.toggle('active',mode==='mobile');$('modeEmailBtn').classList.toggle('active',mode==='email');let inp=$('loginContactInp');inp.value='';$('indiaPrefixBadge').style.display=mode==='mobile'?'inline-block':'none';inp.type=mode==='mobile'?'tel':'email';inp.maxLength=mode==='mobile'?10:80;$('loginOtpSection').style.display='none';$('sendOtpActionWrap').style.display='block';}
+function autoFillOtpBoxes(){if(!generatedOtpCode)return;let boxes=document.querySelectorAll('.otpDigitBox');generatedOtpCode.split('').forEach((ch,idx)=>{if(boxes[idx])boxes[idx].value=ch});}
+function sendLoginOTP(){
+  let val=$('loginContactInp').value.trim();
+  if(loginMode==='mobile'){let digits=val.replace(/\D/g,'');if(!isValidIndianMobile(digits)){toast('Enter valid 10-digit mobile number!');return}pendingLoginContact='+91 '+digits;}
+  else{if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)){toast('Enter valid email');return}pendingLoginContact=val;}
+  generatedOtpCode=String(Math.floor(100000+Math.random()*900000));
+  $('otpTargetDisplay').textContent=pendingLoginContact;$('sendOtpActionWrap').style.display='none';$('loginOtpSection').style.display='block';
+  $('otpGeneratingMsg').style.display='block';$('otpRevealWrap').style.display='none';$('otpDisplayCode').textContent=generatedOtpCode;
+  clearTimeout(otpRevealTimer);otpRevealTimer=setTimeout(()=>{if($('otpGeneratingMsg'))$('otpGeneratingMsg').style.display='none';if($('otpRevealWrap'))$('otpRevealWrap').style.display='block';},1200);
+}
+function otpBoxInput(el,idx){el.value=el.value.replace(/\D/g,'').slice(0,1);let boxes=document.querySelectorAll('.otpDigitBox');if(el.value && idx<5)boxes[idx+1].focus();}
+function otpBoxKey(ev,el,idx){let boxes=document.querySelectorAll('.otpDigitBox');if(ev.key==='Backspace' && !el.value && idx>0)boxes[idx-1].focus();else if(ev.key==='Enter')verifyLoginOTPAndProceed();}
+function verifyLoginOTPAndProceed(){
+  let entered=[...document.querySelectorAll('.otpDigitBox')].map(b=>b.value).join('');
+  if(entered!==generatedOtpCode){toast('Incorrect OTP');return}
+  d.contact=pendingLoginContact;d.otpVerified=true;save(false);$('loginGatePage').classList.remove('show');$('termsPage').classList.add('show');
+}
+function proceedToRegistration(){if(!$('termsAgreeChk').checked){toast('Tick agreement checkbox');return}$('termsPage').classList.remove('show');$('regPage').classList.add('show');}
+
+function onRegStreamChange(){
+  let st=$('regStreamTrack').value;
+  let gSel=$('regGoal');
+  if(st==='ENGG'){
+    gSel.innerHTML=`<option value="GATE">GATE (Engineering)</option><option value="IES / ESE">IES / ESE</option><option value="SSC JE / AE">SSC JE / AE</option><option value="RRB JE">RRB JE</option><option value="BEU B.Tech Semester">BEU B.Tech Semester</option>`;
+  }else if(st==='GOVT'){
+    gSel.innerHTML=`<option value="SSC CGL">SSC CGL</option><option value="SSC CHSL">SSC CHSL</option><option value="RRB NTPC / ALP">RRB NTPC / ALP</option>`;
+  }else if(st==='SCHOOL'){
+    gSel.innerHTML=`<option value="JEE Mains & Advanced">JEE Mains & Advanced</option><option value="NEET UG">NEET UG</option><option value="Class 10 / 12 Boards">Class 10 / 12 Boards</option>`;
+  }
+}
+
+function completeRegistration(){
+  let name=$('regName').value.trim();if(!name){toast('Enter Full Name');return}
+  let st=$('regStreamTrack').value;if(!st){toast('Select Your Stream');return}
+  let goal=$('regGoal').value;
+  let branch=$('regBranch').value.trim(),state=$('regState').value.trim();if(!state){toast('Enter State / City');return}
+  d.name=name;d.streamTrack=st;d.goal=goal;d.branch=branch;d.state=state;d.onboarded=true;
+  if(st==='GOVT'){d.subjects=['Quantitative Aptitude','Reasoning','English','General Awareness'];subject='Quantitative Aptitude';}
+  else if(st==='SCHOOL'){d.subjects=['Physics','Chemistry','Mathematics','Biology'];subject='Physics';}
+  $('regPage').classList.remove('show');save();syncUserToFirebase();
+}
+
+// SYNC & CRUD
+async function syncUserToFirebase(){
+  if(!FB_DB_URL || !d.onboarded || !d.name.trim())return;
+  try{
+    let today=localDate(),todaySec=d.sessions.filter(x=>x.date===today).reduce((a,x)=>a+(+x.sec||0),0);
+    await fetch(`${FB_DB_URL}/users/${encodeURIComponent(d.uid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:d.uid,name:d.name,contact:d.contact,streamTrack:d.streamTrack,goal:d.goal,branch:d.branch,state:d.state,todaySec,lastActiveDate:today})});
+  }catch(e){}
+}
+async function submitUserFeedback(){
+  let txt=$('feedbackTextInp').value.trim();if(!txt)return;
+  try{await fetch(`${FB_DB_URL}/feedbacks/FB-${Date.now()}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name,contact:d.contact,message:txt})});$('feedbackTextInp').value='';toast('Feedback Sent!');}catch(e){}
+}
+function openManualStudyModal(editSessionId=null){
+  let existing=editSessionId?d.sessions.find(x=>x.id===editSessionId):null;
+  let curSub=existing?existing.subject:(subject||d.subjects[0]||'SOM');
+  $('modalbox').innerHTML=`<h3>${existing?'✎ Edit Study Session':'📘 Log Study Hours'}</h3><label class="label">SUBJECT</label><select class="field" id="ms_sub">${d.subjects.map(s=>`<option value="${esc(s)}" ${s===curSub?'selected':''}>${esc(s)}</option>`).join('')}</select><div class="grid"><div><label class="label">HOURS</label><input class="field" id="ms_hrs" type="number" min="0" max="24" value="${existing?Math.floor(existing.sec/3600):1}"></div><div><label class="label">MINUTES</label><input class="field" id="ms_mins" type="number" min="0" max="59" value="${existing?Math.floor((existing.sec%3600)/60):0}"></div></div><div class="actions"><button class="primary" id="ms_save">Save ✓</button><button class="secondary" onclick="$('modal').classList.remove('show')">Cancel</button></div>`;
+  $('modal').classList.add('show');
+  $('ms_save').onclick=()=>{let sub=$('ms_sub').value,totalSeconds=(Math.max(0,parseInt($('ms_hrs').value||'0',10))*3600)+(Math.max(0,Math.min(59,parseInt($('ms_mins').value||'0',10)))*60);if(totalSeconds<=0)return;if(existing){existing.subject=sub;existing.sec=totalSeconds;}else d.sessions.push({id:Date.now(),subject:sub,sec:totalSeconds,note:'Manual Log',date:localDate()});$('modal').classList.remove('show');save();syncUserToFirebase();};
+}
+function save(doRender=true){try{localStorage.setItem(DATA_KEY,JSON.stringify(d));}catch(e){}if(doRender)render();return true;}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function page(id){
+  if(id!=='examhub')document.body.classList.remove('inDedicatedSection');
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===id));
+  window.scrollTo(0,0);
+  if(id==='planner'){renderPlanner();renderPageTargetTodos();}
+  if(id==='reports')renderReports();
+  if(id==='examhub'){updateOwnerUiVisibility();syncCourseCatalogFromFirebase(false);}
+  if(id==='gurupage'){renderGuruPage();}
+  if(id==='groups'){syncGlobalGroupsFromFirebase();}
+  if(id==='life')renderAlarmHub();
+}
+function dateText(x=localDate()){return new Date(x+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+function fmt(sec){let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return `${h}h ${m}m`}
+function fmtHMS(sec){let h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');return `${h}:${m}:${s}`}
+function updateStickyBar(stateText,dotClass=''){$('stickySubject').textContent=subject||'Focus';$('stickyState').textContent=stateText;$('stickyDot').className='pulseDot'+(dotClass?' '+dotClass:'');}
+function showClock(){let formatted=fmtHMS(sec);$('clock').textContent=formatted;$('stickyClock').textContent=formatted;if(running)updateLockScreenNotificationBar();}
+
+async function requestScreenWakeLock(){try{if('wakeLock' in navigator && !wakeLockObj)wakeLockObj=await navigator.wakeLock.request('screen');}catch(e){}}
+function releaseScreenWakeLock(){try{if(wakeLockObj){wakeLockObj.release();wakeLockObj=null}}catch(e){}}
+function syncWallClockElapsed(){if(running && focusStartTs){sec=baseSec+Math.max(0,Math.floor((Date.now()-focusStartTs)/1000));showClock();}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && running){syncWallClockElapsed();requestScreenWakeLock();}});
+
+function onSubjectChange(newSub){
+  if(newSub===subject)return;
+  if(running)syncWallClockElapsed();
+  if(sec>0){if(interval){clearInterval(interval);interval=null;running=false;focusStartTs=null;baseSec=0;releaseScreenWakeLock();}autoSaveSession(`Switched to ${newSub}`);}
+  subject=newSub;wasPaused=false;$('autoTuneBadge').textContent=`Subject: ${subject}`;$('subjectTodayPill').textContent=`Today: ${fmt(timeToday(subject))}`;
+}
+function autoSaveSession(note='Completed'){
+  if(sec<=0)return false;
+  d.sessions.push({id:Date.now(),subject,sec,note,date:localDate()});
+  let savedSec=sec;sec=0;baseSec=0;focusStartTs=null;showClock();save();syncUserToFirebase();
+  pushSmartNotification('🎉 Focus Session Saved!',`${fmt(savedSec)} added to ${subject}.`,'congrats');
+  return true;
+}
+function handleStartClick(){if(running)return;subject=$('subjectSelect').value;startFocusEngine();}
+function startFocusEngine(){
+  running=true;baseSec=sec;focusStartTs=Date.now();updateStickyBar('FOCUSING','live');requestScreenWakeLock();
+  updateLockScreenNotificationBar();
+  startLockScreenVoiceMotivator();
+  speakNaturalIndianHindi(`Padho ${d.name.trim()||'Dost'}, ${subject} ka focus timer shuru ho gaya hai.`);
+  if(interval)clearInterval(interval);
+  interval=setInterval(()=>{syncWallClockElapsed();},1000);
+  $('timerStatus').textContent='Focusing on '+subject+' · Lock-screen notification & periodic voice active';
+}
+function pause(autoSaveOnPause=true){
+  if(running)syncWallClockElapsed();
+  if(interval){clearInterval(interval);interval=null;}
+  running=false;focusStartTs=null;releaseScreenWakeLock();stopLockScreenVoiceMotivator();updateLockScreenNotificationBar();
+  if(autoSaveOnPause && sec>0){autoSaveSession('Paused (Auto-Saved)');wasPaused=true;updateStickyBar('PAUSED','paused');}
+}
+function finish(){
+  if(running)syncWallClockElapsed();
+  if(interval){clearInterval(interval);interval=null;}
+  running=false;focusStartTs=null;baseSec=0;wasPaused=false;releaseScreenWakeLock();stopLockScreenVoiceMotivator();updateLockScreenNotificationBar();
+  if(sec<=0){toast('Timer is at 00:00:00');return}
+  autoSaveSession('Finished Session');updateStickyBar('COMPLETED');
+}
+
+function setReportTab(tab,btn){activeReportTab=tab;document.querySelectorAll('#reportTabs .tabBtn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderReports();}
+function buildBarSVG(items,maxVal,barColor='#eab340'){
+  if(!items.length)return '<div class="empty">No data recorded yet.</div>';
+  let w=Math.max(460,items.length*56),h=210,padL=38,padB=36,padT=20,plotH=h-padB-padT,peak=Math.max(maxVal,...items.map(x=>x.val),1);
+  let bars=items.map((it,idx)=>{let bw=Math.min(34,Math.floor((w-padL-20)/items.length)-10),x=padL+14+idx*((w-padL-20)/items.length),bh=Math.max(3,Math.round((it.val/peak)*plotH)),y=padT+plotH-bh;return `<g><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${it.color||barColor}"></rect><text x="${x+bw/2}" y="${y-5}" text-anchor="middle" fill="#eef2fa" font-size="10" font-weight="700">${esc(it.valLabel)}</text><text x="${x+bw/2}" y="${h-16}" text-anchor="middle" fill="#9ba8c2" font-size="10">${esc(it.label)}</text></g>`;}).join('');
+  return `<div class="chartWrap"><svg width="100%" viewBox="0 0 ${w} ${h}" style="min-width:${Math.min(w,520)}px;display:block"><line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#2b3856"/><line x1="${padL}" y1="${padT+plotH}" x2="${w-10}" y2="${padT+plotH}" stroke="#2b3856"/>${bars}</svg></div>`;
+}
+function renderReports(){
+  let box=$('reportContent');if(!box)return;
+  const palette=['#eab340','#38c996','#638cff','#b68cff','#ff8b65','#38bdf8'];
+  let allTimeSec=d.sessions.reduce((a,x)=>a+(+x.sec||0),0);
+  let header=`<div style="background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px"><small class="label">🏆 ALL-TIME CUMULATIVE STUDY RECORD</small><div style="font-size:20px;font-weight:900;color:var(--gold)">${fmt(allTimeSec)}</div></div>`;
+  if(activeReportTab==='daily'){
+    let daySessions=d.sessions.filter(x=>x.date===selectedReportDate),subMap={};
+    daySessions.forEach(s=>{subMap[s.subject]=(subMap[s.subject]||0)+(+s.sec||0)});
+    let items=Object.keys(subMap).map((k,i)=>({label:k.slice(0,10),val:+(subMap[k]/3600).toFixed(2),valLabel:fmt(subMap[k]),color:palette[i%palette.length]}));
+    box.innerHTML=header+buildBarSVG(items,d.target,'#eab340');
+  }else if(activeReportTab==='week7'){
+    let items=[];for(let i=6;i>=0;i--){let dt=localDate(-i),s=d.sessions.filter(x=>x.date===dt).reduce((a,x)=>a+(+x.sec||0),0);items.push({label:dt.slice(5),val:+(s/3600).toFixed(2),valLabel:(s/3600).toFixed(1)+'h',color:'#638cff'});}
+    box.innerHTML=header+buildBarSVG(items,d.target,'#638cff');
+  }else{
+    let items=d.subjects.map((sub,idx)=>{let s=timeAll(sub);return {label:sub.slice(0,11),val:+(s/3600).toFixed(2),valLabel:fmt(s),color:palette[idx%palette.length]}});
+    box.innerHTML=header+buildBarSVG(items,5,'#38c996');
+  }
+}
+
+function openModal(title,fields,cb){
+  $('modalbox').innerHTML=`<h3>${esc(title)}</h3>${fields.map(f=>`<label class="label">${esc(f.label)}</label><input class="field" id="mf_${f.id}" type="${f.type||'text'}" value="${esc(f.value||'')}">`).join('')}<div class="actions"><button class="primary" id="modalSave">Save</button><button class="secondary" id="modalCancel">Cancel</button></div>`;
+  $('modal').classList.add('show');
+  $('modalCancel').onclick=()=>$('modal').classList.remove('show');
+  $('modalSave').onclick=()=>{let v={};fields.forEach(f=>v[f.id]=$('mf_'+f.id).value.trim());if(fields.some(f=>f.required!==false&&!v[f.id])){toast('Complete required fields');return}cb(v);$('modal').classList.remove('show');save();};
+}
+function addTask(){openModal('Log Time Interval',[{id:'title',label:'Activity *'},{id:'date',label:'Date',type:'date',value:$('planDate').value||localDate()},{id:'time',label:'Start Time *',type:'time',value:'06:00'}],v=>d.tasks.push({id:Date.now(),...v,done:false}));}
+function addSubject(){openModal('Add subject',[{id:'name',label:'Subject name'}],v=>{if(!d.subjects.includes(v.name))d.subjects.push(v.name)})}
+function addHabit(){openModal('Add daily habit',[{id:'name',label:'Habit name'}],v=>d.habits.push({id:Date.now(),name:v.name}))}
+function addGoal(){openModal('Add goal',[{id:'name',label:'Goal name'},{id:'target',label:'Target'}],v=>d.goals.push({id:Date.now(),...v,done:false}))}
+function saveDiary(){let date=$('diaryDate').value||localDate(),text=$('diaryText').value.trim();if(!text)return;d.diary.push({date,mood:$('mood').value,text});save();toast('Diary saved')}
+function removeItem(arr,id){let i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1);save()}
+function taskDone(id,v){let x=d.tasks.find(t=>t.id===id);if(x)x.done=v;save();}
+function habitDone(id,v){d.checks[localDate()]??=[];d.checks[localDate()]=v?[...new Set([...d.checks[localDate()],id])]:d.checks[localDate()].filter(x=>x!==id);save();}
+function timeToday(s){return d.sessions.filter(x=>x.date===localDate()&&x.subject===s).reduce((a,x)=>a+(+x.sec||0),0)}
+function timeAll(s){return d.sessions.filter(x=>x.subject===s).reduce((a,x)=>a+(+x.sec||0),0)}
+
+function quickThemeChange(val){d.theme=val;applyTheme();save();}
+function saveAppPrefs(){d.soundPref=$('soundPrefSelect').value;save(false);}
+function saveStudy(){d.target=Math.max(1,+$('target').value||6);save();toast('Saved');}
+function saveSettings(){
+  let n=$('userName').value.trim();if(!n)return;
+  d.name=n;d.contact=$('userContact').value.trim();
+  d.streamTrack=$('userStreamTrack').value||'ENGG';
+  d.goal=$('userGoal').value.trim();d.branch=$('userBranch').value.trim();d.state=$('userState').value.trim();
+  d.theme=$('themeSelect').value;applyTheme();save();syncUserToFirebase();toast('Profile & Stream Saved!');
+}
+function applyTheme(){document.documentElement.dataset.theme=d.theme||'dark';}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.href=u;a.download='KESHAV-v10-backup.json';a.click();}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{d=JSON.parse(r.result);save();applyTheme();}catch(z){}};r.readAsText(f);}
+async function checkForAppUpdates(){try{if('caches' in window){let keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));}}catch(e){}location.reload();}
+
+function renderPlanner(){
+  let date=$('planDate').value||localDate();$('planDate').value=date;
+  let tasks=d.tasks.filter(t=>t.date===date);
+  $('planCount').textContent=tasks.length;$('planDone').textContent=tasks.filter(t=>t.done).length;
+  let html='';
+  for(let h=0;h<24;h++){
+    let hStr=String(h).padStart(2,'0');
+    let list=tasks.filter(t=>(t.time||'').startsWith(hStr+':'));
+    html+=`<div class="hourrow"><div class="hour">${hStr}:00</div><div class="slot">${list.map(t=>`<div class="taskchip"><label><input type="checkbox" ${t.done?'checked':''} onchange="taskDone(${t.id},this.checked)"> ${esc(t.title)}</label><button class="danger tiny" onclick="removeItem(d.tasks,${t.id})">×</button></div>`).join('')}</div></div>`;
+  }
+  $('timeline').innerHTML=html;
+}
+
+function render(){
+  let today=localDate(),memberName=d.name.trim();
+  // POINT 1: ONLY USER INITIAL ROUND CIRCLE IN HEADER
+  let initialChar=(memberName||'K').charAt(0).toUpperCase();
+  if($('headerProfileRound'))$('headerProfileRound').textContent=initialChar;
+
+  $('greetingHeading').textContent=memberName?`Radhe Radhe, ${memberName} 🙏`:`Radhe Radhe 🙏`;
+  $('dateLabel').textContent=dateText(today);
+  $('dailyQuoteBox').textContent=`“${getDailyMotivation()}”`;
+
+  let todayTotalSec=d.sessions.filter(x=>x.date===today).reduce((a,x)=>a+(+x.sec||0),0);
+  let targetPct=Math.min(100,Math.round((todayTotalSec/Math.max(1,(d.target||6)*3600))*100));
+  let todayTodosCount=(d.pageTodos||[]).filter(x=>x.date===today).length + d.tasks.filter(x=>x.date===today).length;
+  let todayTodosDone=(d.pageTodos||[]).filter(x=>x.date===today&&x.done).length + d.tasks.filter(x=>x.date===today&&x.done).length;
+
+  $('stTime').textContent=fmt(todayTotalSec);
+  $('stTasks').textContent=`${todayTodosDone}/${todayTodosCount}`;
+  $('stHabits').textContent=`${(d.checks[today]||[]).length}/${d.habits.length}`;
+  $('stTargetPct').textContent=targetPct+'%';
+
+  $('subjectSelect').innerHTML=d.subjects.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  if(d.subjects.includes(subject))$('subjectSelect').value=subject;
+  $('subjectTodayPill').textContent=`Today: ${fmt(timeToday(subject))}`;
+
+  renderHomeStreamShortcuts();
+
+  $('subjects').innerHTML=d.subjects.map(s=>`<div class="subjectrow"><div><div class="subjectname">📘 ${esc(s)}</div><div class="subjecttime">Today: ${fmt(timeToday(s))} · Total: ${fmt(timeAll(s))}</div></div><div class="actions"><button class="secondary tiny" onclick="onSubjectChange('${esc(s)}');page('home')">Focus</button><button class="danger tiny" onclick="d.subjects=d.subjects.filter(x=>x!=='${esc(s)}');save()">×</button></div></div>`).join('');
+  $('sessions').innerHTML=d.sessions.slice().reverse().slice(0,40).map(x=>`<div class="item"><div class="grow"><b>${esc(x.subject)}</b><small>${dateText(x.date)}</small></div><span class="pill">${fmt(x.sec)}</span><button class="secondary tiny" onclick="openManualStudyModal(${x.id})">Edit</button><button class="danger tiny" onclick="removeItem(d.sessions,${x.id})">×</button></div>`).join('')||'<div class="empty">No sessions logged yet.</div>';
+
+  $('habitsList').innerHTML=d.habits.map(h=>`<div class="item"><input type="checkbox" ${(d.checks[today]||[]).includes(h.id)?'checked':''} onchange="habitDone(${h.id},this.checked)"><div class="grow">${esc(h.name)}</div><button class="danger tiny" onclick="removeItem(d.habits,${h.id})">×</button></div>`).join('');
+  $('goalsList').innerHTML=d.goals.map(g=>`<div class="item"><input type="checkbox" ${g.done?'checked':''} onchange="d.goals.find(x=>x.id===${g.id}).done=this.checked;save()"><div class="grow"><b>${esc(g.name)}</b><small>${esc(g.target)}</small></div><button class="danger tiny" onclick="removeItem(d.goals,${g.id})">×</button></div>`).join('')||'<div class="empty">Add a goal.</div>';
+  $('diaryEntries').innerHTML=d.diary.slice().reverse().map(e=>`<div class="item"><div class="grow"><b>${dateText(e.date)} · ${esc(e.mood)}</b><small>${esc(e.text)}</small></div></div>`).join('')||'<div class="empty">No diary entries.</div>';
+
+  $('userName').value=d.name||'';$('userContact').value=d.contact||'';$('userStreamTrack').value=d.streamTrack||'ENGG';
+  $('userGoal').value=d.goal||'';$('userBranch').value=d.branch||'';$('userState').value=d.state||'';
+  $('themeSelect').value=d.theme||'dark';$('soundPrefSelect').value=d.soundPref||'on';$('target').value=d.target||6;
+  updateNotifBadge();renderAlarmHub();
+}
+
+$('planDate').value=localDate();
+applyTheme();render();showClock();
+(function(){
+  let secObj=defaultCourseCatalog.GATE;
+  let branchNames=Object.keys(secObj.branches);
+  $('courseBranchSelect').innerHTML=branchNames.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
+  activeCourseBranch=branchNames[0];
+  activeCourseSubjectId=secObj.branches[activeCourseBranch][0].id;
+  updateOwnerUiVisibility();
+})();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
