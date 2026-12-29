@@ -4773,10 +4773,9 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     setTimeout(cleanBox, 400);
   })();
 </script>
-<!-- NEXT GENERATION HUB: SINGLE-PASTE SELF-CONTAINED MODULE -->
+  <!-- NEXT GENERATION HUB (SQUADS TOP GLOW + FULL PAGE) -->
 <script>
 (function initNextGenHubModule(){
-  // 1. Inject Midnight Neon Glassmorphism CSS
   const ngStyle = document.createElement('style');
   ngStyle.textContent = `
     #nextGenFullPage{position:fixed;inset:0;z-index:9850;display:none;flex-direction:column;background:radial-gradient(circle at 18% 12%,#1b1042 0%,#0b132b 48%,#05070f 100%);color:#eef2ff;overflow-y:auto;padding:14px 14px 40px}
@@ -4799,19 +4798,18 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
   `;
   document.head.appendChild(ngStyle);
 
-  // 2. Inject Full-Screen Next Generation Page HTML
   const ngPage = document.createElement('div');
   ngPage.id = 'nextGenFullPage';
   ngPage.setAttribute('role', 'dialog');
   ngPage.setAttribute('aria-modal', 'true');
   ngPage.innerHTML = `
     <div class="ngHeader">
-      <button type="button" class="ngBackBtn" onclick="closeNextGenPage()">← Home</button>
+      <button type="button" class="ngBackBtn" onclick="closeNextGenPage()">← Back</button>
       <div class="ngTitleWrap" style="text-align:center">
         <h2>🚀 NEXT GENERATION AI HUB</h2>
         <small style="color:#94a3b8;font-size:11px">Midnight Neon Command Center</small>
       </div>
-      <button type="button" class="ngBackBtn" onclick="triggerNgVoiceCommand()" title="Voice Command">🎙️ Voice</button>
+      <button type="button" class="ngBackBtn" onclick="triggerNgVoiceCommand()">🎙️ Voice</button>
     </div>
 
     <div class="ngGlassCard cyanGlow">
@@ -4878,29 +4876,28 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
   `;
   document.body.appendChild(ngPage);
 
-  // 3. Auto-Insert Shortcut Card on Home Screen
-  function attachNextGenCardToHome(){
-    if(document.getElementById('ngHomeShortcutBtn')) return;
-    const alarmBtn = document.querySelector('#home button[onclick*="openAlarmSectionDirect"]');
-    const grid = alarmBtn ? alarmBtn.parentElement : document.querySelector('#home .homeShortcutGrid:nth-of-type(2)');
-    if(!grid) return;
+  function attachNextGenCardToSquads(){
+    if(document.getElementById('ngSquadShortcutBtn')) return;
+    const groupsPage = document.getElementById('groups');
+    const groupsList = document.getElementById('groupsList');
+    if(!groupsPage || !groupsList) return;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.id = 'ngHomeShortcutBtn';
+    btn.id = 'ngSquadShortcutBtn';
     btn.className = 'shortcutBox';
-    btn.style.cssText = 'border-color:#8b5cf6;background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(56,189,248,.1))';
+    btn.style.cssText = 'width:100%;margin:6px 0 12px;border:1.5px solid #8b5cf6;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(56,189,248,.14));box-shadow:0 0 22px rgba(139,92,246,.32)';
     btn.onclick = window.openNextGenPage;
     btn.innerHTML = `
-      <div class="shortcutIcon" style="border-color:#8b5cf6">🚀</div>
+      <div class="shortcutIcon" style="border-color:#8b5cf6;box-shadow:0 0 12px rgba(139,92,246,.4)">🚀</div>
       <div class="shortcutMeta">
-        <b style="color:#c084fc">Next Generation Hub</b>
+        <b style="color:#c084fc">Next Generation AI Hub</b>
         <small>AI Planner · Score · Money · Vault</small>
       </div>
+      <span style="font-size:11px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,.15);padding:4px 9px;border-radius:20px;border:1px solid rgba(56,189,248,.4)">OPEN →</span>
     `;
-    grid.appendChild(btn);
+    groupsPage.insertBefore(btn, groupsList);
   }
 
-  // 4. Global Functions
   window.openNextGenPage = function(){
     if(typeof d !== 'undefined'){
       d.ngExpenses = d.ngExpenses || [];
@@ -5074,9 +5071,9 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
   };
 
   if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', attachNextGenCardToHome);
+    document.addEventListener('DOMContentLoaded', attachNextGenCardToSquads);
   } else {
-    attachNextGenCardToHome();
+    attachNextGenCardToSquads();
   }
 })();
 </script>
