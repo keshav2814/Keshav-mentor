@@ -5077,6 +5077,211 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
   }
 })();
 </script>
+<!-- STRICT FOCUS MODE SECTION -->
+<div id="strictFocusBox" style="background:#0f172a; border:1px solid #1e293b; border-radius:16px; padding:18px; color:#f8fafc; margin:16px; font-family:sans-serif;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <div>
+      <h3 style="margin:0; color:#fbbf24; font-size:18px;">🔒 Strict App-Lock Focus</h3>
+      <p style="margin:4px 0 0; font-size:12px; color:#94a3b8;">Sirf selected apps hi open honge jab tak timer khatam na ho</p>
+    </div>
+    <span id="focusStatusBadge" style="background:#1e293b; color:#38bdf8; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:bold;">READY</span>
+  </div>
+
+  <!-- Setup View -->
+  <div id="focusSetupPanel">
+    <div style="display:flex; gap:10px; margin-bottom:12px;">
+      <div style="flex:1;">
+        <label style="font-size:12px; color:#cbd5e1;">Duration (Minutes)</label>
+        <input type="number" id="strictMinutes" value="60" min="5" max="360" style="width:100%; padding:10px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#fff; margin-top:4px; box-sizing:border-box;">
+      </div>
+      <div style="flex:1;">
+        <label style="font-size:12px; color:#cbd5e1;">Emergency Exit PIN</label>
+        <input type="password" id="strictExitPin" maxlength="4" placeholder="e.g. 2814" style="width:100%; padding:10px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#fff; margin-top:4px; box-sizing:border-box;">
+      </div>
+    </div>
+
+    <!-- Allowed Apps Selector -->
+    <div style="background:#1e293b; border-radius:12px; padding:12px; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:13px; font-weight:600; color:#4ade80;">✅ Allowed Apps (Study ke liye)</span>
+        <button type="button" onclick="loadDeviceApps()" style="background:#334155; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-size:11px; cursor:pointer;">🔄 Refresh Apps</button>
+      </div>
+      <input type="text" id="appSearchInput" onkeyup="filterAllowedApps()" placeholder="App search karein (YouTube, Drive, Chrome)..." style="width:100%; padding:8px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:12px; margin-bottom:8px; box-sizing:border-box;">
+      <div id="installedAppsList" style="max-height:170px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
+        <p style="font-size:12px; color:#94a3b8; text-align:center; margin:10px 0;">APK me installed apps load karne ke liye Refresh dabayein...</p>
+      </div>
+    </div>
+
+    <button type="button" onclick="initiateStrictFocus()" style="width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg, #f59e0b, #d97706); color:#000; font-weight:800; font-size:15px; cursor:pointer;">
+      🚀 START STRICT FOCUS LOCK
+    </button>
+  </div>
+
+  <!-- Active Lock View -->
+  <div id="focusActivePanel" style="display:none; text-align:center; padding:15px 0;">
+    <div style="font-size:42px; font-weight:800; color:#4ade80; font-family:monospace; letter-spacing:2px;" id="strictTimerDisplay">60:00</div>
+    <p style="font-size:13px; color:#cbd5e1; margin:8px 0 16px;">Strict Lock ON hai. Non-selected apps block hain.</p>
+    
+    <div id="allowedQuickLaunch" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:18px;"></div>
+
+    <button type="button" onclick="promptEmergencyStop()" style="background:transparent; border:1px solid #ef4444; color:#ef4444; padding:8px 16px; border-radius:10px; font-size:12px; cursor:pointer;">
+      Emergency Unlock (PIN Required)
+    </button>
+  </div>
+</div>
+
+<script>
+  let strictInterval = null;
+  let strictRemainingSec = 0;
+  let savedExitPin = "";
+  let allDeviceApps = [];
+
+  function getFocusPlugin() {
+    return window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins.FocusLock : null;
+  }
+
+  async function loadDeviceApps() {
+    const plugin = getFocusPlugin();
+    const listContainer = document.getElementById("installedAppsList");
+    
+    if (!plugin) {
+      allDeviceApps = [
+        { name: "YouTube (Study Lectures)", package: "com.google.android.youtube" },
+        { name: "Google Drive / PDF", package: "com.google.android.apps.docs" },
+        { name: "Calculator", package: "com.google.android.calculator" }
+      ];
+      renderAppCheckboxes(allDeviceApps);
+      return;
+    }
+
+    try {
+      const res = await plugin.getInstalledApps();
+      allDeviceApps = (res.apps || []).sort((a, b) => a.name.localeCompare(b.name));
+      renderAppCheckboxes(allDeviceApps);
+    } catch (e) {
+      listContainer.innerHTML = `<p style="color:#f87171; font-size:12px;">Apps load nahi ho paye: ${e.message}</p>`;
+    }
+  }
+
+  function renderAppCheckboxes(apps) {
+    const listContainer = document.getElementById("installedAppsList");
+    if (!apps.length) {
+      listContainer.innerHTML = `<p style="color:#94a3b8; font-size:12px;">Koi app nahi mila.</p>`;
+      return;
+    }
+    listContainer.innerHTML = apps.map(app => `
+      <label class="app-check-item" data-name="${app.name.toLowerCase()}" style="display:flex; align-items:center; gap:10px; background:#0f172a; padding:8px 10px; border-radius:8px; cursor:pointer; font-size:13px;">
+        <input type="checkbox" class="allowed-app-cb" value="${app.package}" data-label="${app.name}" style="width:16px; height:16px; accent-color:#4ade80;">
+        <span>${app.name}</span>
+      </label>
+    `).join("");
+  }
+
+  function filterAllowedApps() {
+    const q = document.getElementById("appSearchInput").value.toLowerCase();
+    document.querySelectorAll(".app-check-item").forEach(el => {
+      el.style.display = el.getAttribute("data-name").includes(q) ? "flex" : "none";
+    });
+  }
+
+  async function initiateStrictFocus() {
+    const mins = parseInt(document.getElementById("strictMinutes").value) || 30;
+    const pin = document.getElementById("strictExitPin").value.trim();
+
+    if (pin.length < 4) {
+      alert("Pehle 4-digit ka Emergency Exit PIN set karein.");
+      return;
+    }
+
+    const selectedCheckboxes = Array.from(document.querySelectorAll(".allowed-app-cb:checked"));
+    const allowedPackages = selectedCheckboxes.map(cb => cb.value);
+    const allowedNames = selectedCheckboxes.map(cb => cb.getAttribute("data-label"));
+
+    const plugin = getFocusPlugin();
+    if (plugin) {
+      const perm = await plugin.checkPermissions();
+      if (!perm.usage || !perm.overlay) {
+        alert("Strict App-Lock ke liye 2 permissions zaroori hain:\n1. Usage Access\n2. Display Over Other Apps\n\nAbhi Settings khulegi, wahan Keshav Mentor ko ON karein.");
+        await plugin.requestPermissions();
+        return;
+      }
+      await plugin.startFocusLock({ allowedPackages });
+    } else {
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    }
+
+    savedExitPin = pin;
+    strictRemainingSec = mins * 60;
+    localStorage.setItem("keshav_strict_end", Date.now() + strictRemainingSec * 1000);
+    localStorage.setItem("keshav_strict_pin", pin);
+
+    document.getElementById("focusSetupPanel").style.display = "none";
+    document.getElementById("focusActivePanel").style.display = "block";
+    document.getElementById("focusStatusBadge").innerText = "LOCKED 🔒";
+    document.getElementById("focusStatusBadge").style.color = "#4ade80";
+
+    const quickBox = document.getElementById("allowedQuickLaunch");
+    quickBox.innerHTML = allowedNames.length 
+      ? allowedNames.map(n => `<span style="background:#1e293b; border:1px solid #334155; padding:4px 10px; border-radius:8px; font-size:11px; color:#38bdf8;">✓ ${n}</span>`).join("")
+      : `<span style="font-size:11px; color:#94a3b8;">Koi external app allow nahi hai (Pure Focus)</span>`;
+
+    startStrictCountdown();
+  }
+
+  function startStrictCountdown() {
+    clearInterval(strictInterval);
+    strictInterval = setInterval(() => {
+      const endTime = parseInt(localStorage.getItem("keshav_strict_end") || "0");
+      strictRemainingSec = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+
+      const m = String(Math.floor(strictRemainingSec / 60)).padStart(2, "0");
+      const s = String(strictRemainingSec % 60).padStart(2, "0");
+      document.getElementById("strictTimerDisplay").innerText = `${m}:${s}`;
+
+      if (strictRemainingSec <= 0) {
+        completeStrictFocus();
+      }
+    }, 1000);
+  }
+
+  async function completeStrictFocus() {
+    clearInterval(strictInterval);
+    localStorage.removeItem("keshav_strict_end");
+    localStorage.removeItem("keshav_strict_pin");
+
+    const plugin = getFocusPlugin();
+    if (plugin) await plugin.stopFocusLock();
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+
+    document.getElementById("focusSetupPanel").style.display = "block";
+    document.getElementById("focusActivePanel").style.display = "none";
+    document.getElementById("focusStatusBadge").innerText = "COMPLETED 🎉";
+    alert("Shabaash! Aapka Strict Focus Session poora ho gaya hai.");
+  }
+
+  function promptEmergencyStop() {
+    const entered = prompt("Emergency Unlock ke liye apna 4-digit PIN daalein:");
+    if (entered === savedExitPin || entered === localStorage.getItem("keshav_strict_pin")) {
+      completeStrictFocus();
+    } else if (entered !== null) {
+      alert("Galat PIN! Padhai jaari rakhein.");
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    loadDeviceApps();
+    const activeEnd = parseInt(localStorage.getItem("keshav_strict_end") || "0");
+    if (activeEnd > Date.now()) {
+      savedExitPin = localStorage.getItem("keshav_strict_pin") || "2814";
+      document.getElementById("focusSetupPanel").style.display = "none";
+      document.getElementById("focusActivePanel").style.display = "block";
+      document.getElementById("focusStatusBadge").innerText = "LOCKED 🔒";
+      startStrictCountdown();
+    }
+  });
+</script>
 
 </body>
 <!-- KESHAV FINAL SECURITY + ADMIN UPLOAD PATCH (FIXED) -->
