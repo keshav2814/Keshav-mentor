@@ -50,9 +50,33 @@ jobs:
               cp icon-512.png android/app/src/main/res/mipmap-$dir/ic_launcher_foreground.png
             done
           fi
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's/<application/<uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"\/>\n    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"\/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"\/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"\/>\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"\/>\n    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission"\/>\n    <application xmlns:tools="http:\/\/schemas.android.com\/tools"/' $MANIFEST
-          sed -i 's/<\/application>/    <service android:name=".FocusGuardService" android:exported="false" android:foregroundServiceType="specialUse"\/>\n    <\/application>/' $MANIFEST
+          python3 -c '
+          import xml.etree.ElementTree as ET
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+          tree = ET.parse(manifest_path)
+          root = tree.getroot()
+          android_ns = "{http://schemas.android.com/apk/res/android}"
+          perms = [
+              "android.permission.PACKAGE_USAGE_STATS",
+              "android.permission.SYSTEM_ALERT_WINDOW",
+              "android.permission.FOREGROUND_SERVICE",
+              "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+              "android.permission.REQUEST_INSTALL_PACKAGES",
+              "android.permission.QUERY_ALL_PACKAGES"
+          ]
+          existing = {el.get(android_ns + "name") for el in root.findall("uses-permission")}
+          for p in perms:
+              if p not in existing:
+                  el = ET.SubElement(root, "uses-permission")
+                  el.set(android_ns + "name", p)
+          app = root.find("application")
+          svc = ET.SubElement(app, "service")
+          svc.set(android_ns + "name", ".FocusGuardService")
+          svc.set(android_ns + "exported", "false")
+          svc.set(android_ns + "foregroundServiceType", "specialUse")
+          tree.write(manifest_path, encoding="utf-8", xml_declaration=True)
+          '
 
       - name: Build & Sign Release APK
         run: |
