@@ -19,11 +19,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Set up Java 17
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Prepare Web Assets & Capacitor
         run: |
@@ -38,6 +38,14 @@ jobs:
           npx cap add android
           mkdir -p android/app/src/main/java/com/keshav/mentor
           cp native-focus/*.java android/app/src/main/java/com/keshav/mentor/
+          mkdir -p android/app/src/main/res/xml
+          cat << 'EOF' > android/app/src/main/res/xml/file_paths.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <paths>
+              <external-files-path name="my_downloads" path="Download/" />
+              <external-path name="external_files" path="." />
+          </paths>
+          EOF
 
       - name: Set Keshav Custom App Icon & Configure AndroidManifest
         run: |
