@@ -5351,6 +5351,118 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     }
   });
 </script>
+<!-- NATIVE CAPACITOR BRIDGE: STRICT FOCUS + DETOX SHIELD + AUTO UPDATE -->
+<script>
+(function() {
+  const CURRENT_APK_VERSION_CODE = 3; // Agli baar naya APK banayein toh ise 4 karein
+
+  // 1. Guru Mantra (Gemini) Floating Button ko hamesha upar rakhne ke liye
+  function keepGuruMantraVisible() {
+    const selectors = ['#guru-mantra-btn', '.guru-mantra', '[id*="guru"]', '[id*="gemini"]'];
+    selectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        el.style.zIndex = '99999';
+        el.style.visibility = 'visible';
+        el.style.opacity = '1';
+      });
+    });
+  }
+  setInterval(keepGuruMantraVisible, 1500);
+
+  // Capacitor Native Plugin Access
+  function getFocusPlugin() {
+    return window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins.FocusLock : null;
+  }
+
+  // 2. Auto-Update Checker (version.json se check karke in-app install karega)
+  async function checkNativeApkUpdate() {
+    const plugin = getFocusPlugin();
+    if (!plugin) return; // Web browser mein skip karega
+    try {
+      const res = await fetch('https://keshav2814.github.io/Keshav-mentor/version.json?t=' + Date.now());
+      const data = await res.json();
+      if (data.latestVersionCode && data.latestVersionCode > CURRENT_APK_VERSION_CODE) {
+        const banner = document.createElement('div');
+        banner.style.cssText = 'position:fixed;inset:0;background:rgba(5,10,20,0.92);z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:sans-serif;';
+        banner.innerHTML = `
+          <div style="background:#0f172a;border:2px solid #ffd700;border-radius:16px;padding:24px;max-width:340px;text-align:center;color:#fff;">
+            <div style="font-size:28px;margin-bottom:8px;">🚀</div>
+            <h3 style="color:#ffd700;margin:0 0 8px;">New Update v${data.latestVersionName}</h3>
+            <p style="font-size:14px;color:#cbd5e1;margin:0 0 18px;">${data.releaseNotes || 'Naye features aur performance improvements available hain.'}</p>
+            <button id="keshav-auto-update-btn" style="background:#00e676;color:#000;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;font-size:15px;width:100%;cursor:pointer;">Download & Install Now</button>
+          </div>
+        `;
+        document.body.appendChild(banner);
+        document.getElementById('keshav-auto-update-btn').onclick = async function() {
+          this.innerText = 'Downloading in background...';
+          this.disabled = true;
+          await plugin.downloadAndInstallUpdate({ apkUrl: data.apkUrl });
+        };
+      }
+    } catch (e) {
+      console.log('Update check skipped:', e);
+    }
+  }
+
+  // 3. Strict Focus Mode & Installed Apps Loader
+  window.KeshavNativeFocus = {
+    async loadApps(containerId) {
+      const plugin = getFocusPlugin();
+      const box = document.getElementById(containerId);
+      if (!plugin || !box) return;
+      const res = await plugin.getInstalledApps();
+      const saved = JSON.parse(localStorage.getItem('keshav_allowed_apps') || '[]');
+      box.innerHTML = (res.apps || []).map(app => `
+        <label style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,0.1);color:#fff;font-size:14px;">
+          <span>${app.name}</span>
+          <input type="checkbox" value="${app.packageName}" ${saved.includes(app.packageName) ? 'checked' : ''} onchange="window.KeshavNativeFocus.saveSelection()">
+        </label>
+      `).join('');
+    },
+    saveSelection() {
+      const checked = Array.from(document.querySelectorAll('#native-apps-list input:checked')).map(i => i.value);
+      localStorage.setItem('keshav_allowed_apps', JSON.stringify(checked));
+    },
+    async start() {
+      const plugin = getFocusPlugin();
+      if (!plugin) return;
+      const perms = await plugin.checkPermissions();
+      if (!perms.usage || !perms.overlay) {
+        alert('Strict Focus ke liye sirf Usage Access aur Display Over Other Apps permission allow karein.');
+        await plugin.requestPermissions();
+        return;
+      }
+      const allowedApps = JSON.parse(localStorage.getItem('keshav_allowed_apps') || '[]');
+      await plugin.startLock({ allowedApps });
+    },
+    async stop() {
+      const plugin = getFocusPlugin();
+      if (plugin) await plugin.stopLock();
+    },
+    async toggleNightShield(enabled) {
+      const plugin = getFocusPlugin();
+      if (plugin) await plugin.setNightCurfew({ enabled });
+    }
+  };
+
+  // Start Focus button ke saath automatic hook
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const txt = (btn.innerText || '').toLowerCase();
+    if (txt.includes('start focus')) {
+      window.KeshavNativeFocus.start();
+    } else if (txt.includes('stop focus') || txt.includes('end focus')) {
+      window.KeshavNativeFocus.stop();
+    }
+  }, true);
+
+  window.addEventListener('load', () => {
+    keepGuruMantraVisible();
+    setTimeout(checkNativeApkUpdate, 2000);
+  });
+})();
+</script>
 
 </body>
 <!-- KESHAV FINAL SECURITY + ADMIN UPLOAD PATCH (FIXED) -->
