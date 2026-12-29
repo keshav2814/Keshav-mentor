@@ -478,6 +478,19 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
     </div>
     <div class="spiritualTapHint">Screen par kahin bhi tap karein · Count badhega</div>
   </div>
+  <!-- 🎧 Headphone Note & 5 Devotional Flute Dhun Selector -->
+  <div style="position:relative;z-index:2;max-width:460px;width:92%;margin:0 auto 10px;background:rgba(0,0,0,0.55);border:1px solid rgba(255,214,120,0.35);border-radius:14px;padding:10px 12px;text-align:center;">
+    <div id="spHeadphoneTip" style="font-size:11.5px;color:#ffe09c;margin-bottom:8px;">
+      🎧 <b>Best Experience:</b> Shant jap aur dhun ke liye headphones lagayein
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+      <button type="button" class="spChip active" onclick="selectSpiritualDhun(0, this)">1. 🦚 Krishna Flute</button>
+      <button type="button" class="spChip" onclick="selectSpiritualDhun(1, this)">2. 🕉️ Om Tanpura</button>
+      <button type="button" class="spChip" onclick="selectSpiritualDhun(2, this)">3. 🔱 Rudra Dhun</button>
+      <button type="button" class="spChip" onclick="selectSpiritualDhun(3, this)">4. 🌅 Brahma Raga</button>
+      <button type="button" class="spChip" onclick="selectSpiritualDhun(4, this)">5. 🌧️ Focus Flute</button>
+    </div>
+  </div>
 
   <div class="spiritualBottomBar">
     <div class="spiritualNameChips" id="spNameChips">
@@ -4606,6 +4619,115 @@ try{
 window.addEventListener('pagehide',()=>{if(running){syncWallClockElapsed();persistActive()}try{localStorage.setItem(DATA_KEY,JSON.stringify(d));localStorage.setItem(META_KEY,String(Date.now()))}catch(e){}});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+  <script>
+  let spAudioCtx = null, spDhunPlaying = false, spDhunIndex = 0, spDhunTimer = null;
+  let spDrone1 = null, spDrone2 = null, spMasterGain = null;
+
+  const spDhunList = [
+    { name: "Krishna Vrindavan Flute", notes: [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25], drone: 130.81, tempo: 1400 },
+    { name: "Om Tanpura & Bansuri", notes: [216.00, 243.00, 272.16, 324.00, 364.50, 432.00], drone: 108.00, tempo: 1800 },
+    { name: "Rudra Deep Meditation", notes: [261.63, 277.18, 329.63, 349.23, 392.00, 415.30, 493.88], drone: 130.81, tempo: 1600 },
+    { name: "Brahma Muhurta Raga", notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25], drone: 130.81, tempo: 1300 },
+    { name: "Study Focus Flute", notes: [261.63, 311.13, 349.23, 415.30, 466.16, 523.25], drone: 130.81, tempo: 1500 }
+  ];
+
+  function startSpFluteEngine() {
+    if (!spAudioCtx) {
+      spAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      spMasterGain = spAudioCtx.createGain();
+      spMasterGain.gain.value = 0.55;
+      spMasterGain.connect(spAudioCtx.destination);
+    }
+    if (spAudioCtx.state === 'suspended') spAudioCtx.resume();
+    stopSpFluteEngine();
+    spDhunPlaying = true;
+
+    const track = spDhunList[spDhunIndex];
+    spDrone1 = spAudioCtx.createOscillator();
+    spDrone2 = spAudioCtx.createOscillator();
+    const dGain = spAudioCtx.createGain();
+    spDrone1.type = 'sine';
+    spDrone2.type = 'triangle';
+    spDrone1.frequency.setValueAtTime(track.drone, spAudioCtx.currentTime);
+    spDrone2.frequency.setValueAtTime(track.drone * 1.5, spAudioCtx.currentTime);
+    dGain.gain.setValueAtTime(0.12, spAudioCtx.currentTime);
+    spDrone1.connect(dGain); spDrone2.connect(dGain); dGain.connect(spMasterGain);
+    spDrone1.start(); spDrone2.start();
+
+    const playNote = () => {
+      if (!spDhunPlaying) return;
+      const freq = track.notes[Math.floor(Math.random() * track.notes.length)];
+      const dur = (track.tempo / 1000) * 1.4;
+      const osc = spAudioCtx.createOscillator();
+      const nGain = spAudioCtx.createGain();
+      const filter = spAudioCtx.createBiquadFilter();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, spAudioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.006, spAudioCtx.currentTime + dur * 0.5);
+      osc.frequency.exponentialRampToValueAtTime(freq, spAudioCtx.currentTime + dur);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(900, spAudioCtx.currentTime);
+      nGain.gain.setValueAtTime(0.001, spAudioCtx.currentTime);
+      nGain.gain.exponentialRampToValueAtTime(0.28, spAudioCtx.currentTime + 0.35);
+      nGain.gain.exponentialRampToValueAtTime(0.001, spAudioCtx.currentTime + dur);
+      osc.connect(filter); filter.connect(nGain); nGain.connect(spMasterGain);
+      osc.start(); osc.stop(spAudioCtx.currentTime + dur);
+    };
+    playNote();
+    spDhunTimer = setInterval(playNote, track.tempo);
+
+    const topBtn = document.getElementById('spMusicToggleBtn');
+    if (topBtn) topBtn.innerHTML = '🔊 ' + track.name.split(' ')[0] + ' On';
+  }
+
+  function stopSpFluteEngine() {
+    spDhunPlaying = false;
+    if (spDhunTimer) { clearInterval(spDhunTimer); spDhunTimer = null; }
+    if (spDrone1) { try { spDrone1.stop(); } catch(e){} spDrone1 = null; }
+    if (spDrone2) { try { spDrone2.stop(); } catch(e){} spDrone2 = null; }
+    const topBtn = document.getElementById('spMusicToggleBtn');
+    if (topBtn) topBtn.innerHTML = '🔇 Dhun Off';
+  }
+
+  function selectSpiritualDhun(idx, btn) {
+    spDhunIndex = idx;
+    btn.parentElement.querySelectorAll('.spChip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    startSpFluteEngine();
+  }
+
+  // Top bar ke existing music button ko is 5-dhun player se connect karein
+  document.addEventListener('DOMContentLoaded', () => {
+    const topBtn = document.getElementById('spMusicToggleBtn');
+    if (topBtn) {
+      topBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (spDhunPlaying) stopSpFluteEngine();
+        else startSpFluteEngine();
+      };
+    }
+  });
+</script>
+  <script>
+  // File section & sabhi external links ko direct bahar (YouTube / Browser) kholne ke liye
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('a');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+
+    // Agar link external hai (http/https) aur aapke GitHub Pages domain se bahar ka hai
+    if (href.startsWith('http://') || href.startsWith('https://')) {
+      if (!href.includes('keshav2814.github.io')) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.open(href, '_blank', 'noopener,noreferrer');
+      }
+    }
+  }, true);
+</script>
+
 </body>
 <!-- KESHAV FINAL SECURITY + ADMIN UPLOAD PATCH (FIXED) -->
 <script>
