@@ -4689,43 +4689,65 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     if (topBtn) topBtn.innerHTML = '🔇 Dhun Off';
   }
 
-  function selectSpiritualDhun(idx, btn) {
+    function selectSpiritualDhun(idx, btn) {
+    if (window.event) window.event.stopPropagation();
     spDhunIndex = idx;
-    btn.parentElement.querySelectorAll('.spChip').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    const menu = document.getElementById('spSongMenu');
+    if (menu) {
+      menu.querySelectorAll('.spChip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      menu.style.display = 'none';
+    }
     startSpFluteEngine();
   }
 
-  // Top bar ke existing music button ko is 5-dhun player se connect karein
-  document.addEventListener('DOMContentLoaded', () => {
-    const topBtn = document.getElementById('spMusicToggleBtn');
-    if (topBtn) {
-      topBtn.onclick = (e) => {
-        e.stopPropagation();
-        if (spDhunPlaying) stopSpFluteEngine();
-        else startSpFluteEngine();
-      };
-    }
-  });
-</script>
-  <script>
-  // File section & sabhi external links ko direct bahar (YouTube / Browser) kholne ke liye
+  function toggleSpSongMenu(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    const menu = document.getElementById('spSongMenu');
+    if (menu) menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+  }
+
   document.addEventListener('click', function(e) {
-    const link = e.target.closest('a');
-    if (!link) return;
-
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
-
-    // Agar link external hai (http/https) aur aapke GitHub Pages domain se bahar ka hai
-    if (href.startsWith('http://') || href.startsWith('https://')) {
-      if (!href.includes('keshav2814.github.io')) {
-        e.preventDefault();
-        e.stopPropagation();
-        window.open(href, '_blank', 'noopener,noreferrer');
-      }
+    const topBtn = e.target.closest('#spMusicToggleBtn');
+    if (topBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (spDhunPlaying) stopSpFluteEngine();
+      else startSpFluteEngine();
+      return;
+    }
+    const menu = document.getElementById('spSongMenu');
+    if (menu && menu.style.display === 'block' && !e.target.closest('#spSongMenu') && !e.target.closest('#spSongDrawerBtn')) {
+      menu.style.display = 'none';
     }
   }, true);
+</script>
+
+
+<script>
+  // Watch par click karte hi broken gray modal band karke direct YouTube/Browser kholne ke liye
+  const watchModalObserver = new MutationObserver(() => {
+    const extBtn = Array.from(document.querySelectorAll('a, button')).find(
+      el => el.textContent && el.textContent.includes('Open External')
+    );
+    if (extBtn && extBtn.offsetParent !== null) {
+      const targetUrl = extBtn.getAttribute('href') || extBtn.dataset.url;
+      if (targetUrl && targetUrl.startsWith('http')) {
+        const closeBtn = Array.from(document.querySelectorAll('button')).find(
+          el => el.textContent && el.textContent.trim() === 'Close'
+        );
+        if (closeBtn) closeBtn.click();
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+  });
+
+  watchModalObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['style', 'class', 'href']
+  });
 </script>
 
 </body>
