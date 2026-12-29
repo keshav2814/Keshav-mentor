@@ -5077,56 +5077,85 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
   }
 })();
 </script>
-<!-- STRICT FOCUS MODE SECTION -->
-<div id="strictFocusBox" style="background:#0f172a; border:1px solid #1e293b; border-radius:16px; padding:18px; color:#f8fafc; margin:16px; font-family:sans-serif;">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-    <div>
-      <h3 style="margin:0; color:#fbbf24; font-size:18px;">🔒 Strict App-Lock Focus</h3>
-      <p style="margin:4px 0 0; font-size:12px; color:#94a3b8;">Sirf selected apps hi open honge jab tak timer khatam na ho</p>
-    </div>
-    <span id="focusStatusBadge" style="background:#1e293b; color:#38bdf8; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:bold;">READY</span>
-  </div>
 
-  <!-- Setup View -->
-  <div id="focusSetupPanel">
-    <div style="display:flex; gap:10px; margin-bottom:12px;">
-      <div style="flex:1;">
-        <label style="font-size:12px; color:#cbd5e1;">Duration (Minutes)</label>
-        <input type="number" id="strictMinutes" value="60" min="5" max="360" style="width:100%; padding:10px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#fff; margin-top:4px; box-sizing:border-box;">
-      </div>
-      <div style="flex:1;">
-        <label style="font-size:12px; color:#cbd5e1;">Emergency Exit PIN</label>
-        <input type="password" id="strictExitPin" maxlength="4" placeholder="e.g. 2814" style="width:100%; padding:10px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#fff; margin-top:4px; box-sizing:border-box;">
-      </div>
-    </div>
+<!-- FLOATING QUICK BUTTON FOR STRICT FOCUS LOCK -->
+<button type="button" onclick="openStrictFocusModal()" id="strictQuickTrigger" style="position:fixed; bottom:82px; right:16px; z-index:9998; background:linear-gradient(135deg, #f59e0b, #d97706); color:#000; border:none; border-radius:50px; padding:12px 16px; font-weight:800; font-size:13px; box-shadow:0 4px 15px rgba(245,158,11,0.45); display:flex; align-items:center; gap:6px; cursor:pointer;">
+  🔒 <span id="strictTriggerText">Strict Lock</span>
+</button>
 
-    <!-- Allowed Apps Selector -->
-    <div style="background:#1e293b; border-radius:12px; padding:12px; margin-bottom:14px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <span style="font-size:13px; font-weight:600; color:#4ade80;">✅ Allowed Apps (Study ke liye)</span>
-        <button type="button" onclick="loadDeviceApps()" style="background:#334155; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-size:11px; cursor:pointer;">🔄 Refresh Apps</button>
-      </div>
-      <input type="text" id="appSearchInput" onkeyup="filterAllowedApps()" placeholder="App search karein (YouTube, Drive, Chrome)..." style="width:100%; padding:8px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:12px; margin-bottom:8px; box-sizing:border-box;">
-      <div id="installedAppsList" style="max-height:170px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
-        <p style="font-size:12px; color:#94a3b8; text-align:center; margin:10px 0;">APK me installed apps load karne ke liye Refresh dabayein...</p>
-      </div>
-    </div>
-
-    <button type="button" onclick="initiateStrictFocus()" style="width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg, #f59e0b, #d97706); color:#000; font-weight:800; font-size:15px; cursor:pointer;">
-      🚀 START STRICT FOCUS LOCK
-    </button>
-  </div>
-
-  <!-- Active Lock View -->
-  <div id="focusActivePanel" style="display:none; text-align:center; padding:15px 0;">
-    <div style="font-size:42px; font-weight:800; color:#4ade80; font-family:monospace; letter-spacing:2px;" id="strictTimerDisplay">60:00</div>
-    <p style="font-size:13px; color:#cbd5e1; margin:8px 0 16px;">Strict Lock ON hai. Non-selected apps block hain.</p>
+<!-- STRICT FOCUS MODAL OVERLAY -->
+<div id="strictFocusModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(2,6,23,0.92); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:16px; overflow-y:auto;">
+  <div id="strictFocusBox" style="background:#0f172a; border:1px solid #334155; border-radius:20px; padding:20px; color:#f8fafc; width:100%; max-width:420px; font-family:sans-serif; box-shadow:0 20px 40px rgba(0,0,0,0.6);">
     
-    <div id="allowedQuickLaunch" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:18px;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <div>
+        <h3 style="margin:0; color:#fbbf24; font-size:18px;">🔒 Strict App-Lock Focus</h3>
+        <p style="margin:4px 0 0; font-size:12px; color:#94a3b8;">Sirf selected apps hi open honge jab tak timer khatam na ho</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span id="focusStatusBadge" style="background:#1e293b; color:#38bdf8; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:bold;">READY</span>
+        <button type="button" id="closeStrictModalBtn" onclick="closeStrictFocusModal()" style="background:#1e293b; color:#cbd5e1; border:none; width:28px; height:28px; border-radius:50%; font-size:16px; cursor:pointer;">✕</button>
+      </div>
+    </div>
 
-    <button type="button" onclick="promptEmergencyStop()" style="background:transparent; border:1px solid #ef4444; color:#ef4444; padding:8px 16px; border-radius:10px; font-size:12px; cursor:pointer;">
-      Emergency Unlock (PIN Required)
-    </button>
+    <!-- Setup View -->
+    <div id="focusSetupPanel">
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <div style="flex:1;">
+          <label style="font-size:12px; font-weight:600; color:#cbd5e1;">⏱️ Duration (Min)</label>
+          <input type="number" id="strictMinutes" value="60" min="5" max="360" style="width:100%; padding:11px; border-radius:10px; border:1.5px solid #475569; background:#1e293b; color:#fff; font-size:16px; font-weight:700; margin-top:5px; box-sizing:border-box;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:12px; font-weight:600; color:#fbbf24;">🔑 Set 4-Digit PIN</label>
+          <div style="position:relative; margin-top:5px;">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" id="strictExitPin" maxlength="4" placeholder="2814" style="width:100%; padding:11px 36px 11px 12px; border-radius:10px; border:1.5px solid #f59e0b; background:#1e293b; color:#fbbf24; font-size:16px; font-weight:800; letter-spacing:3px; box-sizing:border-box;">
+            <button type="button" onclick="togglePinVisibility('strictExitPin')" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; font-size:14px; cursor:pointer;">👁️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Allowed Apps Selector -->
+      <div style="background:#1e293b; border-radius:12px; padding:12px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-size:13px; font-weight:600; color:#4ade80;">✅ Allowed Apps (Study ke liye)</span>
+          <button type="button" onclick="loadDeviceApps()" style="background:#334155; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-size:11px; cursor:pointer;">🔄 Refresh Apps</button>
+        </div>
+        <input type="text" id="appSearchInput" onkeyup="filterAllowedApps()" placeholder="App search karein (YouTube, Drive, Chrome)..." style="width:100%; padding:9px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:12px; margin-bottom:8px; box-sizing:border-box;">
+        <div id="installedAppsList" style="max-height:170px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
+          <p style="font-size:12px; color:#94a3b8; text-align:center; margin:10px 0;">Apps load karne ke liye Refresh dabayein...</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="initiateStrictFocus()" style="width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg, #f59e0b, #d97706); color:#000; font-weight:800; font-size:15px; cursor:pointer;">
+        🚀 START STRICT FOCUS LOCK
+      </button>
+    </div>
+
+    <!-- Active Lock View -->
+    <div id="focusActivePanel" style="display:none; text-align:center; padding:12px 0;">
+      <div style="font-size:44px; font-weight:800; color:#4ade80; font-family:monospace; letter-spacing:2px;" id="strictTimerDisplay">60:00</div>
+      <p style="font-size:13px; color:#cbd5e1; margin:8px 0 14px;">Strict Lock ON hai. Non-selected apps block hain.</p>
+      
+      <div id="allowedQuickLaunch" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:18px;"></div>
+
+      <button type="button" id="showUnlockBoxBtn" onclick="openEmergencyPinBox()" style="background:#1e293b; border:1.5px solid #ef4444; color:#f87171; padding:10px 18px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">
+        🔓 Emergency Unlock (Enter PIN)
+      </button>
+
+      <!-- Highly Visible Inline PIN Entry Box -->
+      <div id="emergencyPinBox" style="display:none; margin-top:16px; background:#1e293b; border:2px solid #f59e0b; border-radius:14px; padding:14px;">
+        <label style="display:block; font-size:13px; font-weight:700; color:#fbbf24; margin-bottom:8px;">👇 Yahan Apna 4-Digit PIN Daalein:</label>
+        <div style="position:relative; max-width:200px; margin:0 auto 12px;">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" id="emergencyPinInput" maxlength="4" placeholder="• • • •" style="width:100%; padding:12px 38px 12px 14px; border-radius:10px; border:2px solid #38bdf8; background:#0f172a; color:#ffffff; font-size:22px; font-weight:800; text-align:center; letter-spacing:6px; box-sizing:border-box;">
+          <button type="button" onclick="togglePinVisibility('emergencyPinInput')" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; font-size:16px; cursor:pointer;">👁️</button>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:center;">
+          <button type="button" onclick="verifyEmergencyPin()" style="background:#ef4444; color:#fff; border:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer;">Unlock Now</button>
+          <button type="button" onclick="closeEmergencyPinBox()" style="background:#334155; color:#cbd5e1; border:none; padding:10px 14px; border-radius:10px; font-size:13px; cursor:pointer;">Cancel</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -5135,6 +5164,25 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
   let strictRemainingSec = 0;
   let savedExitPin = "";
   let allDeviceApps = [];
+
+  function togglePinVisibility(inputId) {
+    const inp = document.getElementById(inputId);
+    inp.type = inp.type === "password" ? "text" : "password";
+  }
+
+  function openStrictFocusModal() {
+    document.getElementById("strictFocusModal").style.display = "flex";
+    if (!allDeviceApps.length) loadDeviceApps();
+  }
+
+  function closeStrictFocusModal() {
+    const activeEnd = parseInt(localStorage.getItem("keshav_strict_end") || "0");
+    if (activeEnd > Date.now()) {
+      alert("Strict Focus Lock abhi active hai! Band karne ke liye timer poora hone dein ya Emergency Unlock PIN daalein.");
+      return;
+    }
+    document.getElementById("strictFocusModal").style.display = "none";
+  }
 
   function getFocusPlugin() {
     return window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins.FocusLock : null;
@@ -5190,6 +5238,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 
     if (pin.length < 4) {
       alert("Pehle 4-digit ka Emergency Exit PIN set karein.");
+      document.getElementById("strictExitPin").focus();
       return;
     }
 
@@ -5239,6 +5288,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
       const m = String(Math.floor(strictRemainingSec / 60)).padStart(2, "0");
       const s = String(strictRemainingSec % 60).padStart(2, "0");
       document.getElementById("strictTimerDisplay").innerText = `${m}:${s}`;
+      document.getElementById("strictTriggerText").innerText = `${m}:${s}`;
 
       if (strictRemainingSec <= 0) {
         completeStrictFocus();
@@ -5257,16 +5307,34 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 
     document.getElementById("focusSetupPanel").style.display = "block";
     document.getElementById("focusActivePanel").style.display = "none";
-    document.getElementById("focusStatusBadge").innerText = "COMPLETED 🎉";
+    document.getElementById("emergencyPinBox").style.display = "none";
+    document.getElementById("emergencyPinInput").value = "";
+    document.getElementById("focusStatusBadge").innerText = "READY";
+    document.getElementById("strictTriggerText").innerText = "Strict Lock";
+    document.getElementById("strictFocusModal").style.display = "none";
     alert("Shabaash! Aapka Strict Focus Session poora ho gaya hai.");
   }
 
-  function promptEmergencyStop() {
-    const entered = prompt("Emergency Unlock ke liye apna 4-digit PIN daalein:");
-    if (entered === savedExitPin || entered === localStorage.getItem("keshav_strict_pin")) {
+  function openEmergencyPinBox() {
+    document.getElementById("emergencyPinBox").style.display = "block";
+    const inp = document.getElementById("emergencyPinInput");
+    inp.value = "";
+    inp.focus();
+  }
+
+  function closeEmergencyPinBox() {
+    document.getElementById("emergencyPinBox").style.display = "none";
+  }
+
+  function verifyEmergencyPin() {
+    const entered = document.getElementById("emergencyPinInput").value.trim();
+    const storedPin = savedExitPin || localStorage.getItem("keshav_strict_pin");
+    if (entered === storedPin) {
       completeStrictFocus();
-    } else if (entered !== null) {
+    } else {
       alert("Galat PIN! Padhai jaari rakhein.");
+      document.getElementById("emergencyPinInput").value = "";
+      document.getElementById("emergencyPinInput").focus();
     }
   }
 
@@ -5275,6 +5343,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     const activeEnd = parseInt(localStorage.getItem("keshav_strict_end") || "0");
     if (activeEnd > Date.now()) {
       savedExitPin = localStorage.getItem("keshav_strict_pin") || "2814";
+      document.getElementById("strictFocusModal").style.display = "flex";
       document.getElementById("focusSetupPanel").style.display = "none";
       document.getElementById("focusActivePanel").style.display = "block";
       document.getElementById("focusStatusBadge").innerText = "LOCKED 🔒";
