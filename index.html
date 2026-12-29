@@ -4749,6 +4749,30 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     attributeFilter: ['style', 'class', 'href']
   });
 </script>
+<script>
+  // Spiritual Section: Purana bada box hatane ke liye
+  (function fixSpiritualSection() {
+    const cleanBox = () => {
+      const spPage = document.getElementById('spiritualFullPage');
+      if (!spPage) return;
+      spPage.querySelectorAll('div').forEach(el => {
+        const txt = el.textContent || '';
+        if (
+          (txt.includes('Best Experience') || txt.includes('Shant jap aur dhun') || txt.includes('Select Dhun')) &&
+          !el.querySelector('#spCountCircle') &&
+          !el.querySelector('#spSongDrawerBtn') &&
+          el.id !== 'spiritualFullPage' &&
+          el.id !== 'spiritualBottomBar'
+        ) {
+          el.remove();
+        }
+      });
+    };
+    cleanBox();
+    document.addEventListener('DOMContentLoaded', cleanBox);
+    setTimeout(cleanBox, 400);
+  })();
+</script>
 
 </body>
 <!-- KESHAV FINAL SECURITY + ADMIN UPLOAD PATCH (FIXED) -->
