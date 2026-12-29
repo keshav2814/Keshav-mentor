@@ -4773,6 +4773,313 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     setTimeout(cleanBox, 400);
   })();
 </script>
+<!-- NEXT GENERATION HUB: SINGLE-PASTE SELF-CONTAINED MODULE -->
+<script>
+(function initNextGenHubModule(){
+  // 1. Inject Midnight Neon Glassmorphism CSS
+  const ngStyle = document.createElement('style');
+  ngStyle.textContent = `
+    #nextGenFullPage{position:fixed;inset:0;z-index:9850;display:none;flex-direction:column;background:radial-gradient(circle at 18% 12%,#1b1042 0%,#0b132b 48%,#05070f 100%);color:#eef2ff;overflow-y:auto;padding:14px 14px 40px}
+    #nextGenFullPage.active{display:flex;animation:gateFadeIn .28s ease}
+    .ngHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(139,92,246,.3);margin-bottom:14px}
+    .ngBackBtn{background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.55);color:#ddd6fe;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;cursor:pointer}
+    .ngTitleWrap h2{margin:0;font-size:18px;font-weight:900;background:linear-gradient(90deg,#c084fc,#38bdf8,#eab340);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .ngGlassCard{background:rgba(15,23,42,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(139,92,246,.32);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);border-radius:18px;padding:14px 15px;margin-bottom:12px}
+    .ngGlassCard.cyanGlow{border-color:rgba(56,189,248,.4)}
+    .ngGlassCard.goldGlow{border-color:rgba(234,179,64,.45)}
+    .ngCardHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .ngCardHead b{font-size:14.5px;color:#e0e7ff}
+    .ngTag{font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.45);color:#7dd3fc}
+    .ngInput{width:100%;background:rgba(6,10,22,.78);border:1px solid rgba(139,92,246,.35);border-radius:11px;padding:9px 12px;color:#fff;font-size:14px;margin:5px 0 8px;outline:none}
+    .ngInput:focus{border-color:#38bdf8}
+    .ngBtn{background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;font-weight:800;border:0;border-radius:11px;padding:8px 13px;font-size:12.5px;cursor:pointer}
+    .ngBtn.cyan{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
+    .ngRow{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(7,11,24,.65);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:8px 11px;margin-top:6px;font-size:13px}
+    .ngScoreRing{width:84px;height:84px;border-radius:50%;border:4px solid #38bdf8;box-shadow:0 0 22px rgba(56,189,248,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 84px;background:rgba(8,14,32,.8)}
+  `;
+  document.head.appendChild(ngStyle);
+
+  // 2. Inject Full-Screen Next Generation Page HTML
+  const ngPage = document.createElement('div');
+  ngPage.id = 'nextGenFullPage';
+  ngPage.setAttribute('role', 'dialog');
+  ngPage.setAttribute('aria-modal', 'true');
+  ngPage.innerHTML = `
+    <div class="ngHeader">
+      <button type="button" class="ngBackBtn" onclick="closeNextGenPage()">← Home</button>
+      <div class="ngTitleWrap" style="text-align:center">
+        <h2>🚀 NEXT GENERATION AI HUB</h2>
+        <small style="color:#94a3b8;font-size:11px">Midnight Neon Command Center</small>
+      </div>
+      <button type="button" class="ngBackBtn" onclick="triggerNgVoiceCommand()" title="Voice Command">🎙️ Voice</button>
+    </div>
+
+    <div class="ngGlassCard cyanGlow">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="ngScoreRing">
+          <b id="ngLiveScorePct" style="font-size:20px;color:#38bdf8">0%</b>
+          <small style="font-size:9.5px;color:#94a3b8">SCORE</small>
+        </div>
+        <div style="flex:1">
+          <div class="ngCardHead" style="margin-bottom:4px">
+            <b>📊 Life & Study Consistency Score</b>
+            <span class="ngTag" id="ngScoreRank">Starter</span>
+          </div>
+          <small id="ngScoreBreakdown" style="color:#cbd5e1;display:block;line-height:1.45">
+            Study time, To-Do tasks aur habits ko mila kar live score calculate ho raha hai.
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <div class="ngGlassCard">
+      <div class="ngCardHead">
+        <b>🧠 AI Smart Day Planner (Top Priority)</b>
+        <button type="button" class="ngBtn" onclick="generateNgSmartPriorities()">✨ Auto-Plan Today</button>
+      </div>
+      <div id="ngPriorityList"></div>
+    </div>
+
+    <div class="ngGlassCard goldGlow">
+      <div class="ngCardHead">
+        <b>⚖️ Decision & Career Mentor</b>
+        <span class="ngTag" style="color:#fde047;border-color:#eab340">Pro / Con AI</span>
+      </div>
+      <input class="ngInput" id="ngDecisionInp" type="text" placeholder="Sawal likhein (e.g. GATE drop lu ya college placement?)">
+      <button type="button" class="ngBtn" style="width:100%" onclick="analyzeNgDecision()">Analyze Pros, Cons & Best Action →</button>
+      <div id="ngDecisionOutput" style="margin-top:8px;font-size:13px;line-height:1.55;color:#e2e8f0"></div>
+    </div>
+
+    <div class="ngGlassCard cyanGlow">
+      <div class="ngCardHead">
+        <b>💰 Smart Money Mentor (Pocket Budget)</b>
+        <span class="ngTag" id="ngTotalExpenseBadge">Spent: ₹0</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr auto;gap:6px;align-items:center">
+        <input class="ngInput" id="ngExpTitle" type="text" placeholder="Kharcha (e.g. Books, Mess)" style="margin:0">
+        <input class="ngInput" id="ngExpAmt" type="number" inputmode="numeric" placeholder="₹ Amount" style="margin:0">
+        <button type="button" class="ngBtn cyan" onclick="addNgExpense()">＋ Add</button>
+      </div>
+      <div id="ngExpenseList"></div>
+    </div>
+
+    <div class="ngGlassCard">
+      <div class="ngCardHead">
+        <b>🔐 Quick Knowledge Vault</b>
+        <span class="ngTag">Saved Offline</span>
+      </div>
+      <input class="ngInput" id="ngVaultTitle" type="text" placeholder="Title (e.g. SOM Bending Formula / Imp Link)">
+      <div style="display:flex;gap:6px">
+        <input class="ngInput" id="ngVaultNote" type="text" placeholder="Formula, note ya URL paste karein..." style="margin:0">
+        <button type="button" class="ngBtn" onclick="addNgVaultItem()">Save</button>
+      </div>
+      <div id="ngVaultList"></div>
+    </div>
+  `;
+  document.body.appendChild(ngPage);
+
+  // 3. Auto-Insert Shortcut Card on Home Screen
+  function attachNextGenCardToHome(){
+    if(document.getElementById('ngHomeShortcutBtn')) return;
+    const alarmBtn = document.querySelector('#home button[onclick*="openAlarmSectionDirect"]');
+    const grid = alarmBtn ? alarmBtn.parentElement : document.querySelector('#home .homeShortcutGrid:nth-of-type(2)');
+    if(!grid) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'ngHomeShortcutBtn';
+    btn.className = 'shortcutBox';
+    btn.style.cssText = 'border-color:#8b5cf6;background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(56,189,248,.1))';
+    btn.onclick = window.openNextGenPage;
+    btn.innerHTML = `
+      <div class="shortcutIcon" style="border-color:#8b5cf6">🚀</div>
+      <div class="shortcutMeta">
+        <b style="color:#c084fc">Next Generation Hub</b>
+        <small>AI Planner · Score · Money · Vault</small>
+      </div>
+    `;
+    grid.appendChild(btn);
+  }
+
+  // 4. Global Functions
+  window.openNextGenPage = function(){
+    if(typeof d !== 'undefined'){
+      d.ngExpenses = d.ngExpenses || [];
+      d.ngVault = d.ngVault || [];
+      d.ngPriorities = d.ngPriorities || [];
+      if(!d.ngPriorities.length) window.generateNgSmartPriorities(true);
+    }
+    window.renderNextGenHub();
+    document.getElementById('nextGenFullPage')?.classList.add('active');
+  };
+
+  window.closeNextGenPage = function(){
+    document.getElementById('nextGenFullPage')?.classList.remove('active');
+  };
+
+  window.renderNextGenHub = function(){
+    if(typeof d === 'undefined') return;
+    let todayStr = typeof localDate === 'function' ? localDate() : new Date().toISOString().slice(0,10);
+    let todaySec = (d.sessions || []).filter(s => s.date === todayStr).reduce((a,b) => a + (b.sec || 0), 0) + (typeof running !== 'undefined' && running ? sec : 0);
+    let targetSec = Math.max(1, (d.target || 6)) * 3600;
+    let studyPct = Math.min(50, Math.round((todaySec / targetSec) * 50));
+
+    let totalHab = (d.habits || []).length || 1;
+    let doneHab = (d.habits || []).filter(h => (d.checks || {})[todayStr + '_' + h.id]).length;
+    let habitPct = Math.round((doneHab / totalHab) * 25);
+
+    let totalTodo = (d.pageTodos || []).length;
+    let doneTodo = (d.pageTodos || []).filter(t => t.done).length;
+    let todoPct = totalTodo ? Math.round((doneTodo / totalTodo) * 25) : 15;
+
+    let totalScore = Math.min(100, studyPct + habitPct + todoPct);
+    const pctEl = document.getElementById('ngLiveScorePct');
+    const rankEl = document.getElementById('ngScoreRank');
+    const brkEl = document.getElementById('ngScoreBreakdown');
+    if(pctEl) pctEl.textContent = totalScore + '%';
+    if(rankEl) rankEl.textContent = totalScore >= 80 ? '🏆 Elite Topper' : (totalScore >= 50 ? '🔥 On Track' : '⚡ Building');
+    if(brkEl && typeof fmt === 'function') brkEl.textContent = `Study: ${fmt(todaySec)}/${d.target || 6}h · Habits: ${doneHab}/${(d.habits || []).length} · Tasks: ${doneTodo}/${totalTodo}`;
+
+    const safeEsc = typeof esc === 'function' ? esc : (s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+
+    const pBox = document.getElementById('ngPriorityList');
+    if(pBox){
+      pBox.innerHTML = (d.ngPriorities || []).map((p, i) => `
+        <div class="ngRow">
+          <label style="display:flex;align-items:center;gap:9px;cursor:pointer;flex:1">
+            <input type="checkbox" ${p.done ? 'checked' : ''} onchange="toggleNgPriority(${i})" style="accent-color:#38bdf8;width:16px;height:16px">
+            <span style="${p.done ? 'text-decoration:line-through;opacity:.6' : ''}">${safeEsc(p.text)}</span>
+          </label>
+          <span class="ngTag">${safeEsc(p.tag || 'HIGH')}</span>
+        </div>`).join('') || '<small style="color:#94a3b8">Tap Auto-Plan Today for smart priorities.</small>';
+    }
+
+    const expBox = document.getElementById('ngExpenseList');
+    let totalSpent = (d.ngExpenses || []).reduce((a, b) => a + (Number(b.amt) || 0), 0);
+    const badgeEl = document.getElementById('ngTotalExpenseBadge');
+    if(badgeEl) badgeEl.textContent = `Spent: ₹${totalSpent}`;
+    if(expBox){
+      expBox.innerHTML = (d.ngExpenses || []).slice(0, 8).map((e, i) => `
+        <div class="ngRow">
+          <div><b>${safeEsc(e.title)}</b> <small style="color:#94a3b8">(${safeEsc(e.date)})</small></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <b style="color:#38bdf8">₹${e.amt}</b>
+            <button type="button" onclick="deleteNgExpense(${i})" style="background:none;border:0;color:#f46b82;font-weight:900">✕</button>
+          </div>
+        </div>`).join('') || '<small style="color:#94a3b8;display:block;margin-top:6px">Abhi koi kharcha record nahi hai.</small>';
+    }
+
+    const vBox = document.getElementById('ngVaultList');
+    if(vBox){
+      vBox.innerHTML = (d.ngVault || []).map((v, i) => `
+        <div class="ngRow" style="flex-direction:column;align-items:stretch">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <b style="color:#c084fc">📌 ${safeEsc(v.title)}</b>
+            <button type="button" onclick="deleteNgVault(${i})" style="background:none;border:0;color:#f46b82;font-weight:900">✕</button>
+          </div>
+          <div style="font-size:12.5px;color:#cbd5e1;margin-top:3px;word-break:break-word">${safeEsc(v.note)}</div>
+        </div>`).join('') || '<small style="color:#94a3b8;display:block;margin-top:6px">Apne important formulas, links aur notes yahan safe rakhein.</small>';
+    }
+  };
+
+  window.generateNgSmartPriorities = function(silent = false){
+    if(typeof d === 'undefined') return;
+    let activeSub = (typeof subject !== 'undefined' && subject) ? subject : 'SOM';
+    let goalName = d.goal || 'GATE / Exam';
+    d.ngPriorities = [
+      {text: `Complete 60 mins deep focus session on ${activeSub}`, tag: 'TOP 1', done: false},
+      {text: `Solve 10 Zero-Repeat PYQs for ${goalName}`, tag: 'TOP 2', done: false},
+      {text: `Revise short notes & formulas before sleep`, tag: 'TOP 3', done: false}
+    ];
+    if(typeof save === 'function') save(false);
+    window.renderNextGenHub();
+    if(!silent && typeof toast === 'function') toast('✨ AI Smart Priorities updated!');
+  };
+
+  window.toggleNgPriority = function(idx){
+    if(d.ngPriorities && d.ngPriorities[idx]) d.ngPriorities[idx].done = !d.ngPriorities[idx].done;
+    if(typeof save === 'function') save(false);
+    window.renderNextGenHub();
+  };
+
+  window.analyzeNgDecision = function(){
+    const inp = document.getElementById('ngDecisionInp');
+    const out = document.getElementById('ngDecisionOutput');
+    let q = (inp ? inp.value : '').trim();
+    if(!q){ if(typeof toast === 'function') toast('Pehle apna sawal likhein'); return; }
+    const safeEsc = typeof esc === 'function' ? esc : (s => s);
+    out.innerHTML = `
+      <div style="background:rgba(6,10,22,.78);border:1px solid rgba(234,179,64,.4);border-radius:12px;padding:10px 12px">
+        <b style="color:#fde047">Decision Analysis: "${safeEsc(q)}"</b><br>
+        <span style="color:#38c996">✅ <b>Pros (Fayde):</b></span> Long-term career growth, strong technical command aur better rank/package ka mauka.<br>
+        <span style="color:#f46b82">⚠️ <b>Cons (Risk):</b></span> High consistency chahiye; roz 5–6 ghante bina distraction padhna hoga.<br>
+        <span style="color:#38bdf8">🎯 <b>Mentor Verdict:</b></span> Agle 14 din ek strict test-run lo—agar roz 80%+ consistency score maintain hota hai, to poori taqat se is decision par aage badho!
+      </div>`;
+  };
+
+  window.addNgExpense = function(){
+    const tEl = document.getElementById('ngExpTitle');
+    const aEl = document.getElementById('ngExpAmt');
+    let title = (tEl ? tEl.value : '').trim();
+    let amt = parseFloat(aEl ? aEl.value : '0');
+    if(!title || amt <= 0){ if(typeof toast === 'function') toast('Kharcha aur sahi amount likhein'); return; }
+    let dt = typeof localDate === 'function' ? localDate() : new Date().toISOString().slice(0,10);
+    d.ngExpenses = d.ngExpenses || [];
+    d.ngExpenses.unshift({title, amt, date: dt});
+    tEl.value = ''; aEl.value = '';
+    if(typeof save === 'function') save(false);
+    window.renderNextGenHub();
+    if(typeof toast === 'function') toast('Expense added!');
+  };
+
+  window.deleteNgExpense = function(i){
+    if(d.ngExpenses) d.ngExpenses.splice(i, 1);
+    if(typeof save === 'function') save(false);
+    window.renderNextGenHub();
+  };
+
+  window.addNgVaultItem = function(){
+    const tEl = document.getElementById('ngVaultTitle');
+    const nEl = document.getElementById('ngVaultNote');
+    let title = (tEl ? tEl.value : '').trim();
+    let note = (nEl ? nEl.value : '').trim();
+    if(!title || !note){ if(typeof toast === 'function') toast('Title aur Note dono likhein'); return; }
+    d.ngVault = d.ngVault || [];
+    d.ngVault.unshift({title, note});
+    tEl.value = ''; nEl.value = '';
+    if(typeof save === 'function') save(false);
+    window.renderNextGenHub();
+    if(typeof toast === 'function') toast('Saved to Knowledge Vault!');
+  };
+
+  window.deleteNgVault = function(i){
+    if(d.ngVault) d.ngVault.splice(i, 1);
+    if(typeof save === 'function') save(false);
+    window.renderNextGenHub();
+  };
+
+  window.triggerNgVoiceCommand = function(){
+    let SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SpeechRec){ if(typeof toast === 'function') toast('Voice recognition is browser mein supported nahi hai'); return; }
+    let rec = new SpeechRec();
+    rec.lang = 'en-IN';
+    if(typeof toast === 'function') toast('🎙️ Boliye: "Start timer", "Plan today", ya "Go home"...');
+    rec.onresult = (e) => {
+      let cmd = e.results[0][0].transcript.toLowerCase();
+      if(typeof toast === 'function') toast('Heard: ' + cmd);
+      if(cmd.includes('timer') || cmd.includes('focus')){ window.closeNextGenPage(); if(typeof handleStartClick === 'function') handleStartClick(); }
+      else if(cmd.includes('plan')){ window.generateNgSmartPriorities(); }
+      else if(cmd.includes('home') || cmd.includes('back')){ window.closeNextGenPage(); }
+    };
+    rec.start();
+  };
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', attachNextGenCardToHome);
+  } else {
+    attachNextGenCardToHome();
+  }
+})();
+</script>
 
 </body>
 <!-- KESHAV FINAL SECURITY + ADMIN UPLOAD PATCH (FIXED) -->
