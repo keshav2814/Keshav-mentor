@@ -1,9 +1,21 @@
-
 {
   "appId": "com.keshav.mentor",
-  "appName": "Keshav Mentor",
+  "appName": "Keshav Personal Mentor",
   "webDir": "www",
   "server": {
-    "androidScheme": "https"
+    "url": "https://keshav2814.github.io/Keshav-mentor/",
+    "cleartext": true,
+    "allowNavigation": [
+      "keshav2814.github.io",
+      "*.firebaseapp.com",
+      "*.googleapis.com",
+      "beu-bih.ac.in"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
   }
 }
+
