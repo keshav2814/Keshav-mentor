@@ -1,62 +1,79 @@
-
-name: Build Keshav Mentor APK
+name: Build Release Android APK
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
 
-      - name: Setup Java
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: 21
+          distribution: 'temurin'
+          java-version: '17'
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Prepare web assets
+      - name: Prepare Web Assets & Capacitor
         run: |
           mkdir -p www
-          cp index.html manifest.json sw.js icon-192.png icon-512.png www/
+          cp index.html www/
+          cp -r *.png www/ 2>/dev/null || true
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
 
-      - name: Add Android platform
-        run: npx cap add android
-
-      - name: Inject Strict Focus Native Code & Permissions
+      - name: Add Android Platform & Native Focus Code
         run: |
+          npx cap add android
           mkdir -p android/app/src/main/java/com/keshav/mentor
           cp native-focus/*.java android/app/src/main/java/com/keshav/mentor/
+
+      - name: Set Keshav Custom App Icon & Configure AndroidManifest
+        run: |
+          if [ -f icon-512.png ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              mkdir -p android/app/src/main/res/mipmap-$dir
+              cp icon-512.png android/app/src/main/res/mipmap-$dir/ic_launcher.png
+              cp icon-512.png android/app/src/main/res/mipmap-$dir/ic_launcher_round.png
+              cp icon-512.png android/app/src/main/res/mipmap-$dir/ic_launcher_foreground.png
+            done
+          fi
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">|g' $MANIFEST
-          sed -i 's|<application|<uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />\n    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />\n    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />\n    <application|g' $MANIFEST
-          sed -i 's|</application>|        <service android:name=".FocusGuardService" android:enabled="true" android:exported="false" android:foregroundServiceType="dataSync" />\n    </application>|g' $MANIFEST
+          sed -i 's/<application/<uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"\/>\n    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"\/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"\/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"\/>\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"\/>\n    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission"\/>\n    <application xmlns:tools="http:\/\/schemas.android.com\/tools"/' $MANIFEST
+          sed -i 's/<\/application>/    <service android:name=".FocusGuardService" android:exported="false" android:foregroundServiceType="specialUse"\/>\n    <\/application>/' $MANIFEST
 
-      - name: Sync Android
-        run: npx cap sync android
-
-      - name: Build APK
+      - name: Build & Sign Release APK
         run: |
           cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias keshavkey -storepass keshav2814 -keypass keshav2814 -dname "CN=Keshav Kumar, OU=GCE, O=KeshavMentor, L=Gaya, S=Bihar, C=IN"
+          ./gradlew assembleRelease
+          BUILD_TOOLS=$(ls $ANDROID_HOME/build-tools | sort -V | tail -n 1)
+          $ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/app-aligned.apk
+          $ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner sign --ks release-key.jks --ks-pass pass:keshav2814 --key-pass pass:keshav2814 --out app/build/outputs/apk/release/Keshav-Mentor.apk app/build/outputs/apk/release/app-aligned.apk
 
-      - name: Upload APK
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Keshav-Mentor-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Keshav-Mentor-Release-APK
+          path: android/app/build/outputs/apk/release/Keshav-Mentor.apk
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Keshav Personal Mentor Latest Release
+          files: android/app/build/outputs/apk/release/Keshav-Mentor.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
