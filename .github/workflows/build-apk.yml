@@ -32,10 +32,19 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png www/
+          cp index.html manifest.json sw.js icon-192.png icon-512.png www/
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Inject Strict Focus Native Code & Permissions
+        run: |
+          mkdir -p android/app/src/main/java/com/keshav/mentor
+          cp native-focus/*.java android/app/src/main/java/com/keshav/mentor/
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">|g' $MANIFEST
+          sed -i 's|<application|<uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />\n    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />\n    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />\n    <application|g' $MANIFEST
+          sed -i 's|</application>|        <service android:name=".FocusGuardService" android:enabled="true" android:exported="false" android:foregroundServiceType="dataSync" />\n    </application>|g' $MANIFEST
 
       - name: Sync Android
         run: npx cap sync android
