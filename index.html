@@ -117,7 +117,7 @@ body{background:var(--bg);color:var(--text);font:15px/1.45 "Inter","Roboto","Seg
 .stickySub{font-weight:800;font-size:12px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72px}
 .stickyBadge{font-size:9.5px;padding:2px 6px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-weight:700}
 .stickyClock{font-family:monospace;font-size:17px;font-weight:900;color:var(--text);letter-spacing:1px;text-align:center;justify-self:center}
-.streakHeaderPill{justify-self:end;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.06);border:1px solid rgba(234,179,64,0.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.3px;box-shadow:0 2px 10px rgba(0,0,0,.22);cursor:pointer;line-height:1.2;white-space:nowrap}
+.streakHeaderPill{justify-self:end;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.06);border:1px solid rgba(234,179,64,0.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.3px;box-shadow:0 2px 10px rgba(0,0,0,.22);cursor:default;line-height:1.2;white-space:nowrap;user-select:none}
 .streakHeaderPill:hover{border-color:var(--gold);background:rgba(234,179,64,0.14)}
 
 /* PROFILE CIRCULAR PROGRESS RINGS */
@@ -134,6 +134,38 @@ body{background:var(--bg);color:var(--text);font:15px/1.45 "Inter","Roboto","Seg
 .weekDotCircle{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:8px}
 .weekDotCircle.done{background:var(--good);border-color:var(--good);color:#062318;font-weight:900}
 .weekDotCircle.today{border-color:var(--gold);box-shadow:0 0 0 1px rgba(234,179,64,.4)}
+
+
+/* LIFE / ALARM / SPIRITUAL 3-TAB BAR */
+.lifeModeBar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:5px;border-radius:14px;border:1px solid var(--line);margin-bottom:12px}
+.lifeModeBtn{background:none;border:0;padding:10px 6px;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted);transition:all .2s ease}
+.lifeModeBtn.active{background:var(--gold);color:#1d1404}
+
+/* FULL-SCREEN DEVOTIONAL SPIRITUAL 108 JAP PAGE */
+#spiritualFullPage{position:fixed;inset:0;z-index:9900;display:none;flex-direction:column;justify-content:space-between;padding:16px 16px 26px;background:radial-gradient(circle at 50% 28%,#5c2208 0%,#2d0f0a 48%,#0f0708 100%);background-size:cover;background-position:center;color:#fff7e6;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+#spiritualFullPage.active{display:flex;animation:gateFadeIn .3s ease}
+.spiritualBackdropDim{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(45,14,6,.28),rgba(10,4,5,.62));pointer-events:none;z-index:0}
+.spiritualTopBar,.spiritualBottomBar,.spiritualCenterArea{position:relative;z-index:2}
+.spiritualTopBar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.spiritualPillBtn{background:rgba(0,0,0,0.42);border:1px solid rgba(255,214,120,0.5);color:#ffe7a8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;backdrop-filter:blur(8px);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.spiritualPillBtn:hover{background:rgba(234,179,64,0.22);border-color:#ffd877}
+.spiritualCenterArea{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:12px}
+.spiritualNaamDisplay{font-size:clamp(28px,8vw,44px);font-weight:900;color:#ffe294;text-shadow:0 3px 22px rgba(234,179,64,0.65);letter-spacing:1px;margin-bottom:8px}
+.spiritualCountCircle{width:196px;height:196px;border-radius:50%;border:3px solid rgba(255,214,120,0.65);background:radial-gradient(circle,rgba(234,179,64,0.18),rgba(0,0,0,0.36));display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 42px rgba(234,179,64,0.28);transition:transform .12s ease,box-shadow .18s ease}
+.spiritualCountCircle.pulseTap{transform:scale(0.93);box-shadow:0 0 65px rgba(255,214,120,0.65)}
+.spiritualCountNum{font-size:56px;font-weight:950;line-height:1;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 16px rgba(234,179,64,0.5)}
+.spiritualCountSub{font-size:13px;color:#ffe09c;font-weight:700;margin-top:6px;letter-spacing:.8px}
+.spiritualTapHint{margin-top:16px;font-size:12.5px;color:#ffebc2;opacity:.85;background:rgba(0,0,0,0.32);padding:5px 14px;border-radius:999px;border:1px dashed rgba(255,214,120,0.4)}
+.spiritualBottomBar{display:flex;flex-direction:column;gap:8px;align-items:center}
+.spiritualNameChips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.spChip{background:rgba(0,0,0,0.45);border:1px solid rgba(255,214,120,0.38);color:#ffe7b5;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.spChip.active{background:linear-gradient(135deg,#ffe294,#eab340);color:#2a1204;border-color:#ffe294}
+
+/* 5-TAB UNIVERSE BAR (INCLUDES LNMU) */
+.examModeBar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:var(--bg);padding:5px;border-radius:14px;border:1px solid var(--line);margin-bottom:12px}
+@media(max-width:540px){
+  .examModeBar{grid-template-columns:repeat(2,1fr)}
+}
 
 /* STREAK CELEBRATION CONFETTI OVERLAY */
 #streakCelebrateOverlay{position:fixed;inset:0;z-index:10020;display:none;align-items:center;justify-content:center;background:rgba(7,11,20,0.82);backdrop-filter:blur(8px);padding:20px;overflow:hidden}
@@ -424,6 +456,44 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
   </div>
 </div>
 
+
+<!-- FULL-SCREEN DEVOTIONAL SPIRITUAL 108 JAP COUNTER PAGE -->
+<div id="spiritualFullPage" role="dialog" aria-modal="true">
+  <div class="spiritualBackdropDim"></div>
+  <div class="spiritualTopBar">
+    <button type="button" class="spiritualPillBtn" onclick="closeSpiritualPage()">← Back</button>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="spiritualPillBtn" id="spMusicToggleBtn" onclick="toggleSpiritualMusic()">🎵 Music: OFF</button>
+      <label class="spiritualPillBtn" style="cursor:pointer">🖼️ BG Photo<input type="file" accept="image/*" hidden onchange="uploadSpiritualBg(event)"></label>
+      <button type="button" class="spiritualPillBtn" id="spResetBgBtn" style="display:none" onclick="resetSpiritualBg()">↺ Default BG</button>
+    </div>
+  </div>
+
+  <div class="spiritualCenterArea" onclick="tapSpiritualCounter()">
+    <div style="font-size:12px;color:#ffdca2;letter-spacing:1.6px;font-weight:800;margin-bottom:4px">🙏 108 JAP MALA COUNTER</div>
+    <div class="spiritualNaamDisplay" id="spActiveNaamLabel">Radha Naam</div>
+    <div class="spiritualCountCircle" id="spCountCircle">
+      <div class="spiritualCountNum" id="spCountDisplay">0</div>
+      <div class="spiritualCountSub">/ 108 · Mala: <span id="spMalaCount">0</span></div>
+    </div>
+    <div class="spiritualTapHint">Screen par kahin bhi tap karein · Count badhega</div>
+  </div>
+
+  <div class="spiritualBottomBar">
+    <div class="spiritualNameChips" id="spNameChips">
+      <button type="button" class="spChip active" onclick="selectSpiritualNaam('Radha Naam',this)">🌸 Radha Naam</button>
+      <button type="button" class="spChip" onclick="selectSpiritualNaam('Sita Ram',this)">🏹 Sita Ram</button>
+      <button type="button" class="spChip" onclick="selectSpiritualNaam('Jai Shri Krishna',this)">🪈 Shri Krishna</button>
+      <button type="button" class="spChip" onclick="selectSpiritualNaam('Om Namah Shivaya',this)">🔱 Om Namah Shivaya</button>
+      <button type="button" class="spChip" onclick="selectSpiritualNaam('Hare Krishna',this)">✨ Hare Krishna</button>
+      <button type="button" class="spChip" onclick="promptCustomSpiritualNaam()">✎ Custom</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="spiritualPillBtn" onclick="resetSpiritualCount()">↺ Reset Count (0)</button>
+    </div>
+  </div>
+</div>
+
 <!-- FULL-SCREEN AUTONOMOUS WAKE-UP ALARM OVERLAY -->
 <div id="fullAlarmOverlay" role="alertdialog" aria-modal="true">
   <div class="alarmShockwave"></div>
@@ -613,7 +683,7 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
     <span class="stickyBadge" id="stickyState">READY</span>
   </div>
   <div class="stickyClock" id="stickyClock">00:00:00</div>
-  <button type="button" class="streakHeaderPill" id="headerStreakPill" onclick="page('settings')" title="View Streak & Daily Progress Rings">0🔥</button>
+  <div class="streakHeaderPill" id="headerStreakPill" aria-label="Current Study Streak">0🔥</div>
 </div>
 
 <div class="app">
@@ -913,6 +983,7 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
         <button class="examModeBtn active" id="btnModeUniverse" onclick="switchUniverseMode('universe')">📚 Class 6–PhD</button>
         <button class="examModeBtn" id="btnModeMock" onclick="switchUniverseMode('mock')">🎯 Zero-Repeat PYQ</button>
         <button class="examModeBtn" id="btnModeBeu" onclick="switchUniverseMode('beu')">🏛️ BEU & Colleges</button>
+        <button class="examModeBtn" id="btnModeLnmu" onclick="switchUniverseMode('lnmu')">🎓 LNMU Portal</button>
         <button class="examModeBtn" id="btnModeIntern" onclick="switchUniverseMode('intern')">💼 IIT Internships</button>
       </div>
 
@@ -1105,6 +1176,71 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
         </div>
       </div>
 
+      <!-- TAB 3B: LNMU (LALIT NARAYAN MITHILA UNIVERSITY, DARBHANGA) DEDICATED PORTAL -->
+      <div id="examLnmuPane" style="display:none">
+        <div class="beuLinkCard" style="border-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div>
+              <b class="gold" style="font-size:16px">🎓 Lalit Narayan Mithila University (LNMU), Darbhanga</b>
+              <small class="muted" style="display:block;margin-top:2px">Official Working Links: Result · Notification · Admission · Examination</small>
+            </div>
+            <span class="pill" style="color:var(--good);border:1px solid var(--good)">● Official Links</span>
+          </div>
+          <div class="homeShortcutGrid" style="margin-top:12px;margin-bottom:0">
+            <a class="shortcutBox" href="https://lnmuniversity.com/LNMU_ERP/Home.aspx" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+              <div class="shortcutIcon">🏆</div>
+              <div class="shortcutMeta">
+                <b>LNMU Result Portal</b>
+                <small>UG CBCS & Part-I/II/III Results ↗</small>
+              </div>
+            </a>
+            <a class="shortcutBox" href="https://www.lnmu.ac.in/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+              <div class="shortcutIcon">📢</div>
+              <div class="shortcutMeta">
+                <b>Notifications & News</b>
+                <small>Official LNMU Notice Board ↗</small>
+              </div>
+            </a>
+            <a class="shortcutBox" href="https://lnmuadm.samarth.edu.in/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+              <div class="shortcutIcon">📝</div>
+              <div class="shortcutMeta">
+                <b>Admission Portal</b>
+                <small>UG & PG Samarth Admissions ↗</small>
+              </div>
+            </a>
+            <a class="shortcutBox" href="https://lnmuexam.ucanapply.com/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+              <div class="shortcutIcon">📋</div>
+              <div class="shortcutMeta">
+                <b>Examination Portal</b>
+                <small>Exam Form & Admit Card ↗</small>
+              </div>
+            </a>
+            <a class="shortcutBox" href="https://res.lnmuniversity.com/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+              <div class="shortcutIcon">📊</div>
+              <div class="shortcutMeta">
+                <b>Grade Card Portal</b>
+                <small>CBCS Semester Marksheet ↗</small>
+              </div>
+            </a>
+            <a class="shortcutBox" href="https://lnmupat.in/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+              <div class="shortcutIcon">🎓</div>
+              <div class="shortcutMeta">
+                <b>PhD (PAT) Portal</b>
+                <small>Doctoral Admission Test ↗</small>
+              </div>
+            </a>
+          </div>
+          <div class="actions" style="margin-top:10px">
+            <a class="secondary tiny" href="https://ddelnmu.ac.in/" target="_blank" rel="noopener" style="text-decoration:none">📚 LNMU DDE (Distance) ↗</a>
+            <button type="button" class="primary tiny" onclick="addSavedResultModal()">＋ Save My LNMU Result</button>
+          </div>
+        </div>
+        <div class="card">
+          <b class="gold" style="font-size:14.5px">📌 My Saved LNMU / University Results</b>
+          <div id="lnmuSavedResultsList" style="margin-top:8px"></div>
+        </div>
+      </div>
+
       <!-- TAB 4: ENGINEERING INTERNSHIP PORTAL -->
       <div id="examInternPane" style="display:none">
         <div class="card" style="border-color:var(--accent)">
@@ -1267,6 +1403,12 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
          10. LIFE, 15-RINGTONE DYNAMIC INDIAN VOICE ALARM, BOOKS, REVISION & DIARY
          ========================================================================= -->
     <section class="page" id="life">
+      <div class="lifeModeBar">
+        <button type="button" class="lifeModeBtn active" id="lifeTabBtn_life" onclick="switchLifeTab('life')">🌿 Life</button>
+        <button type="button" class="lifeModeBtn" id="lifeTabBtn_alarm" onclick="switchLifeTab('alarm')">⏰ Alarm</button>
+        <button type="button" class="lifeModeBtn" id="lifeTabBtn_spiritual" onclick="openSpiritualPage()">🕉️ Spiritual</button>
+      </div>
+      <div id="lifePane_alarm" style="display:none">
       <div id="autonomousAlarmHub" class="alarmHubHero">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
           <div style="display:flex;align-items:center;gap:11px">
@@ -1330,6 +1472,8 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
         </div>
       </div>
 
+      </div>
+      <div id="lifePane_life">
       <div class="section"><h3>📚 Books & Reading</h3><button class="primary tiny" onclick="addBook()">＋ Add book</button></div>
       <div class="card" id="books"></div>
       <div class="section"><h3>🔁 Revision Manager</h3><button class="primary tiny" onclick="addRevision()">＋ Add revision</button></div>
@@ -1341,6 +1485,7 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
         <label class="label">Thoughts & Lessons</label><textarea class="field" id="diaryText" rows="3" placeholder="Write honestly..."></textarea>
       </div>
       <div class="card" id="diaryEntries"></div>
+      </div>
     </section>
 
     <!-- =========================================================================
@@ -1353,34 +1498,43 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
       </div>
 
       <div class="card">
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:14px">
           <div class="avatarPreview" id="profileAvatarBox">K</div>
           <div class="grow">
             <b style="font-size:17px" id="profileDisplayName">Keshav Kumar</b>
             <small class="muted" style="display:block" id="profileDisplayMeta">Profile details</small>
-            <label class="secondary tiny" style="display:inline-block;margin-top:6px;cursor:pointer">
-              📷 Change Photo (Max 10 MB)
+          </div>
+          <button type="button" class="primary tiny" id="toggleEditProfileBtn" onclick="toggleEditProfilePanel()">✎ Edit Profile</button>
+        </div>
+
+        <div id="editProfilePanel" style="display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)">
+          <div style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <b class="gold" style="font-size:13.5px">Edit Photo & Details</b>
+            <label class="secondary tiny" style="cursor:pointer">
+              📷 Upload Photo (Max 10 MB)
               <input type="file" accept="image/*" hidden onchange="uploadProfilePhoto(event)">
             </label>
           </div>
-        </div>
-
-        <div class="grid">
-          <div><label class="label">Full Name *</label><input class="field" id="userName" placeholder="Enter your name"></div>
-          <div><label class="label">Verified Mobile / Email</label><input class="field" id="userContact" placeholder="Verified contact"></div>
-          <div>
-            <label class="label">Selected Study Stream *</label>
-            <select class="field" id="userStreamTrack">
-              <option value="ENGG">Engineering (GATE · IES · SSC JE/AE · RRB JE · BEU)</option>
-              <option value="GOVT">General Govt Exams (SSC CGL · CHSL · RRB NTPC)</option>
-              <option value="SCHOOL">School & Higher Ed (Class 6–12 · JEE · NEET · PhD)</option>
-            </select>
+          <div class="grid">
+            <div><label class="label">Full Name *</label><input class="field" id="userName" placeholder="Enter your name"></div>
+            <div><label class="label">Verified Mobile / Email</label><input class="field" id="userContact" placeholder="Verified contact"></div>
+            <div>
+              <label class="label">Selected Study Stream *</label>
+              <select class="field" id="userStreamTrack">
+                <option value="ENGG">Engineering (GATE · IES · SSC JE/AE · RRB JE · BEU)</option>
+                <option value="GOVT">General Govt Exams (SSC CGL · CHSL · RRB NTPC)</option>
+                <option value="SCHOOL">School & Higher Ed (Class 6–12 · JEE · NEET · PhD)</option>
+              </select>
+            </div>
+            <div><label class="label">Target Exam</label><input class="field" id="userGoal" placeholder="e.g. GATE, IES, SSC JE"></div>
+            <div><label class="label">Branch / Stream</label><input class="field" id="userBranch" placeholder="e.g. Civil Engineering"></div>
+            <div><label class="label">State / City</label><input class="field" id="userState" placeholder="Enter your state"></div>
           </div>
-          <div><label class="label">Target Exam</label><input class="field" id="userGoal" placeholder="e.g. GATE, IES, SSC JE"></div>
-          <div><label class="label">Branch / Stream</label><input class="field" id="userBranch" placeholder="e.g. Civil Engineering"></div>
-          <div><label class="label">State / City</label><input class="field" id="userState" placeholder="Enter your state"></div>
+          <div class="actions">
+            <button class="primary" onclick="saveSettings();toggleEditProfilePanel(false)">Save Profile & Stream</button>
+            <button type="button" class="secondary" onclick="toggleEditProfilePanel(false)">Cancel</button>
+          </div>
         </div>
-        <button class="primary" onclick="saveSettings()">Save Profile & Stream</button>
       </div>
 
       <!-- PROGRESSIVE STREAK & DAILY 5 QUESTIONS CIRCULAR RINGS -->
@@ -1430,27 +1584,6 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
         <small class="muted" style="display:block;text-align:center;margin-top:4px">
           Rule: Days 1–10 → 30 min/day · Days 11–20 → 40 min/day · har 10 consistent din par +10 min badhega. Break hua to streak 0🔥 se restart!
         </small>
-      </div>
-
-      <!-- DIRECT APK DOWNLOAD LINK & INSTALL GUIDE -->
-      <div class="section"><h3>📲 Share Direct APK Link & Install Guide</h3></div>
-      <div class="appInstallBanner">
-        <b class="gold" style="font-size:15px">Direct Android APK & Web App Link</b>
-        <div class="shareLinkBox">
-          <span id="apkShareUrlText">https://keshav2814.github.io/Keshav-mentor/Keshav-Mentor.apk</span>
-          <button class="primary tiny" onclick="copyApkDirectLink()">Copy APK Link</button>
-        </div>
-        <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:9px;font-size:12.5px;line-height:1.55">
-          <b class="gold">📌 Mobile Mein APK Install Karne Ka Step:</b><br>
-          1. Upar diye gaye link par click karke <b>Keshav-Mentor.apk</b> download karein.<br>
-          2. Download complete hone par file kholein — agar phone mein <b>"Unusual data / Unknown source / Unsafe app"</b> ka popup aaye, to phir bhi <b>"Install anyway"</b> dabayein.<br>
-          3. Play Protect / Play Store verify kar dega aur aapke phone mein app safely install ho jayega.
-        </div>
-        <div class="actions" style="margin-top:10px">
-          <button class="primary" onclick="shareApkOnWhatsApp()">💬 Share APK on WhatsApp</button>
-          <button class="secondary" onclick="triggerNativeAppInstall()">📲 Install PWA</button>
-          <button class="secondary" onclick="checkForAppUpdates()">🔄 Sync Latest Updates</button>
-        </div>
       </div>
 
       <div class="card">
@@ -1949,7 +2082,7 @@ function openApkShareAndInstallModal(){
 }
 
 function getApkShareMessage(){
-  return `🎓 *KESHAV Personal Mentor (Official Android APK)*\nGATE, IES, SSC JE/AE, BEU, RRB, CGL & Class 6-PhD ki tayari ke liye best app!\n\n📥 *Direct APK Download Link:*\n${APK_DIRECT_LINK}\n\n📌 *Install Step:* Download ke baad APK par click karein -> agar "Unusual data" puchhe to bhi *Install* dabayein -> Play Store verify kar dega aur app install ho jayega!`;
+  return `🎓 *KESHAV Personal Mentor (Official Android APK)*\nBest app for self study — Focus Timer, 10-Day Progressive Streak, Daily 5 Questions, BEU/LNMU Portals, Zero-Repeat PYQ Mocks aur 5:00 AM Offline Alarm sab ek hi app mein!\n\n📥 *Direct APK Download Link:*\n${APK_DIRECT_LINK}\n\n📌 *Install Step:* Download ke baad APK par click karein -> agar "Unusual data" puchhe to bhi *Install* dabayein -> Play Store verify kar dega aur app install ho jayega!`;
 }
 
 function copyApkDirectLink(){
@@ -2600,7 +2733,7 @@ let publicPyqItems=[];
 let currentInternFilter='ALL';
 
 function switchUniverseMode(mode){
-  ['universe','mock','beu','intern'].forEach(m=>{
+  ['universe','mock','beu','lnmu','intern'].forEach(m=>{
     let btn=$('btnMode'+m.charAt(0).toUpperCase()+m.slice(1));
     if(btn)btn.classList.toggle('active',m===mode);
     let pane=$('exam'+m.charAt(0).toUpperCase()+m.slice(1)+'Pane');
@@ -2609,6 +2742,7 @@ function switchUniverseMode(mode){
   if(mode==='universe')renderEduUniverseStage();
   if(mode==='mock'){updateMockTopicsDropdown();renderGateArchiveGrid();pullPublicPyqsFromFirebase(false);}
   if(mode==='beu'){renderBeuCollegesDirectory();renderSavedResults();renderBeuSyllabus();}
+  if(mode==='lnmu'){renderSavedResults();}
   if(mode==='intern')renderInternshipPortal();
 }
 
@@ -2988,8 +3122,9 @@ function addSavedResultModal(){
   ],v=>{d.savedResults.push({id:Date.now(),...v,date:localDate()});renderSavedResults();toast('Result saved!');});
 }
 function renderSavedResults(){
-  let box=$('savedResultsList');if(!box)return;
-  box.innerHTML=(d.savedResults||[]).slice().reverse().map(r=>`<div class="item"><div class="grow"><b>🎓 ${esc(r.sem)} — <span class="gold">${esc(r.sgpa)}</span></b><small>Reg: ${esc(r.reg)} · ${esc(r.remark)}</small></div><button class="danger tiny" onclick="d.savedResults=d.savedResults.filter(x=>x.id!==${r.id});save();renderSavedResults()">×</button></div>`).join('')||'<div class="empty">No saved result cards yet.</div>';
+  let markup=(d.savedResults||[]).slice().reverse().map(r=>`<div class="item"><div class="grow"><b>🎓 ${esc(r.sem)} — <span class="gold">${esc(r.sgpa)}</span></b><small>Reg: ${esc(r.reg)} · ${esc(r.remark)}</small></div><button class="danger tiny" onclick="d.savedResults=d.savedResults.filter(x=>x.id!==${r.id});save();renderSavedResults()">×</button></div>`).join('')||'<div class="empty">No saved result cards yet.</div>';
+  if($('savedResultsList'))$('savedResultsList').innerHTML=markup;
+  if($('lnmuSavedResultsList'))$('lnmuSavedResultsList').innerHTML=markup;
 }
 
 function openUploadPyqModal(){
@@ -3242,7 +3377,7 @@ let alarmCustomAudioEl=null, alarmChallengeAns=0, lastTriggeredMinuteKey='';
 
 function openAlarmSectionDirect(){
   page('life');
-  setTimeout(()=>{let el=$('autonomousAlarmHub');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},80);
+  switchLifeTab('alarm');
 }
 
 function playSynthMelodyStep(ctx,mode,step){
@@ -3563,6 +3698,190 @@ function buildWeekDotsHtml(mode){
     html+=`<div class="weekDotItem"><span class="weekDotCircle ${done?'done':''} ${isToday?'today':''}">${done?'✓':''}</span><span>${labels[i]}</span></div>`;
   }
   return html;
+}
+
+
+// ============================================================================
+// EDIT PROFILE TOGGLE + LIFE / ALARM / SPIRITUAL (108 JAP + AMBIENT MUSIC)
+// ============================================================================
+function toggleEditProfilePanel(forceState){
+  let panel=$('editProfilePanel'),btn=$('toggleEditProfileBtn');
+  if(!panel)return;
+  let shouldShow=(typeof forceState==='boolean')?forceState:(panel.style.display==='none'||!panel.style.display);
+  panel.style.display=shouldShow?'block':'none';
+  if(btn)btn.textContent=shouldShow?'✕ Close':'✎ Edit Profile';
+}
+
+function switchLifeTab(tab){
+  ['life','alarm','spiritual'].forEach(t=>{
+    $('lifeTabBtn_'+t)?.classList.toggle('active',t===tab);
+  });
+  if($('lifePane_life'))$('lifePane_life').style.display=(tab==='life'?'block':'none');
+  if($('lifePane_alarm'))$('lifePane_alarm').style.display=(tab==='alarm'?'block':'none');
+  if(tab==='alarm')renderAlarmHub();
+  if(tab==='life' && $('diaryDate') && !$('diaryDate').value)$('diaryDate').value=localDate();
+}
+
+let spCount=0, spMala=0, spNaam='Radha Naam', spMusicOn=false, spAudioCtx=null, spGainNode=null, spOscList=[], spChimeTimer=null;
+function loadSpiritualState(){
+  try{
+    let saved=JSON.parse(localStorage.getItem('keshav_spiritual_v1')||'{}');
+    spCount=saved.count||0;
+    spMala=saved.mala||0;
+    spNaam=saved.naam||'Radha Naam';
+    if(saved.bgData){applySpiritualBg(saved.bgData);}
+  }catch(e){}
+  updateSpiritualUi();
+}
+function saveSpiritualState(bgDataOverride){
+  try{
+    let prev=JSON.parse(localStorage.getItem('keshav_spiritual_v1')||'{}');
+    let next={
+      count:spCount,
+      mala:spMala,
+      naam:spNaam,
+      bgData:(bgDataOverride!==undefined)?bgDataOverride:(prev.bgData||'')
+    };
+    localStorage.setItem('keshav_spiritual_v1',JSON.stringify(next));
+  }catch(e){}
+}
+function applySpiritualBg(dataUrl){
+  let el=$('spiritualFullPage');if(!el)return;
+  if(dataUrl){
+    el.style.backgroundImage=`url("${dataUrl}")`;
+    if($('spResetBgBtn'))$('spResetBgBtn').style.display='inline-flex';
+  }else{
+    el.style.backgroundImage='radial-gradient(circle at 50% 28%,#5c2208 0%,#2d0f0a 48%,#0f0708 100%)';
+    if($('spResetBgBtn'))$('spResetBgBtn').style.display='none';
+  }
+}
+function uploadSpiritualBg(ev){
+  let f=ev.target.files?.[0];if(!f)return;
+  if(f.size>6*1024*1024){toast('Max BG photo size 6 MB');return;}
+  let r=new FileReader();
+  r.onload=()=>{applySpiritualBg(r.result);saveSpiritualState(r.result);toast('Devotional background updated 🙏');};
+  r.readAsDataURL(f);
+}
+function resetSpiritualBg(){
+  applySpiritualBg('');
+  saveSpiritualState('');
+  toast('Default devotional background restored');
+}
+function updateSpiritualUi(){
+  if($('spActiveNaamLabel'))$('spActiveNaamLabel').textContent=spNaam;
+  if($('spCountDisplay'))$('spCountDisplay').textContent=String(spCount);
+  if($('spMalaCount'))$('spMalaCount').textContent=String(spMala);
+  if($('spMusicToggleBtn'))$('spMusicToggleBtn').textContent=spMusicOn?'🎵 Music: ON':'🎵 Music: OFF';
+}
+function openSpiritualPage(){
+  loadSpiritualState();
+  $('spiritualFullPage')?.classList.add('active');
+  switchLifeTab('life');
+}
+function closeSpiritualPage(){
+  $('spiritualFullPage')?.classList.remove('active');
+  stopSpiritualMusic();
+}
+function selectSpiritualNaam(name,btn){
+  spNaam=name;
+  document.querySelectorAll('#spNameChips .spChip').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  saveSpiritualState();
+  updateSpiritualUi();
+}
+function promptCustomSpiritualNaam(){
+  let val=prompt('Enter custom Naam / Mantra (e.g. Jai Hanuman, Om Sai Ram):',spNaam);
+  if(val && val.trim()){
+    spNaam=val.trim();
+    document.querySelectorAll('#spNameChips .spChip').forEach(b=>b.classList.remove('active'));
+    saveSpiritualState();
+    updateSpiritualUi();
+  }
+}
+function playSoftSpiritualChime(freq=528){
+  try{
+    if(!spAudioCtx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      spAudioCtx=new AC();
+    }
+    if(spAudioCtx.state==='suspended')spAudioCtx.resume().catch(()=>{});
+    let osc=spAudioCtx.createOscillator(),g=spAudioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(freq,spAudioCtx.currentTime);
+    g.gain.setValueAtTime(0.001,spAudioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.06,spAudioCtx.currentTime+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,spAudioCtx.currentTime+0.65);
+    osc.connect(g);g.connect(spAudioCtx.destination);
+    osc.start();osc.stop(spAudioCtx.currentTime+0.68);
+  }catch(e){}
+}
+function startSpiritualMusic(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!spAudioCtx)spAudioCtx=new AC();
+    if(spAudioCtx.state==='suspended')spAudioCtx.resume().catch(()=>{});
+    stopSpiritualMusicNodes();
+    spGainNode=spAudioCtx.createGain();
+    spGainNode.gain.setValueAtTime(0.001,spAudioCtx.currentTime);
+    spGainNode.gain.exponentialRampToValueAtTime(0.065,spAudioCtx.currentTime+1.2);
+    spGainNode.connect(spAudioCtx.destination);
+    // Warm natural tanpura-like drone (Sa - Pa - Sa - subtle harmonic)
+    [130.81,196.00,261.63,392.00].forEach((f,i)=>{
+      let o=spAudioCtx.createOscillator();
+      o.type=(i%2===0)?'sine':'triangle';
+      o.frequency.setValueAtTime(f,spAudioCtx.currentTime);
+      let og=spAudioCtx.createGain();
+      og.gain.value=(i===0?0.55:(i===1?0.3:0.12));
+      o.connect(og);og.connect(spGainNode);
+      o.start();
+      spOscList.push(o);
+    });
+    // Gentle periodic meditation bell chime
+    const notes=[523.25,587.33,659.25,523.25,392.00];
+    let ni=0;
+    spChimeTimer=setInterval(()=>{if(spMusicOn)playSoftSpiritualChime(notes[ni++%notes.length]);},4200);
+    spMusicOn=true;
+    updateSpiritualUi();
+  }catch(e){}
+}
+function stopSpiritualMusicNodes(){
+  if(spChimeTimer){clearInterval(spChimeTimer);spChimeTimer=null;}
+  spOscList.forEach(o=>{try{o.stop();o.disconnect();}catch(e){}});
+  spOscList=[];
+  if(spGainNode){try{spGainNode.disconnect();}catch(e){}spGainNode=null;}
+}
+function stopSpiritualMusic(){
+  spMusicOn=false;
+  stopSpiritualMusicNodes();
+  updateSpiritualUi();
+}
+function toggleSpiritualMusic(){
+  if(spMusicOn)stopSpiritualMusic();
+  else startSpiritualMusic();
+}
+function tapSpiritualCounter(){
+  spCount++;
+  triggerNativeHaptic(18);
+  let circ=$('spCountCircle');
+  if(circ){circ.classList.remove('pulseTap');void circ.offsetWidth;circ.classList.add('pulseTap');}
+  if(!spMusicOn && spCount===1)startSpiritualMusic();
+  if(spCount>=108){
+    spMala++;
+    spCount=0;
+    triggerNativeHaptic(90);
+    playSoftSpiritualChime(659.25);
+    setTimeout(()=>playSoftSpiritualChime(783.99),220);
+    toast(`🙏 Radhe Radhe! 1 Mala (108) "${spNaam}" Poora Hua! Total Mala: ${spMala}`);
+    speakNaturalIndianHindi(`Radhe Radhe! Aapki ${spMala} mala ${spNaam} poori ho gayi hai.`);
+  }
+  saveSpiritualState();
+  updateSpiritualUi();
+}
+function resetSpiritualCount(){
+  spCount=0;saveSpiritualState();updateSpiritualUi();
+  toast('Count reset to 0');
 }
 
 function updateStreakHeaderAndRings(){
@@ -3899,7 +4218,7 @@ function page(id){
   if(id==='universehub'){renderEduUniverseStage();renderBeuCollegesDirectory();renderSavedResults();renderBeuSyllabus();updateMockTopicsDropdown();renderGateArchiveGrid();pullPublicPyqsFromFirebase(false);renderInternshipPortal();}
   if(id==='gurupage'){renderGuruPage();}
   if(id==='groups'){d.groups.forEach(g=>pullLiveGroupFromFirebase(g.id))}
-  if(id==='life')renderAlarmHub();
+  if(id==='life'){renderAlarmHub();if($('diaryDate')&&!$('diaryDate').value)$('diaryDate').value=localDate();}
 }
 function dateText(x=localDate()){return new Date(x+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
 function fmt(sec){let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return `${h}h ${m}m`}
@@ -4258,10 +4577,11 @@ function render(){
   $('userGoal').value=d.goal||'';$('userBranch').value=d.branch||'';$('userState').value=d.state||'';
   $('themeSelect').value=d.theme||'dark';$('soundPrefSelect').value=d.soundPref||'on';$('target').value=d.target||6;
   if($('geminiApiKeyInp'))$('geminiApiKeyInp').value=d.geminiApiKey||'';
+  if($('diaryDate')&&!$('diaryDate').value)$('diaryDate').value=localDate();
   updateNotifBadge();renderAlarmHub();evaluateStreakProgress(true);
 }
 
-$('planDate').value=localDate();
+$('planDate').value=localDate();if($('diaryDate'))$('diaryDate').value=localDate();
 applyTheme();render();applySubjectAutoTune(subject);updateMockTopicsDropdown();showClock();recoverPersistentData();if($('homeBansuriBanner'))$('homeBansuriBanner').style.display='block';checkAutonomousAlarmsNow();
 (function(){
   let secObj=defaultCourseCatalog.GATE;
