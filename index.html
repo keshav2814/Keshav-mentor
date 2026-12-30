@@ -4640,6 +4640,415 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
   })();
 </script>
 <!-- ================= HISAB KITAB PRO v3 END ================= -->
+<!-- ===== KPM SOCIAL & ADDICT LINK GUARD START ===== -->
+<style>
+  #kpm-guard-fab {
+    position: fixed;
+    bottom: 82px;
+    right: 16px;
+    z-index: 99990;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #fbbf24;
+    border: 1.5px solid #fbbf24;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .kpm-guard-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(5, 10, 22, 0.96);
+    backdrop-filter: blur(8px);
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .kpm-guard-box {
+    width: 100%;
+    max-width: 390px;
+    background: #0b1222;
+    border: 1.5px solid #fbbf24;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+  }
+  .kpm-guard-title {
+    margin: 0 0 6px;
+    color: #fbbf24;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .kpm-guard-sub {
+    margin: 0 0 14px;
+    color: #94a3b8;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .kpm-guard-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kpm-guard-input {
+    flex: 1;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+  }
+  .kpm-guard-input:focus {
+    border-color: #fbbf24;
+  }
+  .kpm-btn-gold {
+    background: #fbbf24;
+    color: #090d16;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .kpm-btn-green {
+    background: #22c55e;
+    color: #052e16;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+  }
+  .kpm-btn-ghost {
+    background: transparent;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+  }
+  .kpm-list {
+    max-height: 150px;
+    overflow-y: auto;
+    margin: 10px 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kpm-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111b33;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    word-break: break-all;
+  }
+  .kpm-del-btn {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+  .kpm-toggle-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111b33;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'kpm_guard_links_v1';
+  const STATE_KEY = 'kpm_guard_enabled_v1';
+  const PIN_KEY = 'kpm_guard_pin_v1';
+
+  const DEFAULT_BLOCKED = [
+    'instagram.com',
+    'facebook.com',
+    'fb.com',
+    'fb.watch',
+    'threads.net',
+    'snapchat.com',
+    'youtube.com/shorts',
+    'youtu.be/shorts'
+  ];
+
+  let pendingBlockedHref = '';
+
+  function isGuardEnabled() {
+    const val = localStorage.getItem(STATE_KEY);
+    return val === null ? true : val === 'true';
+  }
+
+  function getSavedLinks() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(saved) && saved.length ? saved : [...DEFAULT_BLOCKED];
+    } catch (_) {
+      return [...DEFAULT_BLOCKED];
+    }
+  }
+
+  function saveLinks(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function getPin() {
+    return localStorage.getItem(PIN_KEY) || '1234';
+  }
+
+  function matchesBlocked(url) {
+    if (!isGuardEnabled() || !url) return false;
+    const clean = url.toLowerCase().trim();
+    if (!clean.startsWith('http') && !clean.includes('.com') && !clean.includes('.net') && !clean.includes('.be')) {
+      return false;
+    }
+    return getSavedLinks().some(rule => clean.includes(rule.toLowerCase().trim()));
+  }
+
+  function buildUI() {
+    if (document.getElementById('kpm-guard-fab')) return;
+
+    const fab = document.createElement('button');
+    fab.id = 'kpm-guard-fab';
+    fab.type = 'button';
+    fab.innerHTML = '🛡️ Link Guard';
+    fab.onclick = openControlPanel;
+
+    const controlModal = document.createElement('div');
+    controlModal.id = 'kpm-control-modal';
+    controlModal.className = 'kpm-guard-overlay';
+    controlModal.innerHTML = `
+      <div class="kpm-guard-box">
+        <h3 class="kpm-guard-title">🛡️ Social & Addict Link Guard</h3>
+        <p class="kpm-guard-sub">Yahan add kiye gaye links ya social media profiles click karne par tab tak block rahenge jab tak PIN daalkar unblock na karein.</p>
+
+        <div class="kpm-toggle-bar">
+          <span>Link Blocker Status</span>
+          <button id="kpm-toggle-btn" type="button" class="kpm-btn-gold" style="padding:6px 12px;"></button>
+        </div>
+
+        <div class="kpm-guard-row">
+          <input id="kpm-new-link" class="kpm-guard-input" type="text" placeholder="instagram.com/username ya link..." />
+          <button id="kpm-add-btn" type="button" class="kpm-btn-gold">Lock</button>
+        </div>
+
+        <div class="kpm-guard-row">
+          <input id="kpm-pin-input" class="kpm-guard-input" type="password" maxlength="6" placeholder="New PIN (Default: 1234)" />
+          <button id="kpm-save-pin-btn" type="button" class="kpm-btn-gold">Set PIN</button>
+        </div>
+
+        <div style="font-size:12px;color:#fbbf24;font-weight:700;">Blocked Links & Profiles:</div>
+        <div id="kpm-blocked-list" class="kpm-list"></div>
+
+        <button id="kpm-close-control" type="button" class="kpm-btn-ghost">Close</button>
+      </div>
+    `;
+
+    const lockModal = document.createElement('div');
+    lockModal.id = 'kpm-lock-modal';
+    lockModal.className = 'kpm-guard-overlay';
+    lockModal.innerHTML = `
+      <div class="kpm-guard-box" style="text-align:center;">
+        <h3 class="kpm-guard-title">🚫 Distraction Link Blocked</h3>
+        <p id="kpm-locked-url-label" class="kpm-guard-sub" style="word-break:break-all;color:#cbd5e1;"></p>
+        <input id="kpm-unlock-pin" class="kpm-guard-input" type="password" placeholder="Unblock ke liye PIN dalein (1234)" style="width:100%;text-align:center;margin-bottom:10px;" />
+        <button id="kpm-confirm-unlock" type="button" class="kpm-btn-green">Unblock & Open Once</button>
+        <button id="kpm-permanent-unblock" type="button" class="kpm-btn-gold" style="width:100%;margin-top:8px;">PIN Se Guard OFF Karein</button>
+        <button id="kpm-stay-focused" type="button" class="kpm-btn-ghost">Stay Focused (Go Back)</button>
+      </div>
+    `;
+
+    document.body.appendChild(fab);
+    document.body.appendChild(controlModal);
+    document.body.appendChild(lockModal);
+
+    document.getElementById('kpm-toggle-btn').onclick = function () {
+      const next = !isGuardEnabled();
+      if (!next) {
+        const entered = prompt('Guard OFF karne ke liye PIN dalein:');
+        if (entered !== getPin()) {
+          alert('Galat PIN! Guard abhi bhi ON hai.');
+          return;
+        }
+      }
+      localStorage.setItem(STATE_KEY, String(next));
+      renderControlState();
+    };
+
+    document.getElementById('kpm-add-btn').onclick = function () {
+      const input = document.getElementById('kpm-new-link');
+      const val = input.value.trim().toLowerCase().replace(/^https?:\/\//, '');
+      if (!val) return;
+      const list = getSavedLinks();
+      if (!list.includes(val)) {
+        list.unshift(val);
+        saveLinks(list);
+      }
+      input.value = '';
+      renderControlState();
+    };
+
+    document.getElementById('kpm-save-pin-btn').onclick = function () {
+      const newPin = document.getElementById('kpm-pin-input').value.trim();
+      if (newPin.length < 4) {
+        alert('Kam se kam 4 digit ka PIN dalein.');
+        return;
+      }
+      localStorage.setItem(PIN_KEY, newPin);
+      document.getElementById('kpm-pin-input').value = '';
+      alert('Naya PIN save ho gaya!');
+    };
+
+    document.getElementById('kpm-close-control').onclick = function () {
+      controlModal.style.display = 'none';
+    };
+
+    document.getElementById('kpm-confirm-unlock').onclick = function () {
+      const pinVal = document.getElementById('kpm-unlock-pin').value.trim();
+      if (pinVal !== getPin()) {
+        alert('Galat PIN! Link locked rahega.');
+        return;
+      }
+      document.getElementById('kpm-unlock-pin').value = '';
+      lockModal.style.display = 'none';
+      if (pendingBlockedHref) {
+        const target = pendingBlockedHref;
+        pendingBlockedHref = '';
+        window.open(target, '_blank', 'noopener');
+      }
+    };
+
+    document.getElementById('kpm-permanent-unblock').onclick = function () {
+      const pinVal = document.getElementById('kpm-unlock-pin').value.trim();
+      if (pinVal !== getPin()) {
+        alert('Galat PIN!');
+        return;
+      }
+      localStorage.setItem(STATE_KEY, 'false');
+      document.getElementById('kpm-unlock-pin').value = '';
+      lockModal.style.display = 'none';
+      alert('Link Guard OFF kar diya gaya hai.');
+    };
+
+    document.getElementById('kpm-stay-focused').onclick = function () {
+      document.getElementById('kpm-unlock-pin').value = '';
+      lockModal.style.display = 'none';
+      pendingBlockedHref = '';
+    };
+  }
+
+  function renderControlState() {
+    const enabled = isGuardEnabled();
+    const toggleBtn = document.getElementById('kpm-toggle-btn');
+    if (toggleBtn) {
+      toggleBtn.textContent = enabled ? 'ON (Active)' : 'OFF';
+      toggleBtn.style.background = enabled ? '#22c55e' : '#64748b';
+      toggleBtn.style.color = '#052e16';
+    }
+    const listBox = document.getElementById('kpm-blocked-list');
+    if (!listBox) return;
+    const links = getSavedLinks();
+    listBox.innerHTML = '';
+    links.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'kpm-list-item';
+      row.innerHTML = `<span>${item}</span>`;
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'kpm-del-btn';
+      del.textContent = 'Unblock';
+      del.onclick = function () {
+        const entered = prompt('Is link ko list se hatane ke liye PIN dalein:');
+        if (entered !== getPin()) {
+          alert('Galat PIN!');
+          return;
+        }
+        const updated = getSavedLinks().filter((_, i) => i !== idx);
+        saveLinks(updated);
+        renderControlState();
+      };
+      row.appendChild(del);
+      listBox.appendChild(row);
+    });
+  }
+
+  function openControlPanel() {
+    buildUI();
+    renderControlState();
+    document.getElementById('kpm-control-modal').style.display = 'flex';
+  }
+
+  function showBlockedModal(href) {
+    buildUI();
+    pendingBlockedHref = href;
+    document.getElementById('kpm-locked-url-label').textContent = 'Blocked URL: ' + href;
+    document.getElementById('kpm-lock-modal').style.display = 'flex';
+  }
+
+  // Intercept <a> link clicks anywhere in the app
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (matchesBlocked(href)) {
+      e.preventDefault();
+      e.stopPropagation();
+      showBlockedModal(href);
+    }
+  }, true);
+
+  // Intercept programmatic window.open calls
+  const origOpen = window.open;
+  window.open = function (url, target, features) {
+    if (typeof url === 'string' && matchesBlocked(url)) {
+      showBlockedModal(url);
+      return null;
+    }
+    return origOpen.apply(this, arguments);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildUI);
+  } else {
+    buildUI();
+  }
+})();
+</script>
+<!-- ===== KPM SOCIAL & ADDICT LINK GUARD END ===== -->
 
 </body>
 </html>
