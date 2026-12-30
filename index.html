@@ -4287,5 +4287,359 @@ if(active&&active.running&&active.focusStartTs){subject=active.subject||subject;
 window.addEventListener('pagehide',()=>{if(running){syncWallClockElapsed();persistActive()}try{localStorage.setItem(DATA_KEY,JSON.stringify(d));localStorage.setItem(META_KEY,String(Date.now()))}catch(e){}});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+  <!-- ================= HISAB KITAB PRO v3 (AUTO-OVERRIDE - NO EDIT NEEDED) ================= -->
+<div id="hkProV3Overlay" style="display:none; position:fixed; inset:0; z-index:999999; background:#070d17; color:#f1f5f9; font-family:'Segoe UI',Roboto,sans-serif; overflow-y:auto; padding:12px; box-sizing:border-box;">
+  <style>
+    #hkProV3Overlay * { box-sizing: border-box; }
+    .hk3-wrap { max-width: 480px; margin: 0 auto; padding-bottom: 40px; }
+    .hk3-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; background: #0d1626; padding: 10px 12px; border-radius: 14px; border: 1px solid #1e293b; }
+    .hk3-btn { background: #10b981; color: #041c13; border: none; padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .hk3-btn:active { transform: scale(0.98); }
+    .hk3-btn-sm { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .hk3-card { background: #10192b; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .hk3-role-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #0b1220; padding: 5px; border-radius: 12px; border: 1px solid #1e293b; margin-bottom: 12px; }
+    .hk3-role-btn { background: transparent; color: #94a3b8; border: none; padding: 9px 4px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .hk3-role-btn.active { background: #10b981; color: #041c13; }
+    .hk3-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+    .hk3-tabs::-webkit-scrollbar { display: none; }
+    .hk3-tab { white-space: nowrap; background: #10192b; color: #94a3b8; border: 1px solid #1e293b; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .hk3-tab.active { background: #10b981; color: #041c13; border-color: #10b981; }
+    .hk3-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .hk3-stat-box { background: #10192b; border: 1px solid #1e293b; border-radius: 14px; padding: 12px; }
+    .hk3-lbl { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .hk3-val { font-size: 20px; font-weight: 800; }
+    .hk3-input, .hk3-select { width: 100%; background: #080e1a; border: 1px solid #334155; color: #f8fafc; padding: 11px; border-radius: 10px; font-size: 14px; margin-bottom: 10px; outline: none; }
+    .hk3-input:focus, .hk3-select:focus { border-color: #10b981; }
+    .hk3-modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; justify-content: center; align-items: flex-end; z-index: 1000000; padding: 10px; }
+    .hk3-modal { background: #10192b; border: 1px solid #334155; width: 100%; max-width: 460px; border-radius: 18px; padding: 16px; }
+    .hk3-tx { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #1e293b; }
+    .hk3-tx:last-child { border-bottom: none; }
+  </style>
+
+  <div class="hk3-wrap">
+    <!-- Top Header -->
+    <div class="hk3-header">
+      <button class="hk3-btn-sm" onclick="hk3CloseApp()">← Squads</button>
+      <div style="text-align:center;">
+        <div style="font-weight:800; color:#10b981; font-size:15px;">💰 HISAB KITAB PRO</div>
+        <div style="font-size:10px; color:#94a3b8;">Offline Sync • Clean Mode</div>
+      </div>
+      <div style="display:flex; gap:5px;">
+        <button class="hk3-btn-sm" onclick="hk3ToggleHide()">👁️ <span id="hk3HideLbl">Hide</span></button>
+      </div>
+    </div>
+
+    <!-- Role Selector: Student / Employee / Unemployed -->
+    <div class="hk3-role-bar">
+      <button class="hk3-role-btn active" id="hk3Role_student" onclick="hk3SetRole('student')">🎓 Student</button>
+      <button class="hk3-role-btn" id="hk3Role_employee" onclick="hk3SetRole('employee')">💼 Employee</button>
+      <button class="hk3-role-btn" id="hk3Role_unemployed" onclick="hk3SetRole('unemployed')">🏠 Unemployed</button>
+    </div>
+
+    <!-- Employee Total Salary Input (Sirf Employee select karne par khulega) -->
+    <div id="hk3SalaryPanel" class="hk3-card" style="display:none; border-color:#38bdf8; background:#0b172a;">
+      <div style="font-size:12px; color:#38bdf8; font-weight:700; margin-bottom:6px;">💼 Total Monthly Salary (₹) — Optional</div>
+      <div style="display:flex; gap:8px;">
+        <input type="number" id="hk3SalaryInput" class="hk3-input" placeholder="Jaise: 25000 (Default ₹0)" style="margin-bottom:0;">
+        <button class="hk3-btn" style="background:#38bdf8; white-space:nowrap;" onclick="hk3SaveSalary()">Set Salary</button>
+      </div>
+    </div>
+
+    <!-- Scrollable Navigation Tabs -->
+    <div class="hk3-tabs">
+      <button class="hk3-tab active" onclick="hk3SwitchTab('dash', this)">📊 Dashboard</button>
+      <button class="hk3-tab" onclick="hk3SwitchTab('history', this)">🧾 All Hisab</button>
+      <button class="hk3-tab" onclick="hk3SwitchTab('group', this)">👥 Group Split</button>
+    </div>
+
+    <!-- TAB 1: MAIN DASHBOARD -->
+    <div id="hk3View_dash">
+      <div class="hk3-grid-2">
+        <div class="hk3-stat-box">
+          <div class="hk3-lbl">Total Balance (INR)</div>
+          <div class="hk3-val" id="hk3BalVal" style="color:#10b981;">₹0</div>
+        </div>
+        <div class="hk3-stat-box">
+          <div class="hk3-lbl">Today's Spending</div>
+          <div class="hk3-val" id="hk3TodayVal" style="color:#f43f5e;">₹0</div>
+        </div>
+        <div class="hk3-stat-box">
+          <div class="hk3-lbl" id="hk3IncTitle">Optional Income</div>
+          <div class="hk3-val" id="hk3IncVal" style="color:#38bdf8;">₹0</div>
+        </div>
+        <div class="hk3-stat-box">
+          <div class="hk3-lbl">Total Expenses</div>
+          <div class="hk3-val" id="hk3ExpVal" style="color:#fbbf24;">₹0</div>
+        </div>
+      </div>
+
+      <!-- Primary Action Buttons (Form sirf inko dabane par khulega) -->
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <button class="hk3-btn" style="flex:2; padding:13px; font-size:15px;" onclick="hk3OpenModal('expense')">➕ Add Expense</button>
+        <button class="hk3-btn-sm" style="flex:1; border-color:#38bdf8; color:#38bdf8; font-size:13px;" onclick="hk3OpenModal('income')">+ Add Income</button>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="hk3-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:14px;">Recent Hisab</strong>
+          <span style="font-size:11px; color:#94a3b8;" id="hk3Count">0 entries</span>
+        </div>
+        <div id="hk3RecentList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ALL HISAB HISTORY -->
+    <div id="hk3View_history" style="display:none;">
+      <div class="hk3-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:14px;">Complete Transaction History</strong>
+          <button class="hk3-btn-sm" style="color:#f43f5e; border-color:#f43f5e;" onclick="hk3ResetAll()">Reset ₹0</button>
+        </div>
+        <div id="hk3FullList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: GROUP SPLIT -->
+    <div id="hk3View_group" style="display:none;">
+      <div class="hk3-card">
+        <strong style="font-size:14px; display:block; margin-bottom:8px;">👥 Quick Bill Split (Doston ke saath)</strong>
+        <input type="number" id="hk3SplitAmt" class="hk3-input" placeholder="Total Bill Amount (₹)">
+        <input type="number" id="hk3SplitPeople" class="hk3-input" placeholder="Kitne log hain? (e.g. 4)">
+        <button class="hk3-btn" style="width:100%;" onclick="hk3CalcSplit()">Calculate Per Person</button>
+        <div id="hk3SplitRes" style="margin-top:10px; font-weight:700; color:#10b981; text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL (Sirf "+ Add Expense" ya "+ Add Income" par khulega) -->
+  <div class="hk3-modal-bg" id="hk3Modal">
+    <div class="hk3-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong id="hk3ModalTitle" style="font-size:16px; color:#10b981;">➕ Add Expense</strong>
+        <button onclick="hk3CloseModal()" style="background:none; border:none; color:#94a3b8; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <input type="hidden" id="hk3TxType" value="expense">
+
+      <label class="hk3-lbl">Amount (₹) *</label>
+      <input type="number" id="hk3Amt" class="hk3-input" placeholder="Kitne rupaye?">
+
+      <label class="hk3-lbl">Category</label>
+      <select id="hk3Cat" class="hk3-select">
+        <option value="Food & Nashta">🍔 Food & Nashta</option>
+        <option value="Study & Books">📚 Study & Books</option>
+        <option value="Travel & Auto">🚌 Travel & Auto</option>
+        <option value="Room & Rent">🏠 Room & Rent</option>
+        <option value="Recharge & Bills">📱 Recharge & Bills</option>
+        <option value="Other">⚡ Other</option>
+      </select>
+
+      <label class="hk3-lbl">Payment Mode</label>
+      <select id="hk3Mode" class="hk3-select">
+        <option value="UPI">UPI</option>
+        <option value="Cash Wallet">Cash Wallet</option>
+        <option value="Bank / Card">Bank / Card</option>
+      </select>
+
+      <label class="hk3-lbl">Note (Optional)</label>
+      <input type="text" id="hk3Note" class="hk3-input" placeholder="Kis kaam ke liye? (Optional)">
+
+      <div style="display:flex; gap:10px;">
+        <button class="hk3-btn-sm" style="flex:1; padding:12px;" onclick="hk3CloseModal()">Cancel</button>
+        <button class="hk3-btn" id="hk3SaveBtn" style="flex:2;" onclick="hk3SaveTx()">+ Save Expense ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Default State: Sab ₹0
+  let hk3Data = JSON.parse(localStorage.getItem('keshav_hk_v3')) || {
+    role: 'student',
+    income: 0,
+    hidden: false,
+    txs: []
+  };
+
+  function hk3OpenApp() {
+    document.getElementById('hkProV3Overlay').style.display = 'block';
+    hk3Render();
+  }
+
+  function hk3CloseApp() {
+    document.getElementById('hkProV3Overlay').style.display = 'none';
+  }
+
+  function hk3SetRole(role) {
+    hk3Data.role = role;
+    hk3Save();
+    hk3Render();
+  }
+
+  function hk3SaveSalary() {
+    const val = parseFloat(document.getElementById('hk3SalaryInput').value);
+    hk3Data.income = (!isNaN(val) && val >= 0) ? val : 0;
+    document.getElementById('hk3SalaryInput').value = '';
+    hk3Save();
+    hk3Render();
+  }
+
+  function hk3ToggleHide() {
+    hk3Data.hidden = !hk3Data.hidden;
+    hk3Save();
+    hk3Render();
+  }
+
+  function hk3SwitchTab(tab, btn) {
+    ['dash', 'history', 'group'].forEach(t => {
+      document.getElementById('hk3View_' + t).style.display = (t === tab) ? 'block' : 'none';
+    });
+    document.querySelectorAll('.hk3-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function hk3OpenModal(type) {
+    document.getElementById('hk3TxType').value = type;
+    const isInc = (type === 'income');
+    document.getElementById('hk3ModalTitle').innerText = isInc ? '💰 Add Income (Optional)' : '➕ Add Expense';
+    document.getElementById('hk3ModalTitle').style.color = isInc ? '#38bdf8' : '#10b981';
+    document.getElementById('hk3SaveBtn').innerText = isInc ? '+ Save Income ✓' : '+ Save Expense ✓';
+    document.getElementById('hk3SaveBtn').style.background = isInc ? '#38bdf8' : '#10b981';
+    document.getElementById('hk3Amt').value = '';
+    document.getElementById('hk3Note').value = '';
+    document.getElementById('hk3Modal').style.display = 'flex';
+  }
+
+  function hk3CloseModal() {
+    document.getElementById('hk3Modal').style.display = 'none';
+  }
+
+  function hk3SaveTx() {
+    const type = document.getElementById('hk3TxType').value;
+    const amt = parseFloat(document.getElementById('hk3Amt').value);
+    const cat = document.getElementById('hk3Cat').value;
+    const mode = document.getElementById('hk3Mode').value;
+    const note = document.getElementById('hk3Note').value.trim();
+
+    if (isNaN(amt) || amt <= 0) {
+      alert('Kripya sahi amount daalein!');
+      return;
+    }
+
+    if (type === 'income') hk3Data.income += amt;
+
+    const todayStr = new Date().toLocaleDateString('en-IN');
+    hk3Data.txs.unshift({
+      id: Date.now(),
+      type,
+      amt,
+      cat: type === 'income' ? 'Income / Pocket Money' : cat,
+      mode,
+      note,
+      date: todayStr
+    });
+
+    hk3Save();
+    hk3CloseModal();
+    hk3Render();
+  }
+
+  function hk3DelTx(id) {
+    const item = hk3Data.txs.find(x => x.id === id);
+    if (!item) return;
+    if (item.type === 'income') hk3Data.income = Math.max(0, hk3Data.income - item.amt);
+    hk3Data.txs = hk3Data.txs.filter(x => x.id !== id);
+    hk3Save();
+    hk3Render();
+  }
+
+  function hk3ResetAll() {
+    if (confirm('Kya aap sab ₹0 reset karna chahte hain?')) {
+      hk3Data = { role: 'student', income: 0, hidden: false, txs: [] };
+      hk3Save();
+      hk3Render();
+    }
+  }
+
+  function hk3CalcSplit() {
+    const total = parseFloat(document.getElementById('hk3SplitAmt').value);
+    const ppl = parseInt(document.getElementById('hk3SplitPeople').value);
+    if (isNaN(total) || isNaN(ppl) || ppl <= 0) return;
+    document.getElementById('hk3SplitRes').innerText = 'Har ek ka hissa: ₹' + (total / ppl).toFixed(2);
+  }
+
+  function hk3Save() {
+    localStorage.setItem('keshav_hk_v3', JSON.stringify(hk3Data));
+  }
+
+  function hk3Render() {
+    ['student', 'employee', 'unemployed'].forEach(r => {
+      document.getElementById('hk3Role_' + r).classList.toggle('active', hk3Data.role === r);
+    });
+    document.getElementById('hk3SalaryPanel').style.display = (hk3Data.role === 'employee') ? 'block' : 'none';
+    document.getElementById('hk3IncTitle').innerText = (hk3Data.role === 'employee') ? 'Total Salary / Income' : 'Optional Income';
+
+    const todayStr = new Date().toLocaleDateString('en-IN');
+    const totalExp = hk3Data.txs.filter(x => x.type === 'expense').reduce((s, x) => s + x.amt, 0);
+    const todayExp = hk3Data.txs.filter(x => x.type === 'expense' && x.date === todayStr).reduce((s, x) => s + x.amt, 0);
+    const bal = hk3Data.income - totalExp;
+
+    const fmt = (n) => hk3Data.hidden ? '₹••••' : '₹' + n.toLocaleString('en-IN');
+    document.getElementById('hk3BalVal').innerText = fmt(bal);
+    document.getElementById('hk3BalVal').style.color = bal < 0 ? '#f43f5e' : '#10b981';
+    document.getElementById('hk3TodayVal').innerText = fmt(todayExp);
+    document.getElementById('hk3IncVal').innerText = fmt(hk3Data.income);
+    document.getElementById('hk3ExpVal').innerText = fmt(totalExp);
+    document.getElementById('hk3HideLbl').innerText = hk3Data.hidden ? 'Show' : 'Hide';
+    document.getElementById('hk3Count').innerText = hk3Data.txs.length + ' entries';
+
+    const buildHTML = (arr) => {
+      if (arr.length === 0) return '<p style="text-align:center; color:#64748b; font-size:12px; padding:12px 0;">Abhi koi entry nahi hai (Default ₹0).<br><b>➕ Add Expense</b> dabakar shuru karein.</p>';
+      return arr.map(t => `
+        <div class="hk3-tx">
+          <div>
+            <div style="font-weight:600; font-size:13px;">${t.cat}</div>
+            <div style="font-size:11px; color:#94a3b8;">${t.date} • ${t.mode} ${t.note ? '• ' + t.note : ''}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="font-size:13px; color:${t.type==='income'?'#38bdf8':'#f43f5e'};">${t.type==='income'?'+':'-'}${fmt(t.amt)}</strong>
+            <button onclick="hk3DelTx(${t.id})" style="background:none; border:none; color:#64748b; cursor:pointer;">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    };
+
+    document.getElementById('hk3RecentList').innerHTML = buildHTML(hk3Data.txs.slice(0, 5));
+    document.getElementById('hk3FullList').innerHTML = buildHTML(hk3Data.txs);
+  }
+
+  // AUTO-INTERCEPTOR: Purane Hisab Kitab button/function ko automatically is naye UI se jod dega
+  (function() {
+    const hookOldFunctions = () => {
+      ['openHisabKitab', 'showHisabKitab', 'openHK', 'initHisabKitab'].forEach(fn => {
+        if (typeof window[fn] === 'function' && !window[fn]._hk3Patched) {
+          window[fn] = function() { hk3OpenApp(); };
+          window[fn]._hk3Patched = true;
+        }
+      });
+    };
+    hookOldFunctions();
+    setInterval(hookOldFunctions, 1000);
+
+    document.addEventListener('click', function(e) {
+      const target = e.target.closest('button, div, a, li');
+      if (target && !target.closest('#hkProV3Overlay')) {
+        const txt = (target.innerText || '').toLowerCase();
+        if (txt.includes('hisab kitab') && txt.length < 40) {
+          e.preventDefault();
+          e.stopPropagation();
+          hk3OpenApp();
+        }
+      }
+    }, true);
+  })();
+</script>
+<!-- ================= HISAB KITAB PRO v3 END ================= -->
+
 </body>
 </html>
