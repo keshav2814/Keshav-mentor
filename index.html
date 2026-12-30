@@ -4247,8 +4247,8 @@ let r=new FileReader();r.onload=()=>{d.hk.receipts.unshift({name:f.name,date:loc
 };
 window.hkExportCSV=function(){
 let rows=[['Date','Time','Type','Category','Subcategory','Amount_INR','Payment','Note'],...d.hk.tx.map(t=>[t.date,t.time,t.type,t.category,t.subcat||'',t.amount,t.payMethod||'',(t.note||'').replace(/,/g,' ')])];
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('
-')],{type:'text/csv'}));a.download='Hisab-Kitab-Report.csv';a.click();
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='Hisab-Kitab-Report.csv';a.click();
+  
 };
 window.hkBackupJson=function(){
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([btoa(unescape(encodeURIComponent(JSON.stringify(d.hk))))],{type:'text/plain'}));a.download='Hisab-Kitab-Encrypted-Backup.txt';a.click();
