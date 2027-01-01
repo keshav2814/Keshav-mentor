@@ -5049,6 +5049,162 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 })();
 </script>
 <!-- ===== KPM SOCIAL & ADDICT LINK GUARD END ===== -->
+<!-- === ROYAL NEW YEAR 2027 & WELCOME SPLASH (3.5 SEC AUTO-CLOSE) === -->
+<style>
+  #ny2027-royal-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: radial-gradient(circle at top, #0f1c3f 0%, #050914 75%, #02040a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    overflow: hidden;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+
+  #ny2027-royal-splash.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ny-glow-ring {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.45), inset 0 0 18px rgba(57, 255, 20, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    animation: nyPulse 1.8s infinite alternate;
+  }
+
+  .ny-year-badge {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff3a1, #ffd700, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+
+  .ny-radhe {
+    color: #39ff14;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+  }
+
+  .ny-title {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(to right, #ffd700, #fff8dc, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 4px 0 10px;
+    line-height: 1.2;
+  }
+
+  .ny-welcome-user {
+    color: #e2e8f0;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .ny-welcome-user span {
+    color: #ffd700;
+  }
+
+  .ny-wish-box {
+    background: rgba(15, 28, 63, 0.7);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 16px;
+    padding: 16px 20px;
+    max-width: 340px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    margin-bottom: 24px;
+  }
+
+  .ny-wish-text {
+    color: #cbd5e1;
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .ny-wish-text strong {
+    color: #39ff14;
+  }
+
+  .ny-loader-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .ny-loader-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffd700, #39ff14);
+    animation: nyLoad 3.5s linear forwards;
+  }
+
+  @keyframes nyPulse {
+    from { transform: scale(0.96); }
+    to { transform: scale(1.04); }
+  }
+
+  @keyframes nyLoad {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+</style>
+
+<div id="ny2027-royal-splash">
+  <div class="ny-glow-ring">
+    <div class="ny-year-badge">2027</div>
+  </div>
+  <div class="ny-radhe">🙏 Radhe Radhe 🙏</div>
+  <h1 class="ny-title">Happy New Year 2027</h1>
+  <div class="ny-welcome-user">Welcome Back, <span>Keshav</span>!</div>
+
+  <div class="ny-wish-box">
+    <p class="ny-wish-text">
+      Naya Saal, Nayi Umeed aur Naya Josh! ✨<br>
+      Is saal aapke har sapne poore hon — <strong>GATE, SSC JE &amp; RRB JE</strong> mein shandaar safalta mile.
+    </p>
+  </div>
+
+  <div class="ny-loader-bar">
+    <div class="ny-loader-fill"></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const splash = document.getElementById('ny2027-royal-splash');
+    if (!splash) return;
+    // 3.5 second baad smoothly fade-out hokar dashboard dikhayega
+    setTimeout(() => {
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.remove(), 750);
+    }, 3500);
+  })();
+</script>
+<!-- === END ROYAL NEW YEAR SPLASH === -->
 
 </body>
 </html>
