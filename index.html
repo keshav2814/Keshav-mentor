@@ -3768,8 +3768,8 @@ window.sealNgFutureLetter=function(){let dt=$('ngLetDate').value||localDate(30),
 window.printNgCertificate=function(){
 let totalHrs=(d.sessions.reduce((a,x)=>a+(+x.sec||0),0)/3600).toFixed(1);
 let w=window.open('','_blank');if(!w)return;
-w.document.write('<html><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #00e5ff;margin:20px"><h1 style="color:#0284c7">KESHAV PERSONAL MENTOR</h1><h2>CERTIFICATE OF EXCELLENCE</h2><p>Awarded to</p><h1 style="font-size:32px">'+esc(d.name||'Keshav Kumar')+'</h1><p>For dedicated preparation towards <b>'+esc(d.goal||'GATE')+'</b> with <b>'+totalHrs+' Hours</b> logged and a <b>'+(d.streakCount||0)+'-Day Consistency Streak</b>.</p><p style="margin-top:30px;color:#64748b">Date: '+localDate()+'</p><script>window.print();<\/script>
-<!-- ==================== KESHAV v12.2 TECH UPGRADE LAYER ==================== -->
+w.document.write('<html><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #00e5ff;margin:20px">'+'<h1 style="color:#0284c7">KESHAV PERSONAL MENTOR</h1>'+'<h2>CERTIFICATE OF EXCELLENCE</h2><p>Awarded to</p>'+'<h1 style="font-size:32px">'+esc(d.name||'Keshav Kumar')+'</h1>'+'<p>For dedicated preparation towards <b>'+esc(d.goal||'GATE')+'</b> with <b>'+totalHrs+' Hours</b> logged and a <b>'+(d.streakCount||0)+'-Day Consistency Streak</b>.</p>'+'<p style="margin-top:30px;color:#64748b">Date: '+localDate()+'</p>'+'<scr'+'ipt>window.print();<\/scr'+'ipt>
+<!-- ==================== KESHAV v12.5 TECH UPGRADE LAYER ==================== -->
 <style id="keshav-v12-tech-css">
 :root { --gold: #00e5ff; --accent: #8b5cf6; --good: #22e5a5; --bad: #ff5c7a; }
 html[data-v12-theme="navy"] { --bg:#050b1a; --panel:#0d172e; --panel2:#142346; --text:#eef6ff; --muted:#93a9cc; --line:#233763; --gold:#00e5ff; --accent:#8b5cf6; }
@@ -3799,7 +3799,7 @@ body.v12-custom-bg { background-image: var(--v12-bg-url), radial-gradient(circle
     const sel = document.getElementById('v12ThemeSelect'); if (sel) sel.value = valid; savePrefs();
   };
   window.v12ApplyBg = function (dataUrl) {
-    if (dataUrl) { document.documentElement.style.setProperty('--v12-bg-url', `url("${dataUrl}")`); document.body.classList.add('v12-custom-bg'); }
+    if (dataUrl) { document.documentElement.style.setProperty('--v12-bg-url', 'url("' + dataUrl + '")'); document.body.classList.add('v12-custom-bg'); }
     else { document.documentElement.style.removeProperty('--v12-bg-url'); document.body.classList.remove('v12-custom-bg'); }
   };
   window.v12UploadBg = function (ev) {
@@ -3818,7 +3818,7 @@ body.v12-custom-bg { background-image: var(--v12-bg-url), radial-gradient(circle
     const greet = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
     const uname = (typeof d !== 'undefined' && d && d.name && d.name.trim()) ? d.name.trim() : 'Keshav';
     if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(`${greet}, ${uname}! Welcome back to Keshav Personal Mentor.`); u.lang = 'en-IN'; u.rate = 0.96; window.speechSynthesis.speak(u); } catch (_) {}
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(greet + ', ' + uname + '! Welcome back to Keshav Personal Mentor.'); u.lang = 'en-IN'; u.rate = 0.96; window.speechSynthesis.speak(u); } catch (_) {}
     }
   };
   function v12SyncBlueVerifiedEdgeTick() {
@@ -3835,7 +3835,7 @@ body.v12-custom-bg { background-image: var(--v12-bg-url), radial-gradient(circle
     const app = document.querySelector('.app'), header = app && app.querySelector('header.top');
     if (!app || !header || document.getElementById('v12DayHeaderBar')) return;
     const bar = document.createElement('div'); bar.id = 'v12DayHeaderBar'; bar.className = 'v12-day-strip';
-    bar.innerHTML = `<div class="v12-day-meta"><span id="v12DayLabel">Loading Day...</span><span class="v12-day-pill">PC · Mob · Mac</span></div><div class="v12-controls"><select id="v12ThemeSelect" class="v12-sel" onchange="v12ApplyTheme(this.value)"><option value="navy">Navy Blue Tech</option><option value="purple">Royal Purple</option><option value="light">Elegant Light</option></select><label class="v12-btn">BG<input type="file" accept="image/*" hidden onchange="v12UploadBg(event)"></label><button type="button" class="v12-btn" onclick="v12ResetBg()">Reset</button><button type="button" class="v12-btn accent" onclick="v12SpeakTimeGreeting(true)">Greet</button></div>`;
+    bar.innerHTML = '<div class="v12-day-meta"><span id="v12DayLabel">Loading Day...</span><span class="v12-day-pill">PC · Mob · Mac</span></div><div class="v12-controls"><select id="v12ThemeSelect" class="v12-sel" onchange="v12ApplyTheme(this.value)"><option value="navy">Navy Blue Tech</option><option value="purple">Royal Purple</option><option value="light">Elegant Light</option></select><label class="v12-btn">BG<input type="file" accept="image/*" hidden onchange="v12UploadBg(event)"></label><button type="button" class="v12-btn" onclick="v12ResetBg()">Reset</button><button type="button" class="v12-btn accent" onclick="v12SpeakTimeGreeting(true)">Greet</button></div>';
     header.insertAdjacentElement('afterend', bar);
     const sel = document.getElementById('v12ThemeSelect'); if (sel) sel.value = prefs.theme;
     const tick = () => { const now = new Date(), el = document.getElementById('v12DayLabel'); if (el) el.textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' }) + ' · ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }); };
@@ -3868,12 +3868,9 @@ body.v12-custom-bg { background-image: var(--v12-bg-url), radial-gradient(circle
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV12); else initV12();
 })();
 </script>
+<!-- ==================== END KESHAV v12.5 TECH UPGRADE LAYER ==================== -->
 
 </body></html>');
-w.document.close();
-};
-</script>
-
 w.document.close();
 };
 window.renderNextGenHub=function(){
