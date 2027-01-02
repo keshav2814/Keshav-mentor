@@ -3768,392 +3768,112 @@ window.sealNgFutureLetter=function(){let dt=$('ngLetDate').value||localDate(30),
 window.printNgCertificate=function(){
 let totalHrs=(d.sessions.reduce((a,x)=>a+(+x.sec||0),0)/3600).toFixed(1);
 let w=window.open('','_blank');if(!w)return;
-w.document.write(`<html><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #eab340;margin:20px"><h1 style="color:#b45309">KESHAV PERSONAL MENTOR</h1><h2>CERTIFICATE OF EXCELLENCE</h2><p>Awarded to</p><h1 style="font-size:32px">${esc(d.name||'Keshav Kumar')}</h1><p>For dedicated preparation towards <b>${esc(d.goal||'GATE')}</b> with <b>${totalHrs} Hours</b> logged and a <b>${d.streakCount||0}-Day Consistency Streak</b>.</p><p style="margin-top:30px;color:#64748b">Date: ${localDate()}</p><script>window.print();<\/script>
-<!-- ==================== KESHAV v12 TECH UPGRADE LAYER (NON-DESTRUCTIVE) ==================== -->
+w.document.write('<html><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #00e5ff;margin:20px"><h1 style="color:#0284c7">KESHAV PERSONAL MENTOR</h1><h2>CERTIFICATE OF EXCELLENCE</h2><p>Awarded to</p><h1 style="font-size:32px">'+esc(d.name||'Keshav Kumar')+'</h1><p>For dedicated preparation towards <b>'+esc(d.goal||'GATE')+'</b> with <b>'+totalHrs+' Hours</b> logged and a <b>'+(d.streakCount||0)+'-Day Consistency Streak</b>.</p><p style="margin-top:30px;color:#64748b">Date: '+localDate()+'</p><script>window.print();<\/script>
+<!-- ==================== KESHAV v12.2 TECH UPGRADE LAYER ==================== -->
 <style id="keshav-v12-tech-css">
-:root {
-  --gold: #00e5ff;
-  --accent: #8b5cf6;
-  --good: #22e5a5;
-  --bad: #ff5c7a;
-}
-html[data-v12-theme="navy"] {
-  --bg: #050b1a;
-  --panel: #0d172e;
-  --panel2: #142346;
-  --text: #eef6ff;
-  --muted: #93a9cc;
-  --line: #233763;
-  --gold: #00e5ff;
-  --accent: #8b5cf6;
-}
-html[data-v12-theme="purple"] {
-  --bg: #0b0718;
-  --panel: #160f2e;
-  --panel2: #23184a;
-  --text: #f5f0ff;
-  --muted: #b8a8de;
-  --line: #3c2778;
-  --gold: #c084fc;
-  --accent: #38bdf8;
-}
-html[data-v12-theme="light"] {
-  --bg: #eef4ff;
-  --panel: #ffffff;
-  --panel2: #e3ecfc;
-  --text: #0f172a;
-  --muted: #475569;
-  --line: #cbd5e1;
-  --gold: #0284c7;
-  --accent: #7c3aed;
-}
-body.v12-custom-bg {
-  background-image: var(--v12-bg-url), radial-gradient(circle at 15% 12%, rgba(139,92,246,.22), transparent 45%), radial-gradient(circle at 85% 18%, rgba(0,229,255,.16), transparent 45%) !important;
-  background-size: cover, auto, auto !important;
-  background-position: center, center, center !important;
-  background-attachment: fixed !important;
-}
-.v12-day-strip {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  background: color-mix(in srgb, var(--panel) 88%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
-  border-radius: 16px; padding: 9px 13px; margin: 0 0 10px;
-}
-.v12-day-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; }
-.v12-day-pill {
-  padding: 3px 10px; border-radius: 999px;
-  background: color-mix(in srgb, var(--gold) 14%, var(--panel2));
-  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
-  color: var(--gold); font-size: 11px; font-weight: 800;
-}
-.v12-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.v12-sel, .v12-btn {
-  background: var(--panel2); color: var(--text); border: 1px solid var(--line);
-  border-radius: 10px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-}
-.v12-btn.accent {
-  background: linear-gradient(135deg, var(--gold), var(--accent)); color: #050b1a; border: 0;
-}
-.v12-blue-tick {
-  display: none; align-items: center; justify-content: center;
-  width: 18px; height: 18px; border-radius: 50%;
-  background: #1d9bf0; color: #fff; font-size: 11px; font-weight: 900;
-  border: 2px solid var(--panel); box-shadow: 0 0 10px rgba(29,155,240,.85);
-}
-.v12-blue-tick.unlocked { display: inline-flex; }
-.v12-voice-fab {
-  position: fixed; left: 14px; bottom: 76px; z-index: 10065;
-  border: 0; border-radius: 999px; padding: 9px 13px;
-  background: linear-gradient(135deg, var(--gold), var(--accent));
-  color: #050b1a; font-size: 12px; font-weight: 900; cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0,229,255,.32);
-}
-@media (min-width: 900px) {
-  .app { max-width: 1120px; }
-  .nav { width: min(920px, calc(100% - 32px)); }
-}
-@media (max-width: 540px) {
-  .v12-voice-fab { bottom: 74px; padding: 8px 11px; font-size: 11px; }
-}
+:root { --gold: #00e5ff; --accent: #8b5cf6; --good: #22e5a5; --bad: #ff5c7a; }
+html[data-v12-theme="navy"] { --bg:#050b1a; --panel:#0d172e; --panel2:#142346; --text:#eef6ff; --muted:#93a9cc; --line:#233763; --gold:#00e5ff; --accent:#8b5cf6; }
+html[data-v12-theme="purple"] { --bg:#0b0718; --panel:#160f2e; --panel2:#23184a; --text:#f5f0ff; --muted:#b8a8de; --line:#3c2778; --gold:#c084fc; --accent:#38bdf8; }
+html[data-v12-theme="light"] { --bg:#eef4ff; --panel:#ffffff; --panel2:#e3ecfc; --text:#0f172a; --muted:#475569; --line:#cbd5e1; --gold:#0284c7; --accent:#7c3aed; }
+body.v12-custom-bg { background-image: var(--v12-bg-url), radial-gradient(circle at 15% 12%, rgba(139,92,246,.22), transparent 45%), radial-gradient(circle at 85% 18%, rgba(0,229,255,.16), transparent 45%) !important; background-size: cover, auto, auto !important; background-position: center, center, center !important; background-attachment: fixed !important; }
+.v12-day-strip { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:color-mix(in srgb,var(--panel) 88%,transparent); backdrop-filter:blur(14px); border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line)); border-radius:16px; padding:9px 13px; margin:0 0 10px; }
+.v12-day-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12.5px; font-weight:800; }
+.v12-day-pill { padding:3px 10px; border-radius:999px; background:color-mix(in srgb,var(--gold) 14%,var(--panel2)); border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line)); color:var(--gold); font-size:11px; font-weight:800; }
+.v12-controls { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.v12-sel, .v12-btn { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:5px 10px; font-size:11.5px; font-weight:800; cursor:pointer; }
+.v12-btn.accent { background:linear-gradient(135deg,var(--gold),var(--accent)); color:#050b1a; border:0; }
+.v12-blue-tick { display:none; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:#1d9bf0; color:#fff; font-size:11px; font-weight:900; border:2px solid var(--panel); box-shadow:0 0 10px rgba(29,155,240,.85); }
+.v12-blue-tick.unlocked { display:inline-flex; }
+.v12-voice-fab { position:fixed; left:14px; bottom:76px; z-index:10065; border:0; border-radius:999px; padding:9px 13px; background:linear-gradient(135deg,var(--gold),var(--accent)); color:#050b1a; font-size:12px; font-weight:900; cursor:pointer; box-shadow:0 8px 24px rgba(0,229,255,.32); }
+@media (min-width:900px) { .app{max-width:1120px} .nav{width:min(920px,calc(100% - 32px))} }
+@media (max-width:540px) { .v12-voice-fab{bottom:74px;padding:8px 11px;font-size:11px} }
 </style>
 <script id="keshav-v12-tech-js">
 (function () {
   const V12_KEY = 'keshav_v12_unified_prefs';
-  const prefs = Object.assign({
-    theme: 'navy',
-    bgData: '',
-    greetedDate: ''
-  }, JSON.parse(localStorage.getItem(V12_KEY) || '{}'));
-
-  function savePrefs() {
-    try { localStorage.setItem(V12_KEY, JSON.stringify(prefs)); } catch (_) {}
-  }
-
+  const prefs = Object.assign({ theme: 'navy', bgData: '', greetedDate: '' }, JSON.parse(localStorage.getItem(V12_KEY) || '{}'));
+  const savePrefs = () => { try { localStorage.setItem(V12_KEY, JSON.stringify(prefs)); } catch (_) {} };
   window.v12ApplyTheme = function (themeName) {
     const valid = ['navy', 'purple', 'light'].includes(themeName) ? themeName : 'navy';
-    prefs.theme = valid;
-    document.documentElement.setAttribute('data-v12-theme', valid);
-    const sel = document.getElementById('v12ThemeSelect');
-    if (sel) sel.value = valid;
-    savePrefs();
+    prefs.theme = valid; document.documentElement.setAttribute('data-v12-theme', valid);
+    const sel = document.getElementById('v12ThemeSelect'); if (sel) sel.value = valid; savePrefs();
   };
-
   window.v12ApplyBg = function (dataUrl) {
-    if (dataUrl) {
-      document.documentElement.style.setProperty('--v12-bg-url', `url("${dataUrl}")`);
-      document.body.classList.add('v12-custom-bg');
-    } else {
-      document.documentElement.style.removeProperty('--v12-bg-url');
-      document.body.classList.remove('v12-custom-bg');
-    }
+    if (dataUrl) { document.documentElement.style.setProperty('--v12-bg-url', `url("${dataUrl}")`); document.body.classList.add('v12-custom-bg'); }
+    else { document.documentElement.style.removeProperty('--v12-bg-url'); document.body.classList.remove('v12-custom-bg'); }
   };
-
   window.v12UploadBg = function (ev) {
-    const f = ev.target && ev.target.files && ev.target.files[0];
-    if (!f) return;
-    if (f.size > 8 * 1024 * 1024) {
-      alert('Background image max 8 MB allowed.');
-      return;
-    }
+    const f = ev.target && ev.target.files && ev.target.files[0]; if (!f) return;
+    if (f.size > 8 * 1024 * 1024) { alert('Background image max 8 MB allowed.'); return; }
     const r = new FileReader();
-    r.onload = () => {
-      prefs.bgData = r.result;
-      savePrefs();
-      window.v12ApplyBg(prefs.bgData);
-      if (typeof toast === 'function') toast('🖼️ Custom background applied!');
-    };
+    r.onload = () => { prefs.bgData = r.result; savePrefs(); window.v12ApplyBg(prefs.bgData); if (typeof toast === 'function') toast('Custom background applied!'); };
     r.readAsDataURL(f);
   };
-
-  window.v12ResetBg = function () {
-    prefs.bgData = '';
-    savePrefs();
-    window.v12ApplyBg('');
-    if (typeof toast === 'function') toast('↺ Default background restored');
-  };
-
+  window.v12ResetBg = function () { prefs.bgData = ''; savePrefs(); window.v12ApplyBg(''); if (typeof toast === 'function') toast('Default background restored'); };
   window.v12SpeakTimeGreeting = function (force) {
     const today = new Date().toISOString().slice(0, 10);
     if (!force && prefs.greetedDate === today) return;
-    prefs.greetedDate = today;
-    savePrefs();
-
+    prefs.greetedDate = today; savePrefs();
     const hr = new Date().getHours();
     const greet = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
     const uname = (typeof d !== 'undefined' && d && d.name && d.name.trim()) ? d.name.trim() : 'Keshav';
-
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) {
-        const ctx = new AC();
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.1);
-          g.gain.setValueAtTime(0.05, ctx.currentTime + i * 0.1);
-          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.1 + 0.35);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.1); osc.stop(ctx.currentTime + i * 0.1 + 0.36);
-        });
-      }
-    } catch (_) {}
-
     if ('speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(`${greet}, ${uname}! Welcome back to Keshav Personal Mentor.`);
-        u.lang = 'en-IN';
-        u.rate = 0.96;
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(`${greet}, ${uname}! Welcome back to Keshav Personal Mentor.`); u.lang = 'en-IN'; u.rate = 0.96; window.speechSynthesis.speak(u); } catch (_) {}
     }
   };
-
   function v12SyncBlueVerifiedEdgeTick() {
-    const hasName = Boolean(typeof d !== 'undefined' && d && d.name && d.name.trim());
-    const hasGoal = Boolean(typeof d !== 'undefined' && d && d.goal && d.goal.trim());
-    const hasAvatar = Boolean(typeof d !== 'undefined' && d && d.avatar);
-    const unlocked = hasName && hasGoal && hasAvatar;
-
+    const unlocked = Boolean(typeof d !== 'undefined' && d && d.name && d.name.trim() && d.goal && d.goal.trim() && d.avatar);
     let tick = document.getElementById('v12HeaderBlueTick');
     const round = document.getElementById('headerProfileRound');
     if (round && !tick) {
-      round.style.position = 'relative';
-      tick = document.createElement('span');
-      tick.id = 'v12HeaderBlueTick';
-      tick.className = 'v12-blue-tick';
-      tick.title = 'Verified Aspirant (Profile + Photo Complete)';
-      tick.textContent = '✓';
+      tick = document.createElement('span'); tick.id = 'v12HeaderBlueTick'; tick.className = 'v12-blue-tick'; tick.textContent = '✓';
       round.parentElement && round.parentElement.appendChild(tick);
     }
     if (tick) tick.classList.toggle('unlocked', unlocked);
   }
-
   function v12MountDayHeaderBar() {
-    const app = document.querySelector('.app');
-    const header = app && app.querySelector('header.top');
+    const app = document.querySelector('.app'), header = app && app.querySelector('header.top');
     if (!app || !header || document.getElementById('v12DayHeaderBar')) return;
-
-    const bar = document.createElement('div');
-    bar.id = 'v12DayHeaderBar';
-    bar.className = 'v12-day-strip';
-    bar.innerHTML = `
-      <div class="v12-day-meta">
-        <span id="v12DayLabel">📅 Loading Day...</span>
-        <span class="v12-day-pill" id="v12DeviceBadge">PC · Mob · Mac</span>
-      </div>
-      <div class="v12-controls">
-        <select id="v12ThemeSelect" class="v12-sel" onchange="v12ApplyTheme(this.value)" title="3-Theme Switcher">
-          <option value="navy">🌐 Navy Blue Tech</option>
-          <option value="purple">👑 Royal Purple</option>
-          <option value="light">☀️ Elegant Light</option>
-        </select>
-        <label class="v12-btn" title="Custom Background Upload">🖼️ BG<input type="file" accept="image/*" hidden onchange="v12UploadBg(event)"></label>
-        <button type="button" class="v12-btn" onclick="v12ResetBg()" title="Reset BG">↺</button>
-        <button type="button" class="v12-btn accent" onclick="v12SpeakTimeGreeting(true)" title="Time Greeting">🔊</button>
-      </div>
-    `;
+    const bar = document.createElement('div'); bar.id = 'v12DayHeaderBar'; bar.className = 'v12-day-strip';
+    bar.innerHTML = `<div class="v12-day-meta"><span id="v12DayLabel">Loading Day...</span><span class="v12-day-pill">PC · Mob · Mac</span></div><div class="v12-controls"><select id="v12ThemeSelect" class="v12-sel" onchange="v12ApplyTheme(this.value)"><option value="navy">Navy Blue Tech</option><option value="purple">Royal Purple</option><option value="light">Elegant Light</option></select><label class="v12-btn">BG<input type="file" accept="image/*" hidden onchange="v12UploadBg(event)"></label><button type="button" class="v12-btn" onclick="v12ResetBg()">Reset</button><button type="button" class="v12-btn accent" onclick="v12SpeakTimeGreeting(true)">Greet</button></div>`;
     header.insertAdjacentElement('afterend', bar);
-    const sel = document.getElementById('v12ThemeSelect');
-    if (sel) sel.value = prefs.theme;
-
-    const updateClock = () => {
-      const now = new Date();
-      const el = document.getElementById('v12DayLabel');
-      if (el) {
-        el.textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' }) +
-          ' · ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-      }
-    };
-    updateClock();
-    setInterval(updateClock, 30000);
+    const sel = document.getElementById('v12ThemeSelect'); if (sel) sel.value = prefs.theme;
+    const tick = () => { const now = new Date(), el = document.getElementById('v12DayLabel'); if (el) el.textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' }) + ' · ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }); };
+    tick(); setInterval(tick, 30000);
   }
-
-  function v12EnhanceSubjectsManager() {
-    const subBox = document.getElementById('subjects');
-    if (!subBox || typeof d === 'undefined' || !Array.isArray(d.subjects)) return;
-    if (subBox.dataset.v12Enhanced === '1') return;
-    const rows = subBox.querySelectorAll('.subjectrow');
-    if (!rows.length) return;
-    rows.forEach((row, idx) => {
-      const subName = d.subjects[idx];
-      if (!subName) return;
-      const actions = row.querySelector('.actions');
-      if (!actions || actions.querySelector('.v12-sub-edit')) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'secondary tiny v12-sub-edit';
-      btn.textContent = '✎ Edit';
-      btn.onclick = () => {
-        const next = prompt('Rename subject (Timer, Planner & Attendance):', subName);
-        if (next && next.trim() && next.trim() !== subName) {
-          const clean = next.trim();
-          d.subjects[idx] = clean;
-          if (typeof subject !== 'undefined' && subject === subName) subject = clean;
-          if (typeof save === 'function') save();
-        }
-      };
-      actions.insertBefore(btn, actions.firstChild);
-    });
-  }
-
-  function v12EnhanceHisabKitabEditDelete() {
-    if (typeof hkState === 'undefined' || typeof hkRenderGroupDetail !== 'function') return;
-    if (window._v12HkPatched) return;
-    window._v12HkPatched = true;
-
-    const origRender = hkRenderGroupDetail;
-    hkRenderGroupDetail = function () {
-      origRender();
-      const grp = hkState.groups.find(g => g.id === hkActiveGroupId);
-      const container = document.getElementById('hk-det-expenses-list');
-      if (!grp || !container) return;
-      const items = container.querySelectorAll('.hk-exp-item');
-      let flatIdx = 0;
-      const ordered = [];
-      let groupedByMonth = {};
-      grp.expenses.forEach(e => {
-        const dObj = new Date(e.date + 'T00:00:00');
-        const mKey = isNaN(dObj) ? 'Recent' : dObj.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
-        if (!groupedByMonth[mKey]) groupedByMonth[mKey] = [];
-        groupedByMonth[mKey].push(e);
-      });
-      Object.keys(groupedByMonth).forEach(m => groupedByMonth[m].forEach(e => ordered.push(e)));
-
-      items.forEach((el, i) => {
-        const exp = ordered[i];
-        if (!exp || el.querySelector('.v12-hk-actions')) return;
-        const right = el.querySelector('.hk-exp-right');
-        const act = document.createElement('div');
-        act.className = 'v12-hk-actions';
-        act.style.cssText = 'display:flex;gap:4px;justify-content:flex-end;margin-top:4px';
-        act.innerHTML = `
-          <button type="button" class="hk-icon-btn" style="padding:2px 6px;font-size:10px" onclick="event.stopPropagation();v12EditHkExpense('${exp.id}')">✎</button>
-          <button type="button" class="hk-icon-btn" style="padding:2px 6px;font-size:10px;border-color:#ef4444;color:#fca5a5" onclick="event.stopPropagation();v12DeleteHkExpense('${exp.id}')">🗑</button>
-        `;
-        if (right) right.appendChild(act);
-      });
-    };
-
-    window.v12EditHkExpense = function (expId) {
-      const grp = hkState.groups.find(g => g.id === hkActiveGroupId);
-      if (!grp) return;
-      const exp = grp.expenses.find(e => e.id === expId);
-      if (!exp) return;
-      const newDesc = prompt('Edit Description:', exp.desc);
-      if (newDesc === null) return;
-      const newAmt = parseFloat(prompt('Edit Amount (₹):', exp.amount));
-      if (isNaN(newAmt) || newAmt <= 0) return;
-      exp.desc = newDesc.trim() || exp.desc;
-      exp.amount = newAmt;
-      if (typeof hkSaveState === 'function') hkSaveState();
-    };
-
-    window.v12DeleteHkExpense = function (expId) {
-      const grp = hkState.groups.find(g => g.id === hkActiveGroupId);
-      if (!grp) return;
-      if (!confirm('Delete this expense?')) return;
-      grp.expenses = grp.expenses.filter(e => e.id !== expId);
-      if (typeof hkSaveState === 'function') hkSaveState();
-    };
-  }
-
   function v12MountVoiceFab() {
     if (document.getElementById('v12VoiceCmdFab')) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'v12VoiceCmdFab';
-    btn.className = 'v12-voice-fab';
-    btn.textContent = '🎙️ Voice';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'v12VoiceCmdFab'; btn.className = 'v12-voice-fab'; btn.textContent = 'Voice';
     btn.onclick = () => {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        if (typeof toast === 'function') toast('Voice command not supported on this browser');
-        return;
-      }
-      const rec = new SR();
-      rec.lang = 'en-IN';
-      if (typeof toast === 'function') toast('🎙️ Listening: theme / courses / reports / greet...');
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+      const rec = new SR(); rec.lang = 'en-IN';
       rec.onresult = (ev) => {
         const cmd = (ev.results[0][0].transcript || '').toLowerCase();
         if (cmd.includes('purple')) window.v12ApplyTheme('purple');
         else if (cmd.includes('light')) window.v12ApplyTheme('light');
         else if (cmd.includes('navy') || cmd.includes('blue')) window.v12ApplyTheme('navy');
         else if (cmd.includes('greet')) window.v12SpeakTimeGreeting(true);
-        else if (cmd.includes('report') && typeof page === 'function') page('reports');
-        else if (cmd.includes('planner') || cmd.includes('todo')) { if (typeof page === 'function') page('planner'); }
-        else if (cmd.includes('squad') || cmd.includes('group')) { if (typeof page === 'function') page('groups'); }
-        else if (cmd.includes('music') && typeof openSacredMusicStudio === 'function') openSacredMusicStudio();
-        else if (cmd.includes('attendance') && typeof openBeuAttendance === 'function') openBeuAttendance();
       };
       rec.start();
     };
     document.body.appendChild(btn);
   }
-
   function initV12() {
     window.v12ApplyTheme(prefs.theme);
     if (prefs.bgData) window.v12ApplyBg(prefs.bgData);
-    v12MountDayHeaderBar();
-    v12MountVoiceFab();
-    v12SyncBlueVerifiedEdgeTick();
-    v12EnhanceSubjectsManager();
-    v12EnhanceHisabKitabEditDelete();
+    v12MountDayHeaderBar(); v12MountVoiceFab(); v12SyncBlueVerifiedEdgeTick();
     document.addEventListener('click', () => window.v12SpeakTimeGreeting(false), { once: true });
-    setInterval(() => {
-      v12SyncBlueVerifiedEdgeTick();
-      v12EnhanceSubjectsManager();
-    }, 2500);
+    setInterval(v12SyncBlueVerifiedEdgeTick, 2500);
   }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV12);
-  else initV12();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV12); else initV12();
 })();
 </script>
-<!-- ==================== END KESHAV v12 TECH UPGRADE LAYER ==================== -->
 
-</body></html>`);
+</body></html>');
+w.document.close();
+};
+</script>
+
 w.document.close();
 };
 window.renderNextGenHub=function(){
