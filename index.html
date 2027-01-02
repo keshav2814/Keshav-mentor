@@ -6047,6 +6047,196 @@ button.danger{background:linear-gradient(110deg,#a92d55,#e34b75)!important;color
 @media(max-width:600px){.app{padding:7px 10px 110px!important}.top{top:4px;border-radius:15px!important;padding:8px 10px!important}.bansuriFrame{padding:17px 15px!important;min-height:132px;border-radius:18px!important}.todayStrip{gap:7px!important}.todayTile{padding:10px 8px!important;border-radius:13px!important}.todayTile span{font-size:10px!important}.todayTile b{font-size:19px!important}.card{padding:12px!important;border-radius:15px!important}.shortcutBox{min-height:78px!important;padding:10px!important}.homeShortcutGrid{gap:8px!important}}
 @media(prefers-reduced-motion:reduce){.page{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<!-- KESHAV VOICE COMMAND ASSISTANT: paste this whole block immediately before </body> -->
+<style>
+  #keshavVoiceDock{position:fixed;right:16px;bottom:86px;z-index:999999;font-family:system-ui,sans-serif}
+  #keshavVoiceBtn{border:1px solid rgba(130,150,255,.7);border-radius:999px;padding:12px 17px;color:#fff;background:linear-gradient(135deg,#0759e8,#8b35e8);box-shadow:0 0 22px #6b55ff88;font-weight:700;cursor:pointer}
+  #keshavVoiceStatus{display:none;margin-top:8px;max-width:260px;padding:10px 12px;border:1px solid #647bff88;border-radius:13px;background:#081329ee;color:#fff;font-size:12px;box-shadow:0 8px 28px #0008}
+  #keshavVoiceStatus.show{display:block}
+</style>
 
+<div id="keshavVoiceDock">
+  <button id="keshavVoiceBtn" type="button">🎙️ Voice: Start</button>
+  <div id="keshavVoiceStatus" role="status" aria-live="polite">
+    Tap Voice: Start, allow microphone, then say “Hey Guys” followed by a command.
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById("keshavVoiceBtn");
+  const statusBox = document.getElementById("keshavVoiceStatus");
+  if (!btn || !statusBox) return;
+
+  if (!SpeechRecognition) {
+    btn.disabled = true;
+    btn.textContent = "🎙️ Voice unavailable";
+    statusBox.textContent = "Speech recognition is not supported in this browser/WebView. Try a supported Chrome browser.";
+    statusBox.classList.add("show");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-IN";
+  recognition.continuous = true;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  let listening = false;
+  let awakeUntil = 0;
+  let restartTimer = null;
+
+  const sayStatus = (message) => {
+    statusBox.textContent = message;
+    statusBox.classList.add("show");
+  };
+
+  const clean = (value) => String(value || "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Voice aliases for common KESHAV Personal Mentor sections/actions.
+  const aliases = [
+    ["focus timer", ["start focus", "focus timer", "study focus", "focus session"]],
+    ["bhajan", ["bhajan", "devotional music", "motivation music", "music"]],
+    ["night detox", ["night detox", "sleep shield", "detox shield"]],
+    ["reports", ["reports", "report card", "study report", "analysis"]],
+    ["to do", ["to do", "todo", "planner", "study plan"]],
+    ["courses", ["courses", "my courses", "gate courses"]],
+    ["profile", ["profile", "my profile", "account profile"]],
+    ["alarm", ["alarm", "morning alarm", "five am alarm"]],
+    ["squads", ["squads", "study squad", "groups"]],
+    ["hisab kitab", ["hisab kitab", "expense", "expenses"]],
+    ["home", ["home", "dashboard", "go home"]]
+  ];
+
+  function findClickable(command) {
+    const all = Array.from(document.querySelectorAll(
+      'button, a, [role="button"], input[type="button"], input[type="submit"]'
+    )).filter(el => {
+      const style = window.getComputedStyle(el);
+      return !el.disabled && style.display !== "none" &&
+        style.visibility !== "hidden" && el.getClientRects().length;
+    });
+
+    const candidates = all.map(el => ({
+      el,
+      text: clean([
+        el.innerText, el.textContent, el.getAttribute("aria-label"),
+        el.getAttribute("title"), el.value
+      ].join(" "))
+    })).filter(x => x.text);
+
+    // Prefer a direct text match, then a known alias match.
+    let hit = candidates.find(x => x.text === command);
+    if (hit) return hit.el;
+
+    hit = candidates.find(x => x.text.includes(command) || command.includes(x.text) && x.text.length > 3);
+    if (hit) return hit.el;
+
+    for (const [, words] of aliases) {
+      if (words.some(word => command.includes(clean(word)))) {
+        const word = words.find(w => command.includes(clean(w)));
+        const match = candidates.find(x => x.text.includes(clean(word)));
+        if (match) return match.el;
+      }
+    }
+    return null;
+  }
+
+  function runCommand(raw) {
+    const command = clean(raw)
+      .replace(/\b(please|kindly|now|on|open|start|launch|show|enable|activate|khol do|chalu karo|chalu|khol)\b/g, " ")
+      .replace(/\s+/g, " ").trim();
+
+    if (!command) {
+      sayStatus("Command suna nahi. Hey Guys ke baad feature ka naam boliye, jaise “Open Reports”.");
+      return;
+    }
+
+    const target = findClickable(command);
+    if (!target) {
+      sayStatus('"' + raw + '" ke liye matching visible button nahi mila. Feature ka button screen par kholkar uska naam boliye.');
+      return;
+    }
+
+    // Avoid voice-triggering destructive or account-sensitive actions.
+    const label = clean([
+      target.innerText, target.textContent, target.getAttribute("aria-label"),
+      target.getAttribute("title"), target.value
+    ].join(" "));
+    if (/\b(delete|reset|remove|logout|log out|sign out|clear all|erase)\b/.test(label)) {
+      sayStatus("Safety ke liye delete/reset/logout actions voice se execute nahi honge. Inhe manually tap karein.");
+      return;
+    }
+
+    target.click();
+    sayStatus("Command executed: " + (label || raw));
+  }
+
+  recognition.onstart = () => {
+    listening = true;
+    btn.textContent = "🎙️ Voice: Listening";
+    sayStatus('Listening… say “Hey Guys”, then a command.');
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    btn.textContent = "🎙️ Voice: Start";
+    if (btn.dataset.enabled === "yes") {
+      clearTimeout(restartTimer);
+      restartTimer = setTimeout(() => {
+        try { recognition.start(); } catch (_) {}
+      }, 700);
+    }
+  };
+
+  recognition.onerror = (event) => {
+    sayStatus("Voice error: " + event.error + ". Microphone permission aur internet/browser support check karein.");
+  };
+
+  recognition.onresult = (event) => {
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      if (!event.results[i].isFinal) continue;
+      const heard = clean(event.results[i][0].transcript);
+      if (!heard) continue;
+
+      const wakeIndex = heard.indexOf("hey guys");
+      if (wakeIndex !== -1) {
+        const afterWake = heard.slice(wakeIndex + "hey guys".length).trim();
+        awakeUntil = Date.now() + 8000;
+        if (afterWake) runCommand(afterWake);
+        else sayStatus("Yes, listening. Ab command boliye: “Open Reports”, “Bhajan On”, “Start Focus”.");
+        continue;
+      }
+
+      if (Date.now() < awakeUntil) {
+        awakeUntil = 0;
+        runCommand(heard);
+      }
+    }
+  };
+
+  btn.addEventListener("click", () => {
+    if (!listening && btn.dataset.enabled !== "yes") {
+      btn.dataset.enabled = "yes";
+      try { recognition.start(); }
+      catch (_) { sayStatus("Microphone start nahi hua. Dobara tap karein."); }
+    } else {
+      btn.dataset.enabled = "no";
+      clearTimeout(restartTimer);
+      try { recognition.stop(); } catch (_) {}
+      btn.textContent = "🎙️ Voice: Start";
+      sayStatus("Voice assistant stopped.");
+    }
+  });
+})();
+</script>
+<!-- END KESHAV VOICE COMMAND ASSISTANT -->
 </body>
 </html>
