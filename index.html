@@ -399,57 +399,6 @@ body.inDedicatedSection .bansuriFrame{display:none!important}
 .nav button{font-size:8.5px;padding:4px 3px}
 .pyqYearGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-/* === 3 CUSTOM THEMES: NAVY TECH, ROYAL PURPLE, ELEGANT LIGHT === */
-[data-theme=navy]{
---bg:#060d1f;
---panel:rgba(15,35,75,0.68);
---panel2:rgba(20,48,100,0.72);
---text:#ffffff;
---muted:#94b8e8;
---line:rgba(0,191,255,0.38);
---gold:#00d4ff;
---accent:#0099ff;
---good:#38c996;
---bad:#f46b82;
-}
-[data-theme=navy] .card,[data-theme=navy] .todayTile,[data-theme=navy] .shortcutBox,[data-theme=navy] .bansuriFrame{
-backdrop-filter:blur(12px);
-box-shadow:0 8px 24px rgba(0,180,255,0.16);
-}
-[data-theme=purple]{
---bg:#130724;
---panel:rgba(55,20,98,0.72);
---panel2:rgba(76,30,130,0.75);
---text:#ffffff;
---muted:#c4b5fd;
---line:rgba(200,162,255,0.42);
---gold:#d8b4fe;
---accent:#a855f7;
---good:#38c996;
---bad:#f46b82;
-}
-[data-theme=purple] .card,[data-theme=purple] .todayTile,[data-theme=purple] .shortcutBox,[data-theme=purple] .bansuriFrame{
-background:linear-gradient(135deg,rgba(65,25,115,0.72),rgba(35,12,70,0.82));
-backdrop-filter:blur(12px);
-box-shadow:0 8px 24px rgba(168,85,247,0.22);
-}
-[data-theme=elegant]{
---bg:#faf8f2;
---panel:#ffffff;
---panel2:#f2efe6;
---text:#1f2937;
---muted:#4b5563;
---line:rgba(212,175,55,0.42);
---gold:#b8860b;
---accent:#15803d;
---good:#15803d;
---bad:#dc2626;
-}
-[data-theme=elegant] .card,[data-theme=elegant] .todayTile,[data-theme=elegant] .shortcutBox,[data-theme=elegant] .bansuriFrame{
-box-shadow:0 6px 20px rgba(0,0,0,0.06);
-}
-
 </style>
 </head>
 <body>
@@ -830,11 +779,7 @@ Aapka Night Detox time chal raha hai. Phone side rakh kar neend poori karein taa
 </div>
 <div class="fluteTopRow">
 <h2 id="greetingHeading">Radhe Radhe 🙏</h2>
-<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-<span class="fluteDatePill" id="dateLabel" style="border-color:var(--gold);color:var(--gold);font-weight:800"></span>
-<label class="fluteDatePill" style="cursor:pointer;border-color:var(--accent);color:var(--text)" title="Change Day Card Background">🖼️ BG<input type="file" accept="image/*" hidden onchange="updateDayBannerBg(event)"></label>
-<button type="button" id="resetDayBgBtn" class="fluteDatePill" style="display:none;cursor:pointer;color:var(--bad)" onclick="resetDayBannerBg()" title="Reset Background">↺</button>
-</div>
+<span class="fluteDatePill" id="dateLabel"></span>
 </div>
 <div class="fluteQuote" id="dailyQuoteBox"></div>
 </div>
@@ -864,7 +809,6 @@ Aapka Night Detox time chal raha hai. Phone side rakh kar neend poori karein taa
 <h3>⚡ Study Focus Timer</h3>
 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
 <button class="secondary tiny" onclick="openManualStudyModal()">✎ Log Hours</button>
-<button class="secondary tiny" onclick="editCurrentSubjectModal()">✎ Edit Subject</button>
 <button class="secondary tiny" onclick="addSubject()">＋ Subject</button>
 <span class="tuneTag" id="autoTuneBadge">Auto-Tuned</span>
 </div>
@@ -1048,6 +992,7 @@ Hum bas yahi chahte hain ki har student apne career ko lekar apna sabse best de.
 <button type="button" class="threePageBtn" id="subPageBtn_pdf" onclick="switchSubjectThreePage('pdf')">📄 2. PDF Notes</button>
 <button type="button" class="threePageBtn" id="subPageBtn_done" onclick="switchSubjectThreePage('done')">✅ 3. Done Tick</button>
 </div>
+
 <div id="subjectThreePageBody"></div>
 </div>
 <div id="beuOfficialExtras" style="display:none">
@@ -1549,7 +1494,6 @@ Hum bas yahi chahte hain ki har student apne career ko lekar apna sabse best de.
 <div class="realProfileAvatarRow">
 <div class="realAvatarOuter">
 <div class="realAvatarInner" id="profileAvatarBox">K</div>
-<span id="avatarEdgeBlueTick" style="display:none;position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:11px;font-weight:900;align-items:center;justify-content:center;border:2px solid var(--panel);box-shadow:0 2px 8px rgba(29,155,240,0.7)" title="Verified">✓</span>
 <label class="realAvatarCamBadge" title="Change Profile Photo">📷<input type="file" accept="image/*" hidden onchange="uploadProfilePhoto(event)"></label>
 </div>
 <button type="button" class="primary tiny" id="toggleEditProfileBtn" onclick="toggleEditProfilePanel()">✎ Edit Profile</button>
@@ -1557,7 +1501,7 @@ Hum bas yahi chahte hain ki har student apne career ko lekar apna sabse best de.
 <div>
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
 <b style="font-size:18.5px;letter-spacing:.2px" id="profileDisplayName">Keshav Kumar</b>
-<span id="profileBlueVerifiedTick" style="display:none;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#1d9bf0;color:#ffffff;font-size:11px;font-weight:900;box-shadow:0 0 10px rgba(29,155,240,0.65)" title="Verified Profile (All Details & Photo Uploaded)">✓</span>
+<span style="font-size:13px" title="Verified">💠</span>
 </div>
 <small class="muted" style="display:block;margin-top:2px;font-size:12px" id="profileDisplayMeta">Profile details</small>
 </div>
@@ -1646,10 +1590,7 @@ Rule: Days 1–10 → 30 min/day · Days 11–20 → 40 min/day · har 10 consis
 <div>
 <label class="label">Display Theme</label>
 <select class="field" id="themeSelect" onchange="quickThemeChange(this.value)">
-<option value="navy">🔵 Navy Blue Tech (Blue Glass + Electric Blue)</option>
-<option value="purple">🟣 Royal Purple (Violet Gradient + Lavender)</option>
-<option value="elegant">⚪ Elegant Light (Ivory White + Gold & Green)</option>
-<option value="dark">🌙 Real-Tech Dark (Original)</option>
+<option value="dark">🌙 Real-Tech Dark</option>
 <option value="eye">📖 Warm Eye-Care Reading</option>
 <option value="light">☀️ Clean Daylight</option>
 </select>
@@ -1834,20 +1775,15 @@ osc.stop(ctx.currentTime+i*0.09+0.36);
 }catch(e){}
 }
 let welcomeSpokenThisSession=false;
-function getTimeBasedGreetingPhrase(){
-let hr=new Date().getHours();
-if(hr>=4 && hr<12)return 'Good Morning';
-if(hr>=12 && hr<17)return 'Good Afternoon';
-return 'Good Evening';
-}
 function playHiddenWelcomeRadheRadhe(force=false){
 if(welcomeSpokenThisSession && !force)return;
 welcomeSpokenThisSession=true;
 playNativeWelcomeChime();
-let uname=d.name.trim()||'Keshav';
-let timeGreet=getTimeBasedGreetingPhrase();
-let greeting=`Radhe Radhe ${uname}, ${timeGreet}!`;
-setTimeout(()=>speakNaturalIndianHindi(greeting),450);
+let uname=d.name.trim();
+let greeting=uname
+? `Radhe Radhe ${uname}! Welcome back to Keshav Personal Mentor. Aaj apna target zaroor poora karna.`
+: `Radhe Radhe! Welcome to Keshav Personal Mentor. Chaliye login karke aaj ki padhai shuru karte hain.`;
+setTimeout(()=>speakNaturalIndianHindi(greeting),350);
 }
 function unlockAudioAndAdvanceSplash(){
 triggerNativeHaptic(28);
@@ -2051,6 +1987,7 @@ else if(typeof plugin.startLock==='function') await plugin.startLock({allowedApp
 }catch(e){}
 }else{
 try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}
+
 }
 savedExitPin=pin;
 strictRemainingSec=mins*60;
@@ -3045,6 +2982,7 @@ function attemptStopAlarm(){
 if(parseInt(($('alarmStopAnswer')?.value||'').trim(),10)!==alarmChallengeAns){toast('Incorrect answer!');return;}
 alarmRinging=false;stopAlarmAudioLoop();$('fullAlarmOverlay').classList.remove('active');
 pushSmartNotification('🌅 Good Morning!','Alarm dismissed! Start your morning focus session now.','congrats');
+
 checkNightDetoxNow();
 }
 function checkAutonomousAlarmsNow(){
@@ -3631,7 +3569,7 @@ renderHomeStreamShortcuts();
 let activeTodaySubjects=d.subjects.filter(s=>timeToday(s)>0);
 let homeSubList=activeTodaySubjects.length?activeTodaySubjects:d.subjects.slice(0,4);
 if($('homeSubjectStats'))$('homeSubjectStats').innerHTML=homeSubList.map(s=>`<div style="padding:5px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(s)}</b><span class="gold">${fmt(timeToday(s))} today</span></div><div class="progress"><i style="width:${Math.min(100,timeToday(s)/Math.max(1,d.target*3600)*100)}%"></i></div></div>`).join('');
-$('subjects').innerHTML=d.subjects.map((s,idx)=>`<div class="subjectrow"><div><div class="subjectname">📘 ${esc(s)}</div><div class="subjecttime">Today: ${fmt(timeToday(s))} · Total: ${fmt(timeAll(s))}</div></div><div class="actions"><button class="secondary tiny" onclick="onSubjectChange(d.subjects[${idx}]);page('home')">Focus</button><button class="secondary tiny" onclick="editSubjectByIndex(${idx})">✎ Edit</button><button class="danger tiny" onclick="deleteSubjectByIndex(${idx})">×</button></div></div>`).join('');
+$('subjects').innerHTML=d.subjects.map(s=>`<div class="subjectrow"><div><div class="subjectname">📘 ${esc(s)}</div><div class="subjecttime">Today: ${fmt(timeToday(s))} · Total: ${fmt(timeAll(s))}</div></div><div class="actions"><button class="secondary tiny" onclick="onSubjectChange('${esc(s)}');page('home')">Focus</button><button class="danger tiny" onclick="d.subjects=d.subjects.filter(x=>x!=='${esc(s)}');save()">×</button></div></div>`).join('');
 $('sessions').innerHTML=d.sessions.slice().reverse().slice(0,40).map(x=>`<div class="item"><div class="grow"><b>${esc(x.subject)}</b><small>${dateText(x.date)} ${x.note?'· '+esc(x.note):''}</small></div><span class="pill">${fmt(x.sec)}</span><button class="secondary tiny" onclick="openManualStudyModal(${x.id})">Edit</button><button class="danger tiny" onclick="removeItem(d.sessions,${x.id})">×</button></div>`).join('')||'<div class="empty">No sessions logged yet.</div>';
 let groupUserLabel=memberName||'Keshav',myMeta=getTodaySessionMeta(groupUserLabel);
 $('groupsList').innerHTML=d.groups.map(g=>{
@@ -3830,361 +3768,290 @@ window.sealNgFutureLetter=function(){let dt=$('ngLetDate').value||localDate(30),
 window.printNgCertificate=function(){
 let totalHrs=(d.sessions.reduce((a,x)=>a+(+x.sec||0),0)/3600).toFixed(1);
 let w=window.open('','_blank');if(!w)return;
-w.document.write('<html><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #eab340;margin:20px"><h1 style="color:#b45309">KESHAV PERSONAL MENTOR</h1><h2>CERTIFICATE OF EXCELLENCE</h2><p>Awarded to</p><h1 style="font-size:32px">'+esc(d.name||'Keshav Kumar')+'</h1><p>For dedicated preparation towards <b>'+esc(d.goal||'GATE')+'</b> with <b>'+totalHrs+' Hours</b> logged and a <b>'+(d.streakCount||0)+'-Day Consistency Streak</b>.</p><p style="margin-top:30px;color:#64748b">Date: '+localDate()+'</p><\/body><\/html>');
-w.document.close();
-};
-  })();
-  </script>
-<!-- ==================== UNIFIED UPGRADE ENGINE (VOICE + SUBJECT EDIT + HK EDIT/DELETE + BLUE TICK + LIVE BAR) ==================== -->
-<style>
-  #liveRunningBanner {
-    display: none;
-    background: linear-gradient(90deg, rgba(0,212,255,0.16), rgba(56,201,150,0.16));
-    border-bottom: 1px solid var(--gold);
-    padding: 5px 12px;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text);
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    z-index: 24;
-  }
-  #liveRunningBanner.show { display: flex; }
-  #globalVoiceFab {
-    position: fixed;
-    left: 14px;
-    bottom: 76px;
-    z-index: 10060;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #00d4ff, #2563eb);
-    color: #fff;
-    border: 2px solid #fff;
-    font-size: 20px;
-    box-shadow: 0 6px 20px rgba(0, 180, 255, 0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-  #globalVoiceFab.listening {
-    background: linear-gradient(135deg, #f43f5e, #e11d48);
-    animation: dotPulse 0.9s infinite;
-  }
-  #voiceLiveChip {
-    display: none;
-    position: fixed;
-    left: 14px;
-    bottom: 134px;
-    z-index: 10065;
-    max-width: 270px;
-    background: rgba(10, 15, 30, 0.94);
-    color: #38bdf8;
-    border: 1px solid #00d4ff;
-    border-radius: 12px;
-    padding: 7px 12px;
-    font-size: 12px;
-    font-weight: 700;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
-  }
+w.document.write(`<html><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #eab340;margin:20px"><h1 style="color:#b45309">KESHAV PERSONAL MENTOR</h1><h2>CERTIFICATE OF EXCELLENCE</h2><p>Awarded to</p><h1 style="font-size:32px">${esc(d.name||'Keshav Kumar')}</h1><p>For dedicated preparation towards <b>${esc(d.goal||'GATE')}</b> with <b>${totalHrs} Hours</b> logged and a <b>${d.streakCount||0}-Day Consistency Streak</b>.</p><p style="margin-top:30px;color:#64748b">Date: ${localDate()}</p><script>window.print();<\/script>
+<!-- ==================== KESHAV v12 TECH UPGRADE LAYER (NON-DESTRUCTIVE) ==================== -->
+<style id="keshav-v12-tech-css">
+:root {
+  --gold: #00e5ff;
+  --accent: #8b5cf6;
+  --good: #22e5a5;
+  --bad: #ff5c7a;
+}
+html[data-v12-theme="navy"] {
+  --bg: #050b1a;
+  --panel: #0d172e;
+  --panel2: #142346;
+  --text: #eef6ff;
+  --muted: #93a9cc;
+  --line: #233763;
+  --gold: #00e5ff;
+  --accent: #8b5cf6;
+}
+html[data-v12-theme="purple"] {
+  --bg: #0b0718;
+  --panel: #160f2e;
+  --panel2: #23184a;
+  --text: #f5f0ff;
+  --muted: #b8a8de;
+  --line: #3c2778;
+  --gold: #c084fc;
+  --accent: #38bdf8;
+}
+html[data-v12-theme="light"] {
+  --bg: #eef4ff;
+  --panel: #ffffff;
+  --panel2: #e3ecfc;
+  --text: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --gold: #0284c7;
+  --accent: #7c3aed;
+}
+body.v12-custom-bg {
+  background-image: var(--v12-bg-url), radial-gradient(circle at 15% 12%, rgba(139,92,246,.22), transparent 45%), radial-gradient(circle at 85% 18%, rgba(0,229,255,.16), transparent 45%) !important;
+  background-size: cover, auto, auto !important;
+  background-position: center, center, center !important;
+  background-attachment: fixed !important;
+}
+.v12-day-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  border-radius: 16px; padding: 9px 13px; margin: 0 0 10px;
+}
+.v12-day-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; }
+.v12-day-pill {
+  padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 14%, var(--panel2));
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  color: var(--gold); font-size: 11px; font-weight: 800;
+}
+.v12-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.v12-sel, .v12-btn {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.v12-btn.accent {
+  background: linear-gradient(135deg, var(--gold), var(--accent)); color: #050b1a; border: 0;
+}
+.v12-blue-tick {
+  display: none; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #1d9bf0; color: #fff; font-size: 11px; font-weight: 900;
+  border: 2px solid var(--panel); box-shadow: 0 0 10px rgba(29,155,240,.85);
+}
+.v12-blue-tick.unlocked { display: inline-flex; }
+.v12-voice-fab {
+  position: fixed; left: 14px; bottom: 76px; z-index: 10065;
+  border: 0; border-radius: 999px; padding: 9px 13px;
+  background: linear-gradient(135deg, var(--gold), var(--accent));
+  color: #050b1a; font-size: 12px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,229,255,.32);
+}
+@media (min-width: 900px) {
+  .app { max-width: 1120px; }
+  .nav { width: min(920px, calc(100% - 32px)); }
+}
+@media (max-width: 540px) {
+  .v12-voice-fab { bottom: 74px; padding: 8px 11px; font-size: 11px; }
+}
 </style>
+<script id="keshav-v12-tech-js">
+(function () {
+  const V12_KEY = 'keshav_v12_unified_prefs';
+  const prefs = Object.assign({
+    theme: 'navy',
+    bgData: '',
+    greetedDate: ''
+  }, JSON.parse(localStorage.getItem(V12_KEY) || '{}'));
 
-<button type="button" id="globalVoiceFab" onclick="startGlobalVoiceAssistant()" title="Full App Voice Command">🎙️</button>
-<div id="voiceLiveChip">🎙️ Listening...</div>
+  function savePrefs() {
+    try { localStorage.setItem(V12_KEY, JSON.stringify(prefs)); } catch (_) {}
+  }
 
-<script>
-(function() {
-  const DAY_BG_KEY = 'keshav_day_banner_bg_v1';
+  window.v12ApplyTheme = function (themeName) {
+    const valid = ['navy', 'purple', 'light'].includes(themeName) ? themeName : 'navy';
+    prefs.theme = valid;
+    document.documentElement.setAttribute('data-v12-theme', valid);
+    const sel = document.getElementById('v12ThemeSelect');
+    if (sel) sel.value = valid;
+    savePrefs();
+  };
 
-  // A. DAY BANNER CUSTOM BACKGROUND
-  window.updateDayBannerBg = function(ev) {
-    const file = ev.target.files && ev.target.files[0];
-    ev.target.value = '';
-    if (!file) return;
-    if (file.size > 6 * 1024 * 1024) { toast('Max 6 MB photo allowed'); return; }
+  window.v12ApplyBg = function (dataUrl) {
+    if (dataUrl) {
+      document.documentElement.style.setProperty('--v12-bg-url', `url("${dataUrl}")`);
+      document.body.classList.add('v12-custom-bg');
+    } else {
+      document.documentElement.style.removeProperty('--v12-bg-url');
+      document.body.classList.remove('v12-custom-bg');
+    }
+  };
+
+  window.v12UploadBg = function (ev) {
+    const f = ev.target && ev.target.files && ev.target.files[0];
+    if (!f) return;
+    if (f.size > 8 * 1024 * 1024) {
+      alert('Background image max 8 MB allowed.');
+      return;
+    }
     const r = new FileReader();
-    r.onload = function() {
-      localStorage.setItem(DAY_BG_KEY, r.result);
-      applySavedDayBannerBg();
-      toast('🖼️ Day header background updated!');
+    r.onload = () => {
+      prefs.bgData = r.result;
+      savePrefs();
+      window.v12ApplyBg(prefs.bgData);
+      if (typeof toast === 'function') toast('🖼️ Custom background applied!');
     };
-    r.readAsDataURL(file);
+    r.readAsDataURL(f);
   };
 
-  window.resetDayBannerBg = function() {
-    localStorage.removeItem(DAY_BG_KEY);
-    applySavedDayBannerBg();
-    toast('↺ Default Day header restored');
+  window.v12ResetBg = function () {
+    prefs.bgData = '';
+    savePrefs();
+    window.v12ApplyBg('');
+    if (typeof toast === 'function') toast('↺ Default background restored');
   };
 
-  function applySavedDayBannerBg() {
-    const banner = document.getElementById('homeBansuriBanner');
-    const resetBtn = document.getElementById('resetDayBgBtn');
-    if (!banner) return;
-    const saved = localStorage.getItem(DAY_BG_KEY);
-    if (saved) {
-      banner.style.backgroundImage = `linear-gradient(135deg, rgba(6,13,31,0.78), rgba(15,23,42,0.72)), url("${saved}")`;
-      banner.style.backgroundSize = 'cover';
-      banner.style.backgroundPosition = 'center';
-      if (resetBtn) resetBtn.style.display = 'inline-block';
-    } else {
-      banner.style.backgroundImage = '';
-      if (resetBtn) resetBtn.style.display = 'none';
-    }
-  }
+  window.v12SpeakTimeGreeting = function (force) {
+    const today = new Date().toISOString().slice(0, 10);
+    if (!force && prefs.greetedDate === today) return;
+    prefs.greetedDate = today;
+    savePrefs();
 
-  // B. SUBJECT EDIT & DELETE FUNCTIONS
-  window.editSubjectByIndex = function(idx) {
-    const oldName = d.subjects[idx];
-    if (!oldName) return;
-    openModal('✎ Edit Subject Name', [
-      { id: 'newName', label: 'Subject Name *', value: oldName }
-    ], v => {
-      const updated = v.newName.trim();
-      if (!updated || updated === oldName) return;
-      if (d.subjects.includes(updated)) { toast('Subject already exists!'); return; }
-      d.subjects[idx] = updated;
-      d.sessions.forEach(s => { if (s.subject === oldName) s.subject = updated; });
-      (d.pageTodos || []).forEach(t => { if (t.subject === oldName) t.subject = updated; });
-      if (subject === oldName) {
-        subject = updated;
-        applySubjectAutoTune(subject);
-      }
-      save();
-      toast(`✅ Subject renamed to "${updated}"`);
-    });
-  };
+    const hr = new Date().getHours();
+    const greet = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
+    const uname = (typeof d !== 'undefined' && d && d.name && d.name.trim()) ? d.name.trim() : 'Keshav';
 
-  window.editCurrentSubjectModal = function() {
-    const idx = d.subjects.indexOf(subject);
-    if (idx >= 0) window.editSubjectByIndex(idx);
-    else if (d.subjects.length) window.editSubjectByIndex(0);
-  };
-
-  window.deleteSubjectByIndex = function(idx) {
-    const target = d.subjects[idx];
-    if (!target) return;
-    if (d.subjects.length <= 1) { toast('Kam se kam 1 subject hona zaroori hai'); return; }
-    d.subjects.splice(idx, 1);
-    if (subject === target) {
-      subject = d.subjects[0];
-      applySubjectAutoTune(subject);
-    }
-    save();
-    toast(`🗑️ "${target}" removed`);
-  };
-
-  // C. BLUE VERIFIED EDGE TICK (UNLOCKS AUTOMATICALLY WHEN ALL DETAILS + PHOTO UPLOADED)
-  function updateBlueVerifiedBadgeState() {
-    const hasFullDetails = Boolean(
-      (d.name || '').trim() &&
-      (d.contact || '').trim() &&
-      (d.goal || '').trim() &&
-      (d.branch || '').trim() &&
-      (d.state || '').trim() &&
-      (d.avatar || '').trim()
-    );
-    const nameTick = document.getElementById('profileBlueVerifiedTick');
-    const edgeTick = document.getElementById('avatarEdgeBlueTick');
-    if (nameTick) nameTick.style.display = hasFullDetails ? 'inline-flex' : 'none';
-    if (edgeTick) edgeTick.style.display = hasFullDetails ? 'flex' : 'none';
-  }
-
-  // D. LIVE SCREEN + NOTIFICATION BAR ACTIVITY DISPLAY
-  function ensureLiveRunningBanner() {
-    if (document.getElementById('liveRunningBanner')) return;
-    const sticky = document.getElementById('stickyTopTimer');
-    if (!sticky) return;
-    const bar = document.createElement('div');
-    bar.id = 'liveRunningBanner';
-    bar.innerHTML = `<span id="liveBannerText">● Active</span><span id="liveBannerRight" style="color:var(--gold);font-family:monospace">LIVE</span>`;
-    sticky.insertAdjacentElement('afterend', bar);
-  }
-
-  function updateLiveActivityDisplay() {
-    ensureLiveRunningBanner();
-    const bar = document.getElementById('liveRunningBanner');
-    const txt = document.getElementById('liveBannerText');
-    const rgt = document.getElementById('liveBannerRight');
-    if (!bar || !txt || !rgt) return;
-
-    const audioEl = document.getElementById('smAudioEl');
-    const musicPlaying = audioEl && !audioEl.paused && audioEl.src;
-    const activeTasks = [];
-
-    if (running) {
-      activeTasks.push(`⏱️ Focusing: ${subject} (${fmtHMS(sec)})`);
-    }
-    if (musicPlaying) {
-      const songTitle = (document.getElementById('smNowPlayingTitle')?.textContent || 'Audio').slice(0, 22);
-      activeTasks.push(`🎵 Playing: ${songTitle}`);
-    }
-    if (d.nightDetoxEnabled) {
-      activeTasks.push(`🌙 Detox: ${d.nightDetoxStart}-${d.nightDetoxEnd}`);
-    }
-
-    if (activeTasks.length > 0) {
-      bar.classList.add('show');
-      txt.textContent = activeTasks.join('  |  ');
-      rgt.textContent = running ? fmtHMS(sec) : 'ACTIVE';
-    } else {
-      bar.classList.remove('show');
-    }
-
-    // Also update OS Notification / Lock-screen MediaSession when music or timer is active
     try {
-      if ('mediaSession' in navigator && (running || musicPlaying)) {
-        const titleStr = running
-          ? `⏱️ ${fmtHMS(sec)} · ${subject} (Studying)`
-          : `🎵 ${document.getElementById('smNowPlayingTitle')?.textContent || 'Sacred Music'}`;
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: titleStr,
-          artist: `${d.name || 'Keshav'} · Streak ${d.streakCount || 0}🔥`,
-          album: 'KESHAV Personal Mentor',
-          artwork: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }]
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        const ctx = new AC();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.1);
+          g.gain.setValueAtTime(0.05, ctx.currentTime + i * 0.1);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.1 + 0.35);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.1); osc.stop(ctx.currentTime + i * 0.1 + 0.36);
         });
       }
-    } catch (e) {}
+    } catch (_) {}
+
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(`${greet}, ${uname}! Welcome back to Keshav Personal Mentor.`);
+        u.lang = 'en-IN';
+        u.rate = 0.96;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+  };
+
+  function v12SyncBlueVerifiedEdgeTick() {
+    const hasName = Boolean(typeof d !== 'undefined' && d && d.name && d.name.trim());
+    const hasGoal = Boolean(typeof d !== 'undefined' && d && d.goal && d.goal.trim());
+    const hasAvatar = Boolean(typeof d !== 'undefined' && d && d.avatar);
+    const unlocked = hasName && hasGoal && hasAvatar;
+
+    let tick = document.getElementById('v12HeaderBlueTick');
+    const round = document.getElementById('headerProfileRound');
+    if (round && !tick) {
+      round.style.position = 'relative';
+      tick = document.createElement('span');
+      tick.id = 'v12HeaderBlueTick';
+      tick.className = 'v12-blue-tick';
+      tick.title = 'Verified Aspirant (Profile + Photo Complete)';
+      tick.textContent = '✓';
+      round.parentElement && round.parentElement.appendChild(tick);
+    }
+    if (tick) tick.classList.toggle('unlocked', unlocked);
   }
 
-  setInterval(updateLiveActivityDisplay, 1000);
+  function v12MountDayHeaderBar() {
+    const app = document.querySelector('.app');
+    const header = app && app.querySelector('header.top');
+    if (!app || !header || document.getElementById('v12DayHeaderBar')) return;
 
-  // E. HISAB KITAB PRO: ADD EDIT & DELETE BUTTONS ON EVERY EXPENSE + ENSURE CLEAN CSV EXPORT
-  function upgradeHisabKitabEditDelete() {
-    if (typeof window.hkRenderGroupDetail !== 'function') return;
+    const bar = document.createElement('div');
+    bar.id = 'v12DayHeaderBar';
+    bar.className = 'v12-day-strip';
+    bar.innerHTML = `
+      <div class="v12-day-meta">
+        <span id="v12DayLabel">📅 Loading Day...</span>
+        <span class="v12-day-pill" id="v12DeviceBadge">PC · Mob · Mac</span>
+      </div>
+      <div class="v12-controls">
+        <select id="v12ThemeSelect" class="v12-sel" onchange="v12ApplyTheme(this.value)" title="3-Theme Switcher">
+          <option value="navy">🌐 Navy Blue Tech</option>
+          <option value="purple">👑 Royal Purple</option>
+          <option value="light">☀️ Elegant Light</option>
+        </select>
+        <label class="v12-btn" title="Custom Background Upload">🖼️ BG<input type="file" accept="image/*" hidden onchange="v12UploadBg(event)"></label>
+        <button type="button" class="v12-btn" onclick="v12ResetBg()" title="Reset BG">↺</button>
+        <button type="button" class="v12-btn accent" onclick="v12SpeakTimeGreeting(true)" title="Time Greeting">🔊</button>
+      </div>
+    `;
+    header.insertAdjacentElement('afterend', bar);
+    const sel = document.getElementById('v12ThemeSelect');
+    if (sel) sel.value = prefs.theme;
 
-    window.hkDeleteExpense = function(expId) {
-      const grp = hkState.groups.find(g => g.id === hkActiveGroupId);
-      if (!grp) return;
-      const target = grp.expenses.find(e => e.id === expId);
-      if (!target) return;
-      if (!confirm(`"${target.desc}" (₹${target.amount}) ko delete karna chahte hain?`)) return;
-      grp.expenses = grp.expenses.filter(e => e.id !== expId);
-      hkState.activities.unshift({
-        text: `${hkState.user} deleted "${target.desc}" from "${grp.name}".`,
-        sub: `Removed ₹${Number(target.amount).toFixed(2)}`,
-        time: new Date().toLocaleString('en-IN')
-      });
-      hkSaveState();
-      if (typeof toast === 'function') toast('🗑️ Expense deleted!');
-    };
-
-    window.hkEditExpenseModal = function(expId) {
-      const grp = hkState.groups.find(g => g.id === hkActiveGroupId);
-      if (!grp) return;
-      const exp = grp.expenses.find(e => e.id === expId);
-      if (!exp) return;
-
-      hkOpenExpenseModal();
-      document.getElementById('hk-exp-group').value = grp.id;
-      hkSyncExpensePayers();
-      document.getElementById('hk-exp-desc').value = exp.desc;
-      document.getElementById('hk-exp-amt').value = exp.amount;
-
-      const paidSel = document.getElementById('hk-exp-paidby');
-      if (exp.payers && Object.keys(exp.payers).length > 1) {
-        paidSel.value = '__MULTI__';
-        hkToggleMultiPayers();
-        document.querySelectorAll('.hk-mp-inp').forEach(inp => {
-          const m = inp.getAttribute('data-member');
-          inp.value = exp.payers[m] || '';
-        });
-      } else if (grp.members.includes(exp.paidBy)) {
-        paidSel.value = exp.paidBy;
-        hkToggleMultiPayers();
-      }
-
-      document.querySelectorAll('.hk-split-cb').forEach(cb => {
-        cb.checked = (exp.splitWith || []).includes(cb.value);
-      });
-
-      const modalCard = document.querySelector('#hk-modal-expense .hk-modal-card');
-      const saveBtn = modalCard && modalCard.querySelector('.hk-btn-primary');
-      if (saveBtn) {
-        saveBtn.textContent = 'Update Expense ✓';
-        saveBtn.onclick = function() {
-          const desc = document.getElementById('hk-exp-desc').value.trim();
-          const amt = parseFloat(document.getElementById('hk-exp-amt').value);
-          const paidByVal = document.getElementById('hk-exp-paidby').value;
-          if (!desc || isNaN(amt) || amt <= 0) return alert('Valid description aur amount dalein!');
-          const splitWith = Array.from(document.querySelectorAll('.hk-split-cb:checked')).map(cb => cb.value);
-          if (!splitWith.length) return alert('Kam se kam ek member select karein!');
-
-          let payers = {};
-          let paidByLabel = paidByVal;
-          if (paidByVal === '__MULTI__') {
-            let sumPaid = 0, activePayers = [];
-            document.querySelectorAll('.hk-mp-inp').forEach(inp => {
-              const val = parseFloat(inp.value) || 0;
-              if (val > 0) {
-                const m = inp.getAttribute('data-member');
-                payers[m] = val;
-                sumPaid += val;
-                activePayers.push(`${m} (₹${val})`);
-              }
-            });
-            if (Math.abs(sumPaid - amt) > 0.5) return alert(`Paid sum (₹${sumPaid}) aur Total (₹${amt}) match hona chahiye!`);
-            paidByLabel = activePayers.join(' + ');
-          } else {
-            payers[paidByVal] = amt;
-          }
-
-          exp.desc = desc;
-          exp.amount = amt;
-          exp.paidBy = paidByLabel;
-          exp.payers = payers;
-          exp.splitWith = splitWith;
-
-          hkState.activities.unshift({
-            text: `${hkState.user} edited "${desc}" in "${grp.name}".`,
-            sub: `Updated to ₹${amt.toFixed(2)}`,
-            time: new Date().toLocaleString('en-IN')
-          });
-
-          // Restore default Save handler for next new expense
-          saveBtn.textContent = 'Save Expense ✓';
-          saveBtn.onclick = window.hkSaveExpense;
-          hkCloseModals();
-          hkSaveState();
-          if (typeof toast === 'function') toast('✅ Expense updated!');
-        };
+    const updateClock = () => {
+      const now = new Date();
+      const el = document.getElementById('v12DayLabel');
+      if (el) {
+        el.textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' }) +
+          ' · ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
       }
     };
+    updateClock();
+    setInterval(updateClock, 30000);
+  }
 
-    window.hkRenderGroupDetail = function() {
-      const grp = hkState.groups.find(g => g.id === hkActiveGroupId);
-      if (!grp) return;
-
-      document.getElementById('hk-det-name').innerText = grp.name;
-      document.getElementById('hk-det-members-count').innerText = `👥 ${grp.members.length} ${grp.members.length === 1 ? 'person' : 'people'}`;
-      document.getElementById('hk-det-settle-date').innerText = grp.settleDate ? `📅 Settle: ${grp.settleDate}` : '📅 Add settle up date';
-
-      const bal = hkCalcGroupBalances(grp);
-      const uNet = bal[hkState.user] || 0;
-      document.getElementById('hk-det-overall').innerHTML = uNet > 0.01
-        ? `You are owed <span class="hk-amt-pos">₹${uNet.toFixed(2)}</span> overall`
-        : uNet < -0.01
-          ? `You owe <span class="hk-amt-neg">₹${Math.abs(uNet).toFixed(2)}</span> overall`
-          : `All settled up in this group`;
-
-      let bd = '';
-      Object.keys(bal).forEach(m => {
-        if (m !== hkState.user && Math.abs(bal[m]) > 0.01) {
-          bd += bal[m] < 0
-            ? `<div>${hkEsc(m)} owes you <span class="hk-amt-pos">₹${Math.abs(bal[m]).toFixed(2)}</span></div>`
-            : `<div>You owe ${hkEsc(m)} <span class="hk-amt-neg">₹${bal[m].toFixed(2)}</span></div>`;
+  function v12EnhanceSubjectsManager() {
+    const subBox = document.getElementById('subjects');
+    if (!subBox || typeof d === 'undefined' || !Array.isArray(d.subjects)) return;
+    if (subBox.dataset.v12Enhanced === '1') return;
+    const rows = subBox.querySelectorAll('.subjectrow');
+    if (!rows.length) return;
+    rows.forEach((row, idx) => {
+      const subName = d.subjects[idx];
+      if (!subName) return;
+      const actions = row.querySelector('.actions');
+      if (!actions || actions.querySelector('.v12-sub-edit')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'secondary tiny v12-sub-edit';
+      btn.textContent = '✎ Edit';
+      btn.onclick = () => {
+        const next = prompt('Rename subject (Timer, Planner & Attendance):', subName);
+        if (next && next.trim() && next.trim() !== subName) {
+          const clean = next.trim();
+          d.subjects[idx] = clean;
+          if (typeof subject !== 'undefined' && subject === subName) subject = clean;
+          if (typeof save === 'function') save();
         }
-      });
-      document.getElementById('hk-det-breakdown').innerHTML = bd;
+      };
+      actions.insertBefore(btn, actions.firstChild);
+    });
+  }
 
-      const expContainer = document.getElementById('hk-det-expenses-list');
-      if (grp.expenses.length === 0) {
-        expContainer.innerHTML = `<div class="hk-empty-box">Is group mein abhi koi kharcha nahi hai.<br>Neeche <b>🧾 Add expense</b> dabayein.</div>`;
-        return;
-      }
+  function v12EnhanceHisabKitabEditDelete() {
+    if (typeof hkState === 'undefined' || typeof hkRenderGroupDetail !== 'function') return;
+    if (window._v12HkPatched) return;
+    window._v12HkPatched = true;
 
+    const origRender = hkRenderGroupDetail;
+    hkRenderGroupDetail = function () {
+      origRender();
+      const grp = hkState.groups.find(g => g.id === hkActiveGroupId);
+      const container = document.getElementById('hk-det-expenses-list');
+      if (!grp || !container) return;
+      const items = container.querySelectorAll('.hk-exp-item');
+      let flatIdx = 0;
+      const ordered = [];
       let groupedByMonth = {};
       grp.expenses.forEach(e => {
         const dObj = new Date(e.date + 'T00:00:00');
@@ -4192,260 +4059,99 @@ w.document.close();
         if (!groupedByMonth[mKey]) groupedByMonth[mKey] = [];
         groupedByMonth[mKey].push(e);
       });
+      Object.keys(groupedByMonth).forEach(m => groupedByMonth[m].forEach(e => ordered.push(e)));
 
-      let html = '';
-      Object.keys(groupedByMonth).forEach(month => {
-        html += `<div class="hk-month-label">${hkEsc(month)}</div>`;
-        groupedByMonth[month].forEach(e => {
-          const dObj = new Date(e.date + 'T00:00:00');
-          const monShort = isNaN(dObj) ? '' : dObj.toLocaleString('en-IN', { month: 'short' });
-          const dayNum = isNaN(dObj) ? '--' : String(dObj.getDate()).padStart(2, '0');
-          const splitArr = (e.splitWith && e.splitWith.length) ? e.splitWith : grp.members;
-          const share = e.amount / splitArr.length;
-          const userPaidAmt = (e.payers && e.payers[hkState.user] !== undefined)
-            ? Number(e.payers[hkState.user])
-            : (e.paidBy === hkState.user ? e.amount : 0);
-          const userShare = splitArr.includes(hkState.user) ? share : 0;
-          const netDiff = userPaidAmt - userShare;
-
-          html += `
-            <div class="hk-exp-item" style="gap:8px;">
-              <div class="hk-exp-left" style="flex:1;min-width:0;">
-                <div class="hk-date-box">${monShort}<b>${dayNum}</b></div>
-                <div class="hk-receipt-box">🧾</div>
-                <div style="min-width:0;">
-                  <div class="hk-exp-title">${hkEsc(e.desc)}</div>
-                  <div class="hk-exp-meta">${hkEsc(e.paidBy)} paid ₹${Number(e.amount).toFixed(2)}</div>
-                </div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="hk-exp-right">
-                  <div class="${netDiff >= 0 ? 'hk-amt-pos' : 'hk-amt-neg'}">${netDiff >= 0 ? 'you lent' : 'you borrowed'}</div>
-                  <div class="${netDiff >= 0 ? 'hk-amt-pos' : 'hk-amt-neg'}" style="font-size:13px;">₹${Math.abs(netDiff).toFixed(2)}</div>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  <button type="button" class="hk-icon-btn" style="padding:3px 7px;font-size:11px;border-color:#eab340;color:#fde047;" onclick="hkEditExpenseModal('${e.id}')" title="Edit Expense">✎</button>
-                  <button type="button" class="hk-icon-btn" style="padding:3px 7px;font-size:11px;border-color:#ef4444;color:#fca5a5;" onclick="hkDeleteExpense('${e.id}')" title="Delete Expense">🗑</button>
-                </div>
-              </div>
-            </div>`;
-        });
+      items.forEach((el, i) => {
+        const exp = ordered[i];
+        if (!exp || el.querySelector('.v12-hk-actions')) return;
+        const right = el.querySelector('.hk-exp-right');
+        const act = document.createElement('div');
+        act.className = 'v12-hk-actions';
+        act.style.cssText = 'display:flex;gap:4px;justify-content:flex-end;margin-top:4px';
+        act.innerHTML = `
+          <button type="button" class="hk-icon-btn" style="padding:2px 6px;font-size:10px" onclick="event.stopPropagation();v12EditHkExpense('${exp.id}')">✎</button>
+          <button type="button" class="hk-icon-btn" style="padding:2px 6px;font-size:10px;border-color:#ef4444;color:#fca5a5" onclick="event.stopPropagation();v12DeleteHkExpense('${exp.id}')">🗑</button>
+        `;
+        if (right) right.appendChild(act);
       });
-      expContainer.innerHTML = html;
     };
 
-    window.hkExportCSV = function() {
-      const grp = hkState.groups.find(g => g.id === hkActiveGroupId) || hkState.groups[0];
+    window.v12EditHkExpense = function (expId) {
+      const grp = hkState.groups.find(g => g.id === hkActiveGroupId);
       if (!grp) return;
-      const rows = [['Group', 'Date', 'Description', 'Amount (INR)', 'Paid By', 'Split Between']];
-      grp.expenses.forEach(e => {
-        rows.push([
-          grp.name,
-          e.date || '',
-          e.desc || '',
-          Number(e.amount || 0).toFixed(2),
-          e.paidBy || '',
-          (e.splitWith || []).join(' | ')
-        ]);
-      });
-      const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${grp.name.replace(/[^a-zA-Z0-9_-]/g, '_')}_Hisab_Kitab.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      if (typeof toast === 'function') toast('📥 Clean CSV file exported!');
+      const exp = grp.expenses.find(e => e.id === expId);
+      if (!exp) return;
+      const newDesc = prompt('Edit Description:', exp.desc);
+      if (newDesc === null) return;
+      const newAmt = parseFloat(prompt('Edit Amount (₹):', exp.amount));
+      if (isNaN(newAmt) || newAmt <= 0) return;
+      exp.desc = newDesc.trim() || exp.desc;
+      exp.amount = newAmt;
+      if (typeof hkSaveState === 'function') hkSaveState();
+    };
+
+    window.v12DeleteHkExpense = function (expId) {
+      const grp = hkState.groups.find(g => g.id === hkActiveGroupId);
+      if (!grp) return;
+      if (!confirm('Delete this expense?')) return;
+      grp.expenses = grp.expenses.filter(e => e.id !== expId);
+      if (typeof hkSaveState === 'function') hkSaveState();
     };
   }
 
-  // F. FULL-APP VOICE COMMAND ASSISTANT (CONTROLS EVERYTHING IN THE APP)
-  function showVoiceChip(msg, autoHideMs = 4000) {
-    const chip = document.getElementById('voiceLiveChip');
-    if (!chip) return;
-    chip.textContent = msg;
-    chip.style.display = 'block';
-    clearTimeout(window._voiceChipTimer);
-    if (autoHideMs > 0) {
-      window._voiceChipTimer = setTimeout(() => { chip.style.display = 'none'; }, autoHideMs);
-    }
+  function v12MountVoiceFab() {
+    if (document.getElementById('v12VoiceCmdFab')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'v12VoiceCmdFab';
+    btn.className = 'v12-voice-fab';
+    btn.textContent = '🎙️ Voice';
+    btn.onclick = () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (typeof toast === 'function') toast('Voice command not supported on this browser');
+        return;
+      }
+      const rec = new SR();
+      rec.lang = 'en-IN';
+      if (typeof toast === 'function') toast('🎙️ Listening: theme / courses / reports / greet...');
+      rec.onresult = (ev) => {
+        const cmd = (ev.results[0][0].transcript || '').toLowerCase();
+        if (cmd.includes('purple')) window.v12ApplyTheme('purple');
+        else if (cmd.includes('light')) window.v12ApplyTheme('light');
+        else if (cmd.includes('navy') || cmd.includes('blue')) window.v12ApplyTheme('navy');
+        else if (cmd.includes('greet')) window.v12SpeakTimeGreeting(true);
+        else if (cmd.includes('report') && typeof page === 'function') page('reports');
+        else if (cmd.includes('planner') || cmd.includes('todo')) { if (typeof page === 'function') page('planner'); }
+        else if (cmd.includes('squad') || cmd.includes('group')) { if (typeof page === 'function') page('groups'); }
+        else if (cmd.includes('music') && typeof openSacredMusicStudio === 'function') openSacredMusicStudio();
+        else if (cmd.includes('attendance') && typeof openBeuAttendance === 'function') openBeuAttendance();
+      };
+      rec.start();
+    };
+    document.body.appendChild(btn);
   }
 
-  window.startGlobalVoiceAssistant = function() {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      alert('Is browser mein Voice Recognition supported nahi hai.');
-      return;
-    }
-    const fab = document.getElementById('globalVoiceFab');
-    const rec = new SR();
-    rec.lang = 'en-IN';
-    rec.interimResults = false;
-    rec.maxAlternatives = 1;
-
-    if (fab) fab.classList.add('listening');
-    showVoiceChip('🎙️ Bolie Keshav... (Timer, Theme, Hisab, Attendance, Music, Subject, Alarm)', 0);
-
-    rec.onresult = function(ev) {
-      const raw = ev.results[0][0].transcript;
-      const cmd = raw.toLowerCase().trim();
-      showVoiceChip('🗣️ "' + raw + '"', 4500);
-
-      // 1. Themes
-      if (cmd.includes('navy') || cmd.includes('blue theme')) {
-        quickThemeChange('navy');
-        speakNaturalIndianHindi('Navy Blue Tech theme laga di hai.');
-      } else if (cmd.includes('purple') || cmd.includes('royal')) {
-        quickThemeChange('purple');
-        speakNaturalIndianHindi('Royal Purple theme active kar di hai.');
-      } else if (cmd.includes('elegant') || cmd.includes('light') || cmd.includes('white')) {
-        quickThemeChange('elegant');
-        speakNaturalIndianHindi('Elegant Light theme set kar di hai.');
-      } else if (cmd.includes('dark')) {
-        quickThemeChange('dark');
-        speakNaturalIndianHindi('Real-Tech Dark theme laga di hai.');
-      }
-      // 2. Timer & Focus Controls
-      else if (cmd.includes('start timer') || cmd.includes('start focus') || cmd.includes('padhai shuru') || cmd.includes('timer chalao')) {
-        page('home');
-        if (!running) startFocusEngine();
-        speakNaturalIndianHindi(`${subject} ka focus timer start kar diya hai.`);
-      } else if (cmd.includes('pause') || cmd.includes('stop timer') || cmd.includes('timer roko')) {
-        if (running) pause(true);
-        speakNaturalIndianHindi('Focus timer pause aur save kar diya hai.');
-      } else if (cmd.includes('finish timer') || cmd.includes('complete session')) {
-        finish();
-        speakNaturalIndianHindi('Session finish aur save ho gaya hai.');
-      } else if (cmd.includes('reset timer')) {
-        resetCurrentSubjectTimer();
-        speakNaturalIndianHindi('Timer reset kar diya hai.');
-      }
-      // 3. Subject Selection & Edit
-      else if (cmd.includes('edit subject') || cmd.includes('subject edit') || cmd.includes('rename subject')) {
-        editCurrentSubjectModal();
-        speakNaturalIndianHindi('Subject edit window khol di hai.');
-      } else if (cmd.includes('add subject') || cmd.includes('naya subject')) {
-        addSubject();
-        speakNaturalIndianHindi('Naya subject add karne ka form khol diya hai.');
-      }
-      // 4. Hisab Kitab Pro + Voice Expense Entry
-      else if (cmd.includes('hisab') || cmd.includes('expense') || cmd.includes('kharcha')) {
-        if (typeof window.openHisabKitab === 'function') window.openHisabKitab();
-        const amtMatch = cmd.match(/(\d+(\.\d+)?)/);
-        if (amtMatch && typeof hkState !== 'undefined') {
-          const amt = parseFloat(amtMatch[1]);
-          const grp = hkState.groups[0];
-          const desc = raw.replace(/hisab|mein|add|expense|rupaye|rupees|rs|\d+/gi, '').trim() || 'Voice Expense';
-          grp.expenses.unshift({
-            id: 'e_' + Date.now(),
-            date: localDate(),
-            desc,
-            amount: amt,
-            paidBy: hkState.user,
-            payers: { [hkState.user]: amt },
-            splitWith: [...grp.members]
-          });
-          hkSaveState();
-          speakNaturalIndianHindi(`Hisab kitab mein ${amt} rupaye ${desc} add kar diya hai.`);
-        } else {
-          speakNaturalIndianHindi('Hisab Kitab Pro khol diya hai.');
-        }
-      }
-      // 5. BEU 75% Attendance
-      else if (cmd.includes('present') || cmd.includes('attendance lagao')) {
-        if (typeof window.openBeuAttendance === 'function') {
-          window.openBeuAttendance();
-          window.baMarkTodayPresent();
-        }
-        speakNaturalIndianHindi('Aaj ki BEU attendance present mark kar di hai.');
-      } else if (cmd.includes('attendance') || cmd.includes('75')) {
-        if (typeof window.openBeuAttendance === 'function') window.openBeuAttendance();
-        speakNaturalIndianHindi('BEU 75 percent attendance tracker khol diya hai.');
-      }
-      // 6. Sacred & Motivation Music
-      else if (cmd.includes('play music') || cmd.includes('song') || cmd.includes('bhajan') || cmd.includes('gana')) {
-        if (typeof window.openSacredMusicStudio === 'function') {
-          window.openSacredMusicStudio();
-          setTimeout(() => { if (typeof window.smTogglePlay === 'function') window.smTogglePlay(); }, 300);
-        }
-        speakNaturalIndianHindi('Sacred aur motivation music player khol diya hai.');
-      } else if (cmd.includes('stop music') || cmd.includes('gana band')) {
-        if (typeof window.smStopAudio === 'function') window.smStopAudio();
-        speakNaturalIndianHindi('Music band kar diya hai.');
-      }
-      // 7. Alarms & Night Detox
-      else if (cmd.includes('alarm')) {
-        openAlarmSectionDirect();
-        speakNaturalIndianHindi('5 AM Career Alarm section khol diya hai.');
-      } else if (cmd.includes('detox')) {
-        toggleNightDetox();
-        speakNaturalIndianHindi(d.nightDetoxEnabled ? 'Night Detox Shield on kar diya hai.' : 'Night Detox off kar diya hai.');
-      }
-      // 8. Navigation Across All Pages
-      else if (cmd.includes('home')) { page('home'); speakNaturalIndianHindi('Home screen par aa gaye hain.'); }
-      else if (cmd.includes('course') || cmd.includes('gate') || cmd.includes('syllabus')) { openPrimaryStreamCourse(); speakNaturalIndianHindi('Courses aur syllabus khol diya hai.'); }
-      else if (cmd.includes('pyq') || cmd.includes('mock') || cmd.includes('universe')) { page('universehub'); speakNaturalIndianHindi('Education universe aur PYQ mock khol diya hai.'); }
-      else if (cmd.includes('report') || cmd.includes('graph')) { page('reports'); speakNaturalIndianHindi('Study graphical reports khol di hain.'); }
-      else if (cmd.includes('todo') || cmd.includes('to-do') || cmd.includes('planner')) { page('planner'); speakNaturalIndianHindi('To-do list aur planner khol diya hai.'); }
-      else if (cmd.includes('squad') || cmd.includes('group')) { page('groups'); speakNaturalIndianHindi('Study squads khol diya hai.'); }
-      else if (cmd.includes('profile') || cmd.includes('setting')) { page('settings'); speakNaturalIndianHindi('Profile aur settings khol di hain.'); }
-      else if (cmd.includes('guru') || cmd.includes('doubt')) { openGuruMantraModal(); speakNaturalIndianHindi('Guru Mantra AI tutor khol diya hai.'); }
-      else if (cmd.includes('spiritual') || cmd.includes('jap') || cmd.includes('mala')) { openSpiritualPage(); speakNaturalIndianHindi('108 Jap mala counter khol diya hai.'); }
-      else if (cmd.includes('streak')) {
-        speakNaturalIndianHindi(`Aapka current streak ${d.streakCount || 0} din ka hai. Keep it up!`);
-      }
-      else {
-        // Check if user spoke a subject name directly
-        const matchedSub = d.subjects.find(s => cmd.includes(s.toLowerCase()));
-        if (matchedSub) {
-          onSubjectChange(matchedSub);
-          page('home');
-          speakNaturalIndianHindi(`Subject ${matchedSub} select kar diya hai.`);
-        } else {
-          speakNaturalIndianHindi(`Command suna: ${raw}`);
-        }
-      }
-    };
-
-    rec.onerror = function() {
-      showVoiceChip('⚠️ Mic permission allow karein', 3000);
-    };
-
-    rec.onend = function() {
-      if (fab) fab.classList.remove('listening');
-    };
-
-    rec.start();
-  };
-
-  // Hook into render() so blue verified tick & day banner background always stay synced
-  const origRender = window.render;
-  if (typeof origRender === 'function') {
-    window.render = function() {
-      origRender.apply(this, arguments);
-      updateBlueVerifiedBadgeState();
-      applySavedDayBannerBg();
-    };
+  function initV12() {
+    window.v12ApplyTheme(prefs.theme);
+    if (prefs.bgData) window.v12ApplyBg(prefs.bgData);
+    v12MountDayHeaderBar();
+    v12MountVoiceFab();
+    v12SyncBlueVerifiedEdgeTick();
+    v12EnhanceSubjectsManager();
+    v12EnhanceHisabKitabEditDelete();
+    document.addEventListener('click', () => window.v12SpeakTimeGreeting(false), { once: true });
+    setInterval(() => {
+      v12SyncBlueVerifiedEdgeTick();
+      v12EnhanceSubjectsManager();
+    }, 2500);
   }
 
-  function bootUnifiedUpgrades() {
-    applySavedDayBannerBg();
-    updateBlueVerifiedBadgeState();
-    upgradeHisabKitabEditDelete();
-    updateLiveActivityDisplay();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootUnifiedUpgrades);
-  } else {
-    bootUnifiedUpgrades();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV12);
+  else initV12();
 })();
 </script>
-<!-- ==================== END UNIFIED UPGRADE ENGINE ==================== -->
+<!-- ==================== END KESHAV v12 TECH UPGRADE LAYER ==================== -->
 
 </body></html>`);
 w.document.close();
@@ -4656,6 +4362,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
     background: #0b1120; border-top: 1px solid rgba(255,255,255,0.1);
     display: grid; grid-template-columns: repeat(4, 1fr); z-index: 35;
   }
+
   .hk-nav-btn {
     background: none; border: none; color: #94a3b8; font-size: 11px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer;
@@ -5635,7 +5342,163 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 })();
 </script>
 <!-- ==================== END MOTIVATION & DEVOTIONAL MUSIC STUDIO ==================== -->
+<!-- === ROYAL NEW YEAR 2027 & WELCOME SPLASH (3.5 SEC AUTO-CLOSE) === -->
+<style>
+  #ny2027-royal-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: radial-gradient(circle at top, #0f1c3f 0%, #050914 75%, #02040a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
 
+    overflow: hidden;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+
+  #ny2027-royal-splash.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ny-glow-ring {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.45), inset 0 0 18px rgba(57, 255, 20, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    animation: nyPulse 1.8s infinite alternate;
+  }
+
+  .ny-year-badge {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff3a1, #ffd700, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+
+  .ny-radhe {
+    color: #39ff14;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+  }
+
+  .ny-title {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(to right, #ffd700, #fff8dc, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 4px 0 10px;
+    line-height: 1.2;
+  }
+
+  .ny-welcome-user {
+    color: #e2e8f0;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .ny-welcome-user span {
+    color: #ffd700;
+  }
+
+  .ny-wish-box {
+    background: rgba(15, 28, 63, 0.7);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 16px;
+    padding: 16px 20px;
+    max-width: 340px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    margin-bottom: 24px;
+  }
+
+  .ny-wish-text {
+    color: #cbd5e1;
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .ny-wish-text strong {
+    color: #39ff14;
+  }
+
+  .ny-loader-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .ny-loader-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffd700, #39ff14);
+    animation: nyLoad 3.5s linear forwards;
+  }
+
+  @keyframes nyPulse {
+    from { transform: scale(0.96); }
+    to { transform: scale(1.04); }
+  }
+
+  @keyframes nyLoad {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+</style>
+
+<div id="ny2027-royal-splash">
+  <div class="ny-glow-ring">
+    <div class="ny-year-badge">2027</div>
+  </div>
+  <div class="ny-radhe">🙏 Radhe Radhe 🙏</div>
+  <h1 class="ny-title">Happy New Year 2027</h1>
+  <div class="ny-welcome-user">Welcome Back, <span>Keshav</span>!</div>
+
+  <div class="ny-wish-box">
+    <p class="ny-wish-text">
+      Naya Saal, Nayi Umeed aur Naya Josh! ✨<br>
+      Is saal aapke har sapne poore hon — <strong>GATE, SSC JE &amp; RRB JE</strong> mein shandaar safalta mile.
+    </p>
+  </div>
+
+  <div class="ny-loader-bar">
+    <div class="ny-loader-fill"></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const splash = document.getElementById('ny2027-royal-splash');
+    if (!splash) return;
+    // 3.5 second baad smoothly fade-out hokar dashboard dikhayega
+    setTimeout(() => {
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.remove(), 750);
+    }, 3500);
+  })();
+</script>
+<!-- === END ROYAL NEW YEAR SPLASH === -->
 <!-- ==================== AUTO-PATCH: PROFILE COVER IMAGE + MULTI-PAYER HISAB KITAB ==================== -->
 <script>
 (function () {
