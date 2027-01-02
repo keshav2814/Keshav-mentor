@@ -5347,6 +5347,616 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 })();
 </script>
 <!-- ==================== END AUTO-PATCH ==================== -->
+<!-- ==================== BEU 75% ATTENDANCE & 2027 HOLIDAY CALENDAR MODULE START ==================== -->
+<style>
+  #beuAttFullPage {
+    position: fixed; inset: 0; z-index: 99990; display: none; flex-direction: column;
+    background: radial-gradient(circle at 20% 10%, #0f1c3f 0%, #080d1b 60%, #040710 100%);
+    color: #f1f5f9; overflow-y: auto; padding: 14px 14px 60px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  #beuAttFullPage.open { display: flex; animation: gateFadeIn .24s ease; }
+  .ba-wrap { max-width: 540px; width: 100%; margin: 0 auto; }
+  .ba-header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(234,179,64,0.3); margin-bottom: 12px;
+  }
+  .ba-pill {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+    color: #f8fafc; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .ba-hero-card {
+    background: linear-gradient(135deg, #131b2e, #1e293b);
+    border: 1.5px solid #eab340; border-radius: 18px; padding: 15px; margin-bottom: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .ba-pct-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .ba-pct-big { font-size: 32px; font-weight: 950; line-height: 1; }
+  .ba-good { color: #22c55e; }
+  .ba-bad { color: #f43f5e; }
+  .ba-warn { color: #eab340; }
+  .ba-bar { height: 8px; background: #090e1a; border-radius: 10px; overflow: hidden; margin: 10px 0 6px; }
+  .ba-bar i { display: block; height: 100%; transition: width .35s ease; }
+  .ba-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: #0b1120; padding: 5px; border-radius: 13px; border: 1px solid #1e293b; margin-bottom: 12px;
+  }
+  .ba-tab-btn {
+    background: none; border: 0; color: #94a3b8; padding: 8px 6px;
+    border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .ba-tab-btn.active { background: #eab340; color: #1a1203; }
+  .ba-card {
+    background: #11192c; border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
+  /* Calendar Grid */
+  .ba-cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .ba-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+  .ba-dow { font-size: 10.5px; font-weight: 800; color: #94a3b8; padding-bottom: 4px; }
+  .ba-day {
+    aspect-ratio: 1/1; border-radius: 10px; border: 1px solid #1e293b;
+    background: #0b1120; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; position: relative; user-select: none;
+  }
+  .ba-day.empty { background: transparent; border: 0; cursor: default; }
+  .ba-day.present { background: rgba(34, 197, 94, 0.22); border-color: #22c55e; color: #4ade80; }
+  .ba-day.absent { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.55); color: #fda4af; }
+  .ba-day.holiday { background: rgba(234, 179, 64, 0.12); border-color: rgba(234, 179, 64, 0.4); color: #fde047; cursor: not-allowed; }
+  .ba-day.future { opacity: 0.55; }
+  .ba-day.today { box-shadow: 0 0 0 2px #38bdf8; }
+  .ba-day small { font-size: 8.5px; font-weight: 900; line-height: 1; margin-top: 2px; }
+  /* Subject Cards */
+  .ba-sub-card {
+    background: #0b1120; border: 1px solid #1e293b; border-radius: 13px;
+    padding: 12px; margin-bottom: 9px; cursor: pointer; transition: 0.15s;
+  }
+  .ba-sub-card:hover { border-color: #eab340; }
+  .ba-inp {
+    width: 100%; background: #090e1a; border: 1px solid #334155; color: #fff;
+    padding: 9px 11px; border-radius: 10px; font-size: 13px; margin-bottom: 8px; box-sizing: border-box;
+  }
+  .ba-btn {
+    background: linear-gradient(135deg, #ffe18a, #eab340); color: #1a1203;
+    border: 0; border-radius: 10px; padding: 9px 13px; font-weight: 800; font-size: 12.5px; cursor: pointer;
+  }
+  .ba-btn.green { background: linear-gradient(135deg, #10b981, #22c55e); color: #042f2e; }
+  .ba-log-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 10px; background: #090e1a; border: 1px solid #1e293b;
+    border-radius: 10px; margin-bottom: 6px; font-size: 12.5px;
+  }
+</style>
 
-</body>
+<div id="beuAttFullPage" role="dialog" aria-modal="true">
+  <div class="ba-wrap">
+    <div class="ba-header">
+      <button type="button" class="ba-pill" onclick="closeBeuAttendance()">← Back to BEU</button>
+      <div style="text-align:center">
+        <b style="font-size:15.5px;color:#eab340">🏛️ BEU 75% Attendance</b>
+        <small style="display:block;font-size:10px;color:#94a3b8">DSTTE Bihar 2027 Holiday Synced</small>
+      </div>
+      <button type="button" class="ba-pill" onclick="baMarkTodayPresent()">✓ Today Present</button>
+    </div>
+
+    <!-- Overall 75% Criteria Summary Card -->
+    <div class="ba-hero-card">
+      <div class="ba-pct-row">
+        <div>
+          <div style="font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:.5px">OVERALL COLLEGE ATTENDANCE</div>
+          <div class="ba-pct-big ba-good" id="baOverallPct">0%</div>
+          <div style="font-size:12px;color:#cbd5e1;margin-top:4px" id="baOverallCounts">Present: 0 / 0 Working Days</div>
+        </div>
+        <div style="text-align:right">
+          <span id="baCriteriaBadge" style="display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(34,197,94,0.18);color:#4ade80;border:1px solid #22c55e">75% CRITERIA</span>
+          <div style="font-size:11.5px;color:#fde047;margin-top:6px;font-weight:700" id="baAdviceText">Tap dates to mark Present</div>
+        </div>
+      </div>
+      <div class="ba-bar"><i id="baOverallBar" style="width:0%;background:#22c55e"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8">
+        <span>🟢 Clicked = Present (P)</span>
+        <span>🔴 Unclicked Past = Absent (A)</span>
+        <span>🟡 BEU Holiday (H)</span>
+      </div>
+    </div>
+
+    <!-- 3 Mode Tabs -->
+    <div class="ba-tabs">
+      <button type="button" class="ba-tab-btn active" id="baTabBtn_cal" onclick="baSwitchTab('cal')">📅 Date Calendar</button>
+      <button type="button" class="ba-tab-btn" id="baTabBtn_sub" onclick="baSwitchTab('sub')">📘 Subjects (75%)</button>
+      <button type="button" class="ba-tab-btn" id="baTabBtn_hol" onclick="baSwitchTab('hol')">🗓️ 2027 Holidays</button>
+    </div>
+
+    <!-- TAB 1: INTERACTIVE DATE CALENDAR -->
+    <div id="baPane_cal">
+      <div class="ba-card">
+        <div class="ba-cal-head">
+          <button type="button" class="ba-pill" onclick="baChangeMonth(-1)">◀ Prev</button>
+          <b id="baMonthTitle" style="color:#eab340;font-size:15px">January 2027</b>
+          <button type="button" class="ba-pill" onclick="baChangeMonth(1)">Next ▶</button>
+        </div>
+        <div class="ba-cal-grid" id="baCalendarGrid"></div>
+        <div id="baSelectedDateInfo" style="margin-top:10px;padding-top:10px;border-top:1px dashed #334155;font-size:12px;color:#cbd5e1">
+          💡 Kisi bhi working date par click karein: <b>Click = Present (P)</b>, dubara click karne par <b>Absent (A)</b> ho jayega.
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SUBJECT-WISE ATTENDANCE & SEPARATE SUBJECT DETAIL PAGE -->
+    <div id="baPane_sub" style="display:none">
+      <!-- Subject List View -->
+      <div id="baSubjectListView">
+        <div class="ba-card">
+          <b style="font-size:13.5px;color:#eab340;display:block;margin-bottom:8px">＋ Add Subject (BEU Semester)</b>
+          <div style="display:flex;gap:6px">
+            <input type="text" id="baNewSubName" class="ba-inp" style="margin:0" placeholder="e.g. SOM, Fluid Mechanics, Surveying...">
+            <button type="button" class="ba-btn" onclick="baAddSubject()">Add</button>
+          </div>
+        </div>
+        <div id="baSubjectsContainer"></div>
+      </div>
+
+      <!-- Separate Subject Detail View (Opens when clicking any subject) -->
+      <div id="baSubjectDetailView" style="display:none">
+        <div class="ba-card" style="border-color:#eab340">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <button type="button" class="ba-pill" onclick="baCloseSubjectDetail()">← All Subjects</button>
+            <span id="baSubDetPctBadge" style="font-weight:900;color:#22c55e;font-size:15px">0%</span>
+          </div>
+          <h3 id="baSubDetTitle" style="margin:0 0 4px;color:#eab340;font-size:18px">Subject Name</h3>
+          <div id="baSubDetSummary" style="font-size:12.5px;color:#cbd5e1;margin-bottom:12px">Attended: 0 / Total Classes: 0</div>
+
+          <!-- Log Today's Class with Date & Time -->
+          <div style="background:#090e1a;border:1px solid #334155;border-radius:12px;padding:11px;margin-bottom:12px">
+            <div style="font-size:11.5px;color:#eab340;font-weight:800;margin-bottom:6px">📝 Log Class (Date & Time ke saath)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+              <input type="date" id="baClassDate" class="ba-inp" style="margin:0">
+              <input type="time" id="baClassTime" class="ba-inp" style="margin:0">
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button type="button" class="ba-btn green" style="flex:1" onclick="baLogSubjectClass('P')">✓ Present (Class Kiya)</button>
+              <button type="button" class="ba-btn" style="flex:1;background:#f43f5e;color:#fff" onclick="baLogSubjectClass('A')">✕ Absent (Class Chhoota)</button>
+            </div>
+          </div>
+
+          <div style="font-size:12px;font-weight:800;color:#94a3b8;margin-bottom:6px">🕒 Day-to-Day Class History (Date & Time)</div>
+          <div id="baSubLogsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: OFFICIAL 2027 DSTTE BIHAR HOLIDAY LIST -->
+    <div id="baPane_hol" style="display:none">
+      <div class="ba-card">
+        <b style="color:#eab340;font-size:14.5px;display:block;margin-bottom:4px">📜 Bihar Engineering Colleges Official 2027 Holiday List</b>
+        <small style="color:#94a3b8;display:block;margin-bottom:10px">Patrank-7555 (Vigyan, Pravaidhiki evam Takniki Shiksha Vibhag) — In dates ko calendar mein automatically Holiday mana gaya hai:</small>
+        <div id="baHolidayListContainer"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const BA_KEY = 'beu_attendance_2027_v1';
+
+  // Official DSTTE Bihar 2027 Holiday Calendar (From Notification 7555)
+  const DSTTE_2027_HOLIDAYS = {
+    '2027-01-01': 'नववर्ष आरम्भ (New Year)',
+    '2027-01-15': 'गुरु गोविन्द सिंह जन्म दिवस / मकर संक्रान्ति',
+    '2027-01-24': 'शब-ए-बरात',
+    '2027-01-26': 'गणतंत्र दिवस (Republic Day)',
+    '2027-02-11': 'बसंत पंचमी / सरस्वती पूजा',
+    '2027-02-20': 'संत रविदास जयंती',
+    '2027-03-06': 'महाशिवरात्रि',
+    '2027-03-10': 'ईद-उल-फितर (ईद)',
+    '2027-03-22': 'बिहार दिवस / होलिकादहन / होली अवकाश',
+    '2027-03-23': 'होली अवकाश',
+    '2027-03-24': 'होली अवकाश',
+    '2027-03-25': 'होली अवकाश',
+    '2027-03-26': 'गुड फ्राइडे (Good Friday)',
+    '2027-04-14': 'सम्राट अशोक जयंती / डॉ० भीम राव अम्बेडकर जयंती',
+    '2027-04-15': 'रामनवमी',
+    '2027-04-19': 'महावीर जयंती',
+    '2027-04-23': 'वीर कुँवर सिंह जयंती',
+    '2027-05-01': 'मई दिवस / श्रम दिवस',
+    '2027-05-14': 'जानकी नवमी',
+    '2027-05-17': 'ईद-उल-जोहा (बकरीद)',
+    '2027-05-20': 'बुद्ध पूर्णिमा',
+    '2027-07-25': 'चेहल्लुम',
+    '2027-08-15': 'स्वतंत्रता दिवस / हजरत मोहम्मद साहब जन्म दिवस',
+    '2027-08-17': 'रक्षाबंधन',
+    '2027-08-25': 'श्री कृष्ण जन्माष्टमी',
+    '2027-10-02': 'महात्मा गाँधी जयंती',
+    '2027-10-06': 'दुर्गा पूजा अवकाश',
+    '2027-10-07': 'दुर्गा पूजा अवकाश',
+    '2027-10-08': 'दुर्गा पूजा अवकाश',
+    '2027-10-09': 'दुर्गा पूजा अवकाश',
+    '2027-10-10': 'दुर्गा पूजा अवकाश',
+    '2027-11-14': 'गुरुनानक जयंती / कार्तिक पूर्णिमा'
+  };
+
+  // Multi-day ranges in 2027: June Summer Vacation (01-30 June), Diwali/Chhath (28 Oct - 06 Nov), Winter Vacation (25-31 Dec)
+  function getHolidayName2027(isoDate) {
+    if (DSTTE_2027_HOLIDAYS[isoDate]) return DSTTE_2027_HOLIDAYS[isoDate];
+    if (isoDate >= '2027-06-01' && isoDate <= '2027-06-30') return 'ग्रीष्मावकाश / मुहर्रम / कबीर जयंती (Summer Vacation)';
+    if (isoDate >= '2027-10-28' && isoDate <= '2027-11-06') return 'दीपावली / चित्रगुप्त पूजा / भाई दूज / छठ पूजा अवकाश';
+    if (isoDate >= '2027-12-25' && isoDate <= '2027-12-31') return 'क्रिसमस अवकाश / शीतकालीन अवकाश (Winter Vacation)';
+    const dObj = new Date(isoDate + 'T12:00:00');
+    if (dObj.getDay() === 0) return 'रविवार (Sunday Weekly Off)';
+    return '';
+  }
+
+  let baState = JSON.parse(localStorage.getItem(BA_KEY)) || {
+    presentDates: {}, // { '2027-01-02': true }
+    semesterStart: '2027-01-02',
+    subjects: [
+      { id: 'sub_1', name: 'Strength of Materials (SOM)', logs: [] },
+      { id: 'sub_2', name: 'Fluid Mechanics', logs: [] },
+      { id: 'sub_3', name: 'Surveying & Geomatics', logs: [] },
+      { id: 'sub_4', name: 'Engineering Mathematics', logs: [] }
+    ]
+  };
+
+  let curYear = 2027;
+  let curMonth = new Date().getFullYear() === 2027 ? new Date().getMonth() : 0;
+  let activeSubjectId = null;
+
+  function baSave() {
+    localStorage.setItem(BA_KEY, JSON.stringify(baState));
+  }
+
+  function baTodayIso() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  window.openBeuAttendance = function () {
+    document.getElementById('beuAttFullPage').classList.add('open');
+    baRenderAll();
+  };
+
+  window.closeBeuAttendance = function () {
+    document.getElementById('beuAttFullPage').classList.remove('open');
+  };
+
+  window.baSwitchTab = function (tab) {
+    ['cal', 'sub', 'hol'].forEach(t => {
+      document.getElementById('baPane_' + t).style.display = (t === tab) ? 'block' : 'none';
+      document.getElementById('baTabBtn_' + t).classList.toggle('active', t === tab);
+    });
+    if (tab === 'sub') baCloseSubjectDetail();
+    baRenderAll();
+  };
+
+  window.baChangeMonth = function (delta) {
+    curMonth += delta;
+    if (curMonth < 0) { curMonth = 11; curYear--; }
+    if (curMonth > 11) { curMonth = 0; curYear++; }
+    baRenderCalendar();
+  };
+
+  window.baToggleDate = function (iso) {
+    const hol = getHolidayName2027(iso);
+    if (hol) {
+      document.getElementById('baSelectedDateInfo').innerHTML = `🟡 <b>${iso}:</b> ${hol} (Holiday — Working day mein count nahi hoga)`;
+      return;
+    }
+    if (baState.presentDates[iso]) {
+      delete baState.presentDates[iso];
+      document.getElementById('baSelectedDateInfo').innerHTML = `🔴 <b>${iso}:</b> Marked <b>ABSENT (A)</b>`;
+    } else {
+      baState.presentDates[iso] = true;
+      document.getElementById('baSelectedDateInfo').innerHTML = `🟢 <b>${iso}:</b> Marked <b>PRESENT (P)</b>`;
+    }
+    baSave();
+    baRenderAll();
+  };
+
+  window.baMarkTodayPresent = function () {
+    const t = baTodayIso();
+    if (getHolidayName2027(t)) {
+      alert('Aaj BEU Holiday / Sunday hai: ' + getHolidayName2027(t));
+      return;
+    }
+    baState.presentDates[t] = true;
+    baSave();
+    baRenderAll();
+    if (typeof toast === 'function') toast('✅ Today marked Present!');
+  };
+
+  function baCalcOverallStats() {
+    const today = baTodayIso();
+    const start = baState.semesterStart || '2027-01-02';
+    let workingDays = 0;
+    let presentCount = 0;
+
+    let dCursor = new Date(start + 'T12:00:00');
+    const endObj = new Date(today + 'T12:00:00');
+
+    while (dCursor <= endObj) {
+      const iso = `${dCursor.getFullYear()}-${String(dCursor.getMonth() + 1).padStart(2, '0')}-${String(dCursor.getDate()).padStart(2, '0')}`;
+      if (!getHolidayName2027(iso)) {
+        workingDays++;
+        if (baState.presentDates[iso]) presentCount++;
+      }
+      dCursor.setDate(dCursor.getDate() + 1);
+    }
+
+    // Also include any future dates manually marked present
+    Object.keys(baState.presentDates).forEach(k => {
+      if (k > today && !getHolidayName2027(k)) {
+        workingDays++;
+        presentCount++;
+      }
+    });
+
+    const pct = workingDays ? Math.round((presentCount / workingDays) * 100) : 0;
+    return { workingDays, presentCount, pct };
+  }
+
+  function baRenderCalendar() {
+    const grid = document.getElementById('baCalendarGrid');
+    const titleEl = document.getElementById('baMonthTitle');
+    if (!grid || !titleEl) return;
+
+    const firstDay = new Date(curYear, curMonth, 1);
+    titleEl.textContent = firstDay.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+
+    const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    let html = dows.map(d => `<div class="ba-dow">${d}</div>`).join('');
+
+    const startWeekday = firstDay.getDay();
+    for (let i = 0; i < startWeekday; i++) {
+      html += `<div class="ba-day empty"></div>`;
+    }
+
+    const daysInMonth = new Date(curYear, curMonth + 1, 0).getDate();
+    const today = baTodayIso();
+    const semStart = baState.semesterStart || '2027-01-02';
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = `${curYear}-${String(curMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const hol = getHolidayName2027(iso);
+      const isPresent = !!baState.presentDates[iso];
+      const isToday = (iso === today);
+
+      let cls = 'ba-day';
+      let tag = '';
+
+      if (hol) {
+        cls += ' holiday';
+        tag = 'H';
+      } else if (isPresent) {
+        cls += ' present';
+        tag = 'P';
+      } else if (iso >= semStart && iso <= today) {
+        cls += ' absent';
+        tag = 'A';
+      } else {
+        cls += ' future';
+        tag = '·';
+      }
+      if (isToday) cls += ' today';
+
+      html += `<div class="${cls}" onclick="baToggleDate('${iso}')" title="${hol || iso}">
+        <span>${day}</span>
+        <small>${tag}</small>
+      </div>`;
+    }
+    grid.innerHTML = html;
+  }
+
+  function baRenderSubjects() {
+    const box = document.getElementById('baSubjectsContainer');
+    if (!box) return;
+    box.innerHTML = baState.subjects.map(sub => {
+      const total = sub.logs.length;
+      const att = sub.logs.filter(l => l.status === 'P').length;
+      const pct = total ? Math.round((att / total) * 100) : 0;
+      const color = pct >= 75 ? '#22c55e' : (total === 0 ? '#eab340' : '#f43f5e');
+      return `
+        <div class="ba-sub-card" onclick="baOpenSubjectDetail('${sub.id}')">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <b style="font-size:14.5px;color:#f8fafc">📘 ${sub.name}</b>
+            <span style="font-weight:900;color:${color};font-size:15px">${pct}%</span>
+          </div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:4px">
+            Total Class Hui: <b>${total}</b> · Attendance Kiya: <b style="color:#4ade80">${att}</b>
+          </div>
+          <div class="ba-bar" style="height:6px;margin-top:7px"><i style="width:${pct}%;background:${color}"></i></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.baAddSubject = function () {
+    const inp = document.getElementById('baNewSubName');
+    const name = inp.value.trim();
+    if (!name) return;
+    baState.subjects.push({ id: 'sub_' + Date.now(), name, logs: [] });
+    inp.value = '';
+    baSave();
+    baRenderSubjects();
+  };
+
+  window.baOpenSubjectDetail = function (subId) {
+    activeSubjectId = subId;
+    document.getElementById('baSubjectListView').style.display = 'none';
+    document.getElementById('baSubjectDetailView').style.display = 'block';
+    document.getElementById('baClassDate').value = baTodayIso();
+    const now = new Date();
+    document.getElementById('baClassTime').value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    baRenderSubjectDetail();
+  };
+    
+   window.baCloseSubjectDetail = function () {
+    activeSubjectId = null;
+    document.getElementById('baSubjectDetailView').style.display = 'none';
+    document.getElementById('baSubjectListView').style.display = 'block';
+    baRenderSubjects();
+  };
+
+  function baRenderSubjectDetail() {
+    const sub = baState.subjects.find(s => s.id === activeSubjectId);
+    if (!sub) return;
+    const total = sub.logs.length;
+    const att = sub.logs.filter(l => l.status === 'P').length;
+    const pct = total ? Math.round((att / total) * 100) : 0;
+
+    document.getElementById('baSubDetTitle').textContent = sub.name;
+    document.getElementById('baSubDetPctBadge').textContent = pct + '%';
+    document.getElementById('baSubDetPctBadge').style.color = pct >= 75 ? '#22c55e' : '#f43f5e';
+    document.getElementById('baSubDetSummary').innerHTML = `Total Class Hui: <b>${total}</b> · Aapne Attendance Kiya: <b style="color:#4ade80">${att}</b> · Status: <b>${pct >= 75 ? 'Safe (75%+ ✅)' : 'Shortage (<75% ⚠️)'}</b>`;
+
+    const logsBox = document.getElementById('baSubLogsList');
+    if (!sub.logs.length) {
+      logsBox.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12px;padding:14px">Abhi tak is subject ki koi class log nahi hui hai. Upar Date & Time chun kar log karein.</div>`;
+      return;
+    }
+    logsBox.innerHTML = sub.logs.map((l, idx) => `
+      <div class="ba-log-row">
+        <div>
+          <b>${l.date}</b> · <span style="color:#38bdf8">${l.time}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-weight:800;color:${l.status === 'P' ? '#22c55e' : '#f43f5e'}">${l.status === 'P' ? '✓ Present' : '✕ Absent'}</span>
+          <button type="button" onclick="baDeleteSubLog(${idx})" style="background:none;border:0;color:#94a3b8;cursor:pointer">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.baLogSubjectClass = function (status) {
+    const sub = baState.subjects.find(s => s.id === activeSubjectId);
+    if (!sub) return;
+    const dt = document.getElementById('baClassDate').value || baTodayIso();
+    const tm = document.getElementById('baClassTime').value || '10:00';
+    sub.logs.unshift({ date: dt, time: tm, status });
+    if (status === 'P' && !getHolidayName2027(dt)) {
+      baState.presentDates[dt] = true;
+    }
+    baSave();
+    baRenderSubjectDetail();
+    baRenderAll();
+  };
+
+  window.baDeleteSubLog = function (idx) {
+    const sub = baState.subjects.find(s => s.id === activeSubjectId);
+    if (!sub) return;
+    sub.logs.splice(idx, 1);
+    baSave();
+    baRenderSubjectDetail();
+  };
+
+  function baRenderHolidayList() {
+    const box = document.getElementById('baHolidayListContainer');
+    if (!box) return;
+    const items = [
+      { d: '01 Jan 2027 (Fri)', n: 'नववर्ष आरम्भ (01 दिन)' },
+      { d: '15 Jan 2027 (Fri)', n: 'गुरु गोविन्द सिंह जन्म दिवस / मकर संक्रान्ति (01 दिन)' },
+      { d: '24 Jan 2027 (Sun)', n: 'शब-ए-बरात (रविवार)' },
+      { d: '26 Jan 2027 (Tue)', n: 'गणतंत्र दिवस (01 दिन)' },
+      { d: '11 Feb 2027 (Thu)', n: 'बसंत पंचमी / सरस्वती पूजा (01 दिन)' },
+      { d: '20 Feb 2027 (Sat)', n: 'संत रविदास जयंती (01 दिन)' },
+      { d: '06 Mar 2027 (Sat)', n: 'महाशिवरात्रि (01 दिन)' },
+      { d: '10 Mar 2027 (Wed)', n: 'ईद-उल-फितर / ईद (01 दिन)' },
+      { d: '22–25 Mar 2027', n: 'बिहार दिवस / होलिकादहन / होली (04 दिन)' },
+      { d: '26 Mar 2027 (Fri)', n: 'गुड फ्राइडे (01 दिन)' },
+      { d: '14 Apr 2027 (Wed)', n: 'सम्राट अशोक जयंती / डॉ० अम्बेडकर जयंती (01 दिन)' },
+      { d: '15 Apr 2027 (Thu)', n: 'रामनवमी (01 दिन)' },
+      { d: '19 Apr 2027 (Mon)', n: 'महावीर जयंती (01 दिन)' },
+      { d: '23 Apr 2027 (Fri)', n: 'वीर कुँवर सिंह जयंती (01 दिन)' },
+      { d: '01 May 2027 (Sat)', n: 'मई दिवस / श्रम दिवस (01 दिन)' },
+      { d: '14 May 2027 (Fri)', n: 'जानकी नवमी (01 दिन)' },
+      { d: '17 May 2027 (Mon)', n: 'ईद-उल-जोहा / बकरीद (01 दिन)' },
+      { d: '20 May 2027 (Thu)', n: 'बुद्ध पूर्णिमा (01 दिन)' },
+      { d: '01–30 Jun 2027', n: 'ग्रीष्मावकाश / मुहर्रम / कबीर जयंती (30 दिन)' },
+      { d: '25 Jul 2027 (Sun)', n: 'चेहल्लुम (रविवार)' },
+      { d: '15 Aug 2027 (Sun)', n: 'स्वतंत्रता दिवस / हजरत मोहम्मद साहब जन्म दिवस' },
+      { d: '17 Aug 2027 (Tue)', n: 'रक्षाबंधन (01 दिन)' },
+      { d: '25 Aug 2027 (Wed)', n: 'श्री कृष्ण जन्माष्टमी (01 दिन)' },
+      { d: '02 Oct 2027 (Sat)', n: 'महात्मा गाँधी जयंती (01 दिन)' },
+      { d: '06–10 Oct 2027', n: 'दुर्गा पूजा अवकाश (05 दिन)' },
+      { d: '28 Oct–06 Nov 2027', n: 'दीपावली / चित्रगुप्त पूजा / भाई दूज / छठ पूजा (10 दिन)' },
+      { d: '14 Nov 2027 (Sun)', n: 'गुरुनानक जयंती / कार्तिक पूर्णिमा' },
+      { d: '25–31 Dec 2027', n: 'क्रिसमस / शीतकालीन अवकाश (07 दिन)' }
+    ];
+    box.innerHTML = items.map(it => `
+      <div class="ba-log-row">
+        <b style="color:#fde047;min-width:125px">${it.d}</b>
+        <span style="text-align:right;color:#e2e8f0">${it.n}</span>
+      </div>
+    `).join('');
+  }
+
+  function baRenderAll() {
+    const st = baCalcOverallStats();
+    const pctEl = document.getElementById('baOverallPct');
+    const barEl = document.getElementById('baOverallBar');
+    const advEl = document.getElementById('baAdviceText');
+    const cntEl = document.getElementById('baOverallCounts');
+
+    if (pctEl) {
+      pctEl.textContent = st.pct + '%';
+      pctEl.className = 'ba-pct-big ' + (st.pct >= 75 ? 'ba-good' : 'ba-bad');
+    }
+    if (barEl) {
+      barEl.style.width = st.pct + '%';
+      barEl.style.background = st.pct >= 75 ? '#22c55e' : '#f43f5e';
+    }
+    if (cntEl) {
+      cntEl.textContent = `Present: ${st.presentCount} / ${st.workingDays} Working Days`;
+    }
+    if (advEl) {
+      if (st.workingDays === 0) {
+        advEl.textContent = 'Tap dates to start tracking';
+      } else if (st.pct >= 75) {
+        const canBunk = Math.floor((st.presentCount - 0.75 * st.workingDays) / 0.75);
+        advEl.textContent = canBunk > 0 ? `✅ Safe! Can bunk ${canBunk} class(es)` : '✅ On 75% Border (Don’t miss next)';
+      } else {
+        const need = Math.ceil((0.75 * st.workingDays - st.presentCount) / 0.25);
+        advEl.textContent = `⚠️ Attend next ${need} class(es) for 75%`;
+      }
+    }
+    baRenderCalendar();
+    baRenderSubjects();
+    baRenderHolidayList();
+  }
+
+  // Inject "📊 75% Attendance" button into BOTH BEU sections automatically
+  function injectBeuAttendanceButtons() {
+    const beuExtrasActions = document.querySelector('#beuOfficialExtras .actions');
+    if (beuExtrasActions && !document.getElementById('beuCourseAttBtn')) {
+      const btn1 = document.createElement('button');
+      btn1.type = 'button';
+      btn1.id = 'beuCourseAttBtn';
+      btn1.className = 'primary tiny';
+      btn1.textContent = '📊 75% Attendance';
+      btn1.onclick = window.openBeuAttendance;
+      beuExtrasActions.insertBefore(btn1, beuExtrasActions.firstChild);
+    }
+
+    const beuSubStrip = document.querySelector('#examBeuPane .subTabStrip');
+    if (beuSubStrip && !document.getElementById('beuSubBtn_att')) {
+      const btn2 = document.createElement('button');
+      btn2.type = 'button';
+      btn2.id = 'beuSubBtn_att';
+      btn2.className = 'subTabChip';
+      btn2.textContent = '📊 Attendance (75%)';
+      btn2.onclick = window.openBeuAttendance;
+      beuSubStrip.appendChild(btn2);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectBeuAttendanceButtons);
+  } else {
+    injectBeuAttendanceButtons();
+  }
+})();
+</script>
+<!-- ==================== BEU 75% ATTENDANCE & 2027 HOLIDAY CALENDAR MODULE END ==================== -->                                                                                                                               
+  </body>
 </html>
