@@ -3768,8 +3768,8 @@ window.sealNgFutureLetter=function(){let dt=$('ngLetDate').value||localDate(30),
 window.printNgCertificate=function(){
 let totalHrs=(d.sessions.reduce((a,x)=>a+(+x.sec||0),0)/3600).toFixed(1);
 let w=window.open('','_blank');if(!w)return;
-w.document.write('<html><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #00e5ff;margin:20px">'+'<h1 style="color:#0284c7">KESHAV PERSONAL MENTOR</h1>'+'<h2>CERTIFICATE OF EXCELLENCE</h2><p>Awarded to</p>'+'<h1 style="font-size:32px">'+esc(d.name||'Keshav Kumar')+'</h1>'+'<p>For dedicated preparation towards <b>'+esc(d.goal||'GATE')+'</b> with <b>'+totalHrs+' Hours</b> logged and a <b>'+(d.streakCount||0)+'-Day Consistency Streak</b>.</p>'+'<p style="margin-top:30px;color:#64748b">Date: '+localDate()+'</p>'+'<scr'+'ipt>window.print();<\/scr'+'ipt>
-<!-- ==================== KESHAV v12.5 TECH UPGRADE LAYER ==================== -->
+let certHtml='<!doctype html><html><head><meta charset="utf-8"><title>Certificate</title></head><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #00e5ff;margin:20px"><h1 style="color:#0284c7">KESHAV PERSONAL MENTOR</h1><h2>CERTIFICATE OF EXCELLENCE</h2><p>Awarded to</p><h1 style="font-size:32px">'+esc(d.name||'Keshav Kumar')+'</h1><p>For dedicated preparation towards <b>'+esc(d.goal||'GATE')+'</b> with <b>'+totalHrs+' Hours</b> logged and a <b>'+(d.streakCount||0)+'-Day Consistency Streak</b>.</p><p style="margin-top:30px;color:#64748b">Date: '+localDate()+'</p>
+<!-- ==================== KESHAV v12.6 TECH UPGRADE LAYER ==================== -->
 <style id="keshav-v12-tech-css">
 :root { --gold: #00e5ff; --accent: #8b5cf6; --good: #22e5a5; --bad: #ff5c7a; }
 html[data-v12-theme="navy"] { --bg:#050b1a; --panel:#0d172e; --panel2:#142346; --text:#eef6ff; --muted:#93a9cc; --line:#233763; --gold:#00e5ff; --accent:#8b5cf6; }
@@ -3868,10 +3868,10 @@ body.v12-custom-bg { background-image: var(--v12-bg-url), radial-gradient(circle
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV12); else initV12();
 })();
 </script>
-<!-- ==================== END KESHAV v12.5 TECH UPGRADE LAYER ==================== -->
+<!-- ==================== END KESHAV v12.6 TECH UPGRADE LAYER ==================== -->
 
-</body></html>');
-w.document.close();
+</body></html>';
+w.document.open();w.document.write(certHtml);w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(e){}},350);
 };
 window.renderNextGenHub=function(){
 let todayStr=localDate(),todaySec=getTodayStudiedSecondsWithLive();
